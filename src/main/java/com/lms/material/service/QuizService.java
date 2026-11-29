@@ -534,7 +534,8 @@ public class QuizService {
                     quiz.getIsProctored(),
                     quiz.getMaxViolations(),
                     quiz.getDurationMinutes(),
-                    ongoingAttempt.getCreatedAt()
+                    ongoingAttempt.getCreatedAt(),
+                    ongoingAttempt.getViolationCount()
             );
         }
 
@@ -593,7 +594,8 @@ public class QuizService {
                 quiz.getIsProctored(),
                 quiz.getMaxViolations(),
                 quiz.getDurationMinutes(),
-                attempt.getCreatedAt()
+                attempt.getCreatedAt(),
+                attempt.getViolationCount()
         );
     }
 

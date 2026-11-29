@@ -27,7 +27,9 @@ public class QuizAttemptDto {
             Boolean isProctored,
             Integer maxViolations,
             Integer durationMinutes,
-            LocalDateTime startedAt
+            LocalDateTime startedAt,
+            /** Số vi phạm đã ghi nhận của lượt thi này — để FE hiển thị đúng khi học viên thoát ra rồi vào làm tiếp (trước đây luôn hiện 0 cho tới vi phạm kế tiếp). */
+            Integer violationCount
     ) {}
 
 
