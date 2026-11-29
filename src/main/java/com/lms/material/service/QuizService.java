@@ -826,6 +826,12 @@ public class QuizService {
         violation.setOffsetSec(req.clientOffsetSec());
         quizAttemptViolationRepository.save(violation);
 
+        // Loại "chỉ ghi nhận" (tín hiệu thị giác mới, chưa hiệu chỉnh): giảng viên vẫn thấy trong video/danh sách và AI
+        // chấm rủi ro vẫn tính, nhưng KHÔNG cộng số đếm để 1 lần báo nhầm không làm học viên bị tự nộp bài.
+        if (proctoringSettings.isAdvisory(req.type())) {
+            return new QuizAttemptDto.ViolationRes(attempt.getViolationCount(), attempt.getQuiz().getMaxViolations(), false);
+        }
+
         int newCount = attempt.getViolationCount() + 1;
         attempt.setViolationCount(newCount);
         quizAttemptRepository.save(attempt);

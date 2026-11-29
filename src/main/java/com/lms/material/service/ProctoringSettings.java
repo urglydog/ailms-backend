@@ -11,6 +11,8 @@ import org.springframework.stereotype.Component;
  *
  * <ul>
  *   <li>{@code PROCTORING_VIOLATION_TYPES_ENFORCE=false}: về hành vi cũ, nhận mọi chuỗi {@code type}.</li>
+ *   <li>{@code PROCTORING_VIOLATION_TYPES_ADVISORY}: các loại chỉ GHI NHẬN cho giảng viên xem, KHÔNG cộng vào số đếm
+ *       tự nộp bài (mặc định: các tín hiệu thị giác mới chưa hiệu chỉnh). Đặt rỗng để mọi loại đều tính.</li>
  *   <li>{@code PROCTORING_FRAME_MAX_CONCURRENT}: số lời gọi phân tích khung hình chạy đồng thời tối đa.</li>
  *   <li>{@code PROCTORING_FRAME_CONNECT_TIMEOUT_MS} / {@code PROCTORING_FRAME_READ_TIMEOUT_MS}: thời gian chờ AI-worker.</li>
  * </ul>
@@ -24,6 +26,10 @@ public class ProctoringSettings {
     @Value("${proctoring.violation-types.enforce:true}")
     private boolean violationTypesEnforce = true;
 
+    /** Danh sách loại (phân tách bằng dấu phẩy) chỉ ghi nhận, không cộng vào số đếm vi phạm / tự nộp bài. */
+    @Value("${proctoring.violation-types.advisory:EYE_GAZE_AWAY,LIP_MOVEMENT,TALKING_DETECTED,PHONE_DETECTED,BOOK_DETECTED}")
+    private String violationTypesAdvisory = "EYE_GAZE_AWAY,LIP_MOVEMENT,TALKING_DETECTED,PHONE_DETECTED,BOOK_DETECTED";
+
     @Value("${proctoring.frame.max-concurrent:8}")
     private int frameMaxConcurrent = 8;
 
@@ -32,4 +38,17 @@ public class ProctoringSettings {
 
     @Value("${proctoring.frame.read-timeout-ms:8000}")
     private int frameReadTimeoutMs = 8000;
+
+    /** {@code true} nếu loại này chỉ để giảng viên xem, không tính vào số đếm tự nộp bài. */
+    public boolean isAdvisory(String type) {
+        if (type == null || violationTypesAdvisory == null) {
+            return false;
+        }
+        for (String t : violationTypesAdvisory.split(",")) {
+            if (t.trim().equals(type)) {
+                return true;
+            }
+        }
+        return false;
+    }
 }

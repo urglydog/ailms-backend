@@ -12,6 +12,10 @@
 | `material/service/QuizService.java` | (1) Whitelist loại vi phạm trong `recordViolation`, bảng nhãn thêm `SCREENSHOT` + 7 loại v2. (2) `analyzeProctorFrame` bỏ `@Transactional`, tách 3 bước: đọc quyền → gọi AI-worker (ngoài giao dịch) → ghi vi phạm |
 | `QuizProctoringTest.java`, `ProctoringFrameClientTest.java` (mới) | 11 test |
 
+Vì sao có "chỉ ghi nhận" (advisory): tín hiệu thị giác mới (ánh mắt, môi, điện thoại, sách) chưa hiệu chỉnh trên dữ liệu thật.
+Nếu tính vào số đếm, một lần báo nhầm có thể làm học viên bị tự nộp bài giữa chừng. Ở chế độ này giảng viên vẫn thấy đầy đủ
+trong video/danh sách vi phạm và AI chấm rủi ro vẫn tính; chỉ số đếm tự nộp bài không tăng.
+
 Hành vi API không đổi hình dạng (không đổi JSON). Khác biệt duy nhất nhìn thấy được:
 `POST /api/v1/quizzes/attempts/{id}/violations` với `type` lạ trả **400** thay vì lưu.
 
@@ -20,6 +24,7 @@ Hành vi API không đổi hình dạng (không đổi JSON). Khác biệt duy n
 | Biến | Mặc định | Ý nghĩa |
 |---|---|---|
 | `PROCTORING_VIOLATION_TYPES_ENFORCE` | `true` | `false` = nhận mọi chuỗi `type` như trước |
+| `PROCTORING_VIOLATION_TYPES_ADVISORY` | `EYE_GAZE_AWAY,LIP_MOVEMENT,TALKING_DETECTED,PHONE_DETECTED,BOOK_DETECTED` | Các loại chỉ **ghi nhận cho giảng viên xem**, KHÔNG cộng số đếm và KHÔNG gây tự nộp bài. Đặt rỗng = mọi loại đều tính (làm sau khi đã hiệu chỉnh ngưỡng ở FE) |
 | `PROCTORING_FRAME_MAX_CONCURRENT` | `8` | Số lời gọi analyze-frame đồng thời tối đa; quá số này thì bỏ qua lượt quét |
 | `PROCTORING_FRAME_CONNECT_TIMEOUT_MS` | `2000` | Chờ kết nối AI-worker |
 | `PROCTORING_FRAME_READ_TIMEOUT_MS` | `8000` | Chờ AI-worker trả lời |
@@ -41,6 +46,7 @@ Chuẩn bị: một quiz `isProctored = true`, một tài khoản học viên đ
 | 1 | Web: vào bài thi giám sát, chuyển tab 1 lần | Ghi vi phạm `TAB_SWITCH`, bộ đếm tăng 1, giảng viên thấy trong trang Giám sát |
 | 2 | `POST .../violations` với `type` = `PHONE_DETECTED` | 200, lưu được |
 | 3 | `POST .../violations` với `type` = `XYZ_LA` | **400**, không lưu dòng nào, bộ đếm không đổi |
+| 3b | `POST .../violations` với `type` = `LIP_MOVEMENT` khi bộ đếm đang 2/3 | 200, trả `violationCount=2`, `shouldAutoSubmit=false`; dòng vi phạm vẫn hiện ở trang giảng viên |
 | 4 | Đặt `PROCTORING_VIOLATION_TYPES_ENFORCE=false`, lặp bước 3 | 200, lưu được (hành vi cũ) — rồi đặt lại `true` |
 | 5 | Web: ngồi trước camera bình thường 2–3 phút | Không có vi phạm; không báo lỗi trên màn hình thi |
 | 6 | Web: che camera / đi khỏi khung >6 giây | Ghi `NO_FACE` (qua Gemini, có câu giải thích trong chi tiết) |

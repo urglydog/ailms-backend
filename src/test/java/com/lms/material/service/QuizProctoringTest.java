@@ -116,6 +116,41 @@ class QuizProctoringTest {
     }
 
     @Test
+    void loaiChiGhiNhan_luuLai_nhungKhongCongSoDemVaKhongTuNop() {
+        attempt.setViolationCount(2); // max = 3: nếu bị cộng thì chạm ngưỡng tự nộp
+        when(quizAttemptRepository.findByIdForUpdate(1L)).thenReturn(Optional.of(attempt));
+
+        QuizAttemptDto.ViolationRes res = service.recordViolation("hs@example.com", 1L, violation("LIP_MOVEMENT"));
+
+        verify(quizAttemptViolationRepository).save(any(QuizAttemptViolation.class));
+        assertThat(res.violationCount()).isEqualTo(2);
+        assertThat(res.shouldAutoSubmit()).isFalse();
+        assertThat(attempt.getViolationCount()).isEqualTo(2);
+        verify(quizAttemptRepository, never()).save(any());
+    }
+
+    @Test
+    void datDanhSachGhiNhanRong_moiLoaiDeuTinhVaoSoDem() {
+        proctoringSettings.setViolationTypesAdvisory("");
+        attempt.setViolationCount(2);
+        when(quizAttemptRepository.findByIdForUpdate(1L)).thenReturn(Optional.of(attempt));
+
+        QuizAttemptDto.ViolationRes res = service.recordViolation("hs@example.com", 1L, violation("LIP_MOVEMENT"));
+
+        assertThat(res.violationCount()).isEqualTo(3);
+        assertThat(res.shouldAutoSubmit()).isTrue();
+    }
+
+    @Test
+    void loaiCu_vanTinhVaoSoDemNhuTruoc() {
+        when(quizAttemptRepository.findByIdForUpdate(1L)).thenReturn(Optional.of(attempt));
+
+        QuizAttemptDto.ViolationRes res = service.recordViolation("hs@example.com", 1L, violation("TAB_SWITCH"));
+
+        assertThat(res.violationCount()).isEqualTo(1);
+    }
+
+    @Test
     void tatCoEnforce_nhanMoiChuoiNhuTruocDay() {
         proctoringSettings.setViolationTypesEnforce(false);
         when(quizAttemptRepository.findByIdForUpdate(1L)).thenReturn(Optional.of(attempt));
