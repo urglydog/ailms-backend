@@ -5,11 +5,25 @@
 
 ## 1. Bối cảnh
 
-- Nhánh `feat/UI` của repo `ailms-backend` và `ailms-web-client` đã được merge vào `develop`. Backend có thêm bộ nạp dữ liệu demo `com.lms.demo.DemoDataLoader`, dữ liệu ở `be/src/main/resources/demo/courses.json`.
-- Bộ nạp thêm khoảng **53 khóa mới** (+12 khóa đã có trong dữ liệu demo cũ), 55 giảng viên, 80 học viên, ghi danh, thanh toán PAID giả lập, đánh giá, chứng chỉ, XP và streak. Mọi tài khoản demo có email **`@example.com`**, dùng chung một mật khẩu.
-- DB chính là **MySQL 8** (container `lms_mysql`). Supabase chỉ dùng làm kho vector cho AI worker, **không** phải nơi chứa dữ liệu khóa học.
+- Backend có bộ nạp dữ liệu demo `com.lms.demo.DemoDataLoader`, dữ liệu nằm ở `be/src/main/resources/demo/courses.json`.
+- Bộ dữ liệu hiện tại: **250 khóa tiếng Anh** (đều PUBLISHED), **4.498 bài học** từ playlist YouTube, 85 giảng viên, 15 danh mục. Mỗi khóa có đủ `learningOutcomes`, `requirements`, `targetAudience`.
+- Bộ nạp thêm giảng viên, 80 học viên, ghi danh, thanh toán PAID giả lập, đánh giá, chứng chỉ, XP và streak. Mọi tài khoản demo có email **`@example.com`**, dùng chung một mật khẩu.
+- DB chính là **MySQL 8** (container `lms_mysql`). Supabase chỉ dùng làm kho vector cho AI worker, **không** chứa dữ liệu khóa học.
 - Bộ nạp **idempotent**: chạy lại không nhân đôi. Nó chỉ tạo khóa chưa có (theo `slug`), tài khoản chưa có (theo `email`), danh mục chưa có (theo `slug`).
-  - Với khóa demo *đã tồn tại*, nó cập nhật tên, mô tả, ảnh bìa, tên chương, tên/mô tả bài; với giảng viên demo, cập nhật ảnh/tiêu đề/giới thiệu. Không đụng giá, trạng thái, ghi danh, thanh toán, hay khóa/tài khoản khác.
+  - Với khóa demo *đã tồn tại*, nó cập nhật tên, mô tả, ảnh bìa, 3 mục tiêu khóa học, tên chương, tên/mô tả bài; với giảng viên demo, cập nhật ảnh/tiêu đề/giới thiệu. Không đụng giá, trạng thái, ghi danh, thanh toán.
+  - Nếu server từng nạp bộ demo cũ (65 khóa), các khóa cũ không có trong file mới vẫn **được giữ nguyên**, không bị xóa.
+
+## 1b. Điều kiện bắt buộc
+
+1. Server phải chạy code backend **có cả**: migration `V176__course_goals.sql`, bộ nạp đã hỗ trợ 3 trường mục tiêu, và file `courses.json` 250 khóa. Kiểm tra:
+
+```bash
+ls src/main/resources/db/migration/V176__course_goals.sql
+grep -c learningOutcomes src/main/java/com/lms/demo/DemoCatalog.java      # phải >= 1
+node -e "console.log(require('./src/main/resources/demo/courses.json').courses.length)"   # phải là 250
+```
+
+2. Nếu một trong ba lệnh không đạt, code chưa được merge/pull: **dừng và báo người dùng**. Không chép tay từng phần.
 
 ## 2. Kiểm tra trước khi chạy (bắt buộc)
 
@@ -54,13 +68,13 @@ docker compose up -d --build backend
 
 ## 5. Theo dõi tiến trình
 
-Backend khởi động mất vài phút, nạp thêm khoảng 3–10 phút tùy máy. Chờ tới khi thấy dòng thành công:
+Nạp 250 khóa ghi hàng chục nghìn bản ghi trong **một giao dịch**, mất khoảng **30 phút trên máy dev** (server có thể lâu hơn). Trong lúc đó container có thể báo `unhealthy` — đó là bình thường, **không restart** (restart sẽ rollback và phải nạp lại từ đầu). Trước khi chạy, bảo đảm máy còn trống RAM (backend giới hạn 1536 MB). Chờ tới khi thấy dòng thành công:
 
 ```bash
 docker logs -f lms_backend 2>&1 | grep -E "Nap du lieu demo|APPLICATION FAILED|Caused by"
 ```
 
-Kết quả mong đợi: `Nap du lieu demo: 53 khoa moi, <vài nghìn> ghi danh (...)`. Nếu `APPLICATION FAILED`, dừng lại, đọc lỗi và báo người dùng. Không sửa dữ liệu bằng tay.
+Kết quả mong đợi: `Nap du lieu demo: <số> khoa moi, <vài nghìn> ghi danh (...)` (250 khóa mới trên server chưa có dữ liệu demo; ít hơn nếu một số khóa đã có). Nếu `APPLICATION FAILED`, dừng lại, đọc lỗi và báo người dùng. Không sửa dữ liệu bằng tay.
 
 ## 6. Tắt cờ nạp
 
@@ -92,7 +106,13 @@ SELECT (SELECT COUNT(*) FROM courses WHERE status=\"PUBLISHED\") published,
 curl -s https://46.224.175.90.nip.io/api/v1/categories | head -c 400
 ```
 
-Mong đợi: khoảng 14 danh mục (thêm 8 mới), vài chục khóa đã xuất bản, khoảng 130 tài khoản `@example.com`. Mở trang chủ, `/community`, một trang chi tiết khóa; đăng nhập thử một tài khoản demo (ví dụ giảng viên `codevolution@example.com`).
+Mong đợi: ít nhất 15 danh mục, số khóa đã xuất bản tăng thêm đúng bằng số khóa mới ở bước 5, khoảng 165 tài khoản `@example.com`. Kiểm tra mục tiêu khóa học:
+
+```bash
+docker exec lms_mysql sh -c 'mysql -uroot -p"$MYSQL_ROOT_PASSWORD" "$MYSQL_DATABASE" -e "SELECT COUNT(*) co_muc_tieu FROM courses WHERE learning_outcomes IS NOT NULL;"'
+```
+
+Phải >= 250. Mở trang chủ, `/community`, một trang chi tiết khóa; đăng nhập thử một tài khoản demo (ví dụ giảng viên `codevolution@example.com`).
 
 ## 9. Việc tùy chọn: đánh index embedding cho Course Discovery (AI)
 
