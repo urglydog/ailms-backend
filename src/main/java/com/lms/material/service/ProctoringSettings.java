@@ -27,8 +27,8 @@ public class ProctoringSettings {
     private boolean violationTypesEnforce = true;
 
     /** Danh sách loại (phân tách bằng dấu phẩy) chỉ ghi nhận, không cộng vào số đếm vi phạm / tự nộp bài. */
-    @Value("${proctoring.violation-types.advisory:EYE_GAZE_AWAY,LIP_MOVEMENT,TALKING_DETECTED,PHONE_DETECTED,BOOK_DETECTED}")
-    private String violationTypesAdvisory = "EYE_GAZE_AWAY,LIP_MOVEMENT,TALKING_DETECTED,PHONE_DETECTED,BOOK_DETECTED";
+    @Value("${proctoring.violation-types.advisory:EYE_GAZE_AWAY,LIP_MOVEMENT,TALKING_DETECTED,PHONE_DETECTED,BOOK_DETECTED,SOUND_DETECTED}")
+    private String violationTypesAdvisory = "EYE_GAZE_AWAY,LIP_MOVEMENT,TALKING_DETECTED,PHONE_DETECTED,BOOK_DETECTED,SOUND_DETECTED";
 
     @Value("${proctoring.frame.max-concurrent:8}")
     private int frameMaxConcurrent = 8;
