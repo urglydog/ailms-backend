@@ -15,7 +15,7 @@ public record DemoCatalog(Map<String, String> categories, List<Instructor> instr
     public record Course(
             String slug, String title, String description, String thumbnailUrl, String level, long price,
             String category, String status, int ageMonths, int ageDays, String lang, Instructor instructor,
-            List<Chapter> chapters) {}
+            List<Chapter> chapters, List<String> learningOutcomes, List<String> requirements, List<String> targetAudience) {}
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     public record Chapter(String title, List<Lesson> lessons) {}
