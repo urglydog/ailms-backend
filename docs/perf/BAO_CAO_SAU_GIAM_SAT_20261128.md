@@ -83,7 +83,7 @@ Thử ở local (10 người dùng ảo): 0% lỗi, p95 ~20 ms. Lần chạy đ�
 ## 5. Rà lại develop sau khi Thiện bật giám sát
 
 Cả `perf` (PR #241) và `feat/monitoring` (PR #243) đều đã vào develop, không thiếu commit. Hai việc còn mở bên server:
-**chưa có kết quả đo tải k6** (phần 2 và 5 của hướng dẫn), và **ổ đĩa còn ~5 GB** (hôm 25/11 còn 12 GB).
+**chưa có kết quả đo tải k6** (đã đo ngày 28/11, xem mục 10), và **ổ đĩa còn ~5 GB** (hôm 25/11 còn 12 GB).
 
 ## 6–7. Đợt 9: ghi tiến độ học và trang học bài
 
@@ -141,13 +141,39 @@ container cùng một key. Kiểm đầu–cuối qua backend:
 **Bài học vận hành:** đổi giá trị trong `.env` thì phải `docker compose up -d --force-recreate <service>`, không dùng
 `docker restart`. Trên server cũng có thể gặp y hệt.
 
+## 10. Kết quả đo tải k6 lần B trên server (28/11/2026)
+
+Chi tiết và ảnh: [DO_TAI_K6_LAN_B_20261128.md](DO_TAI_K6_LAN_B_20261128.md), số liệu gốc trong `k6/`.
+
+Server Hetzner CX23 (2 vCPU, 3,8 GB RAM), bản `develop` đợt 9. 50 người dùng ảo trong 4 phút 30 giây (tăng 1 phút,
+giữ 3 phút, giảm 30 giây), chỉ API đọc công khai, gọi thẳng `backend:8080` trong mạng Docker.
+
+| Chỉ số | Kết quả | Ngưỡng |
+| --- | --- | --- |
+| Tổng request / thông lượng | 27.456 / **101,4 req/s** (đỉnh Grafana ~125 req/s) | — |
+| Tỉ lệ lỗi | **0 %** | < 1 % |
+| p95 danh sách khóa học / chi tiết khóa học | **41,2 ms / 40,3 ms** | < 800 ms |
+| Độ trễ trung bình / p50 / p99 / lớn nhất | 13,7 / 8,7 / 73,4 / 297,9 ms | — |
+| RAM khả dụng thấp nhất | 982 MB, swap không tăng | > 300 MB |
+| Backend RAM / CPU lớn nhất | 822 MB (trần 1,5 GB) / 125 % trên 2 vCPU | — |
+| Kết nối DB HikariCP | tối đa ~4/20, không có kết nối chờ | — |
+| UptimeRobot (từ Châu Âu qua Internet) | 340–596 ms, không lần nào lỗi | — |
+
+Sau đo backend vẫn `healthy`, không tự khởi động lại, không có `ERROR`, không có 429. Không có cảnh báo Telegram vì
+không chạm ngưỡng, đúng kỳ vọng.
+
+**Kết luận:** cả ba ngưỡng đạt với dư địa lớn (p95 thấp hơn ngưỡng ~20 lần). Nút cổ chai là CPU backend chứ không phải
+RAM, nên **chưa cần nâng RAM** ở mức tải này.
+
+**Giới hạn:** chỉ API đọc công khai, không qua Caddy, không có đăng nhập, ghi DB, thanh toán, WebSocket hay AI. Muốn số
+liệu sát thực tế hơn: lần C với 100 người dùng ảo, kịch bản có đăng nhập và gửi tiến độ học.
+
 ---
 
 ## Việc còn lại (vận hành, không cần code)
 
 1. Phát hành bản `develop` mới nhất lên server (có đợt 9 và các commit hiệu năng của nhánh polish).
-2. Chạy bài đo tải k6 theo phần 2 và 5 của [HUONG_DAN_SERVER_DOT8.md](HUONG_DAN_SERVER_DOT8.md), chụp Grafana trong
-   lúc đo cho báo cáo.
+2. ~~Chạy bài đo tải k6~~ — **đã xong 28/11**, xem mục 10.
 3. Dọn ổ đĩa server (còn ~5 GB).
 4. Bấm thử các tab trang học bài trên bản develop.
 
