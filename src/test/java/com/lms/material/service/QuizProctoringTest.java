@@ -100,7 +100,7 @@ class QuizProctoringTest {
                 "HEAD_TURNED", "GAZE_AWAY", "AUDIO_VOICE_DETECTED", "DEVTOOLS_OPEN", "COPY_PASTE_BLOCKED",
                 "SCREENSHOT", "IDLE_TOO_LONG");
         List<String> moi = List.of("EYE_GAZE_AWAY", "TALKING_DETECTED", "LIP_MOVEMENT", "PHONE_DETECTED",
-                "BOOK_DETECTED", "IDENTITY_MISMATCH", "SPOOF_DETECTED");
+                "BOOK_DETECTED", "SOUND_DETECTED", "IDENTITY_MISMATCH", "SPOOF_DETECTED");
         when(quizAttemptRepository.findByIdForUpdate(1L)).thenReturn(Optional.of(attempt));
 
         for (String type : cu) {
@@ -127,6 +127,18 @@ class QuizProctoringTest {
         assertThat(res.shouldAutoSubmit()).isFalse();
         assertThat(attempt.getViolationCount()).isEqualTo(2);
         verify(quizAttemptRepository, never()).save(any());
+    }
+
+    @Test
+    void amThanhBatThuong_macDinhChiGhiNhan_khongCongSoDem() {
+        attempt.setViolationCount(2);
+        when(quizAttemptRepository.findByIdForUpdate(1L)).thenReturn(Optional.of(attempt));
+
+        QuizAttemptDto.ViolationRes res = service.recordViolation("hs@example.com", 1L, violation("SOUND_DETECTED"));
+
+        verify(quizAttemptViolationRepository).save(any(QuizAttemptViolation.class));
+        assertThat(res.violationCount()).isEqualTo(2);
+        assertThat(res.shouldAutoSubmit()).isFalse();
     }
 
     @Test

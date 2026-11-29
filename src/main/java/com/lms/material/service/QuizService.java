@@ -742,6 +742,10 @@ public class QuizService {
     /** Đồng thời là DANH SÁCH LOẠI VI PHẠM HỢP LỆ: {@link #recordViolation} từ chối loại không có ở đây khi
      * {@code proctoring.violation-types.enforce=true}. Thêm loại mới ở đây là đủ. 7 loại cuối (EYE_GAZE_AWAY đến
      * SPOOF_DETECTED) chuẩn bị sẵn cho giám sát v2 để các đợt sau không phải phát hành lại BE. */
+    /** Đuôi nhãn cho tín hiệu thị giác/âm thanh chạy trên trình duyệt: nhãn này vào prompt chấm rủi ro, để Gemini không
+     * diễn đạt các gợi ý độ tin cậy thấp thành "bằng chứng trực tiếp" của hành vi gian lận. */
+    private static final String HINT_SUFFIX = " (tín hiệu gợi ý từ camera/mic, chưa được xác minh)";
+
     private static final Map<String, String> VIOLATION_LABEL_VI = Map.ofEntries(
             Map.entry("TAB_SWITCH", "Chuyển tab"),
             Map.entry("WINDOW_BLUR", "Chuyển cửa sổ/ứng dụng khác"),
@@ -755,11 +759,12 @@ public class QuizService {
             Map.entry("COPY_PASTE_BLOCKED", "Cố gắng copy/paste hoặc chuột phải"),
             Map.entry("IDLE_TOO_LONG", "Không tương tác quá lâu"),
             Map.entry("SCREENSHOT", "Chụp hoặc quay màn hình"),
-            Map.entry("EYE_GAZE_AWAY", "Ánh mắt rời màn hình (đo mống mắt)"),
-            Map.entry("TALKING_DETECTED", "Mấp máy môi kèm giọng nói"),
-            Map.entry("LIP_MOVEMENT", "Mấp máy môi không có tiếng"),
-            Map.entry("PHONE_DETECTED", "Phát hiện điện thoại"),
-            Map.entry("BOOK_DETECTED", "Phát hiện sách/tài liệu"),
+            Map.entry("EYE_GAZE_AWAY", "Ánh mắt rời màn hình (đo mống mắt)" + HINT_SUFFIX),
+            Map.entry("TALKING_DETECTED", "Mấp máy môi kèm giọng nói" + HINT_SUFFIX),
+            Map.entry("LIP_MOVEMENT", "Mấp máy môi không có tiếng" + HINT_SUFFIX),
+            Map.entry("PHONE_DETECTED", "Phát hiện vật giống điện thoại" + HINT_SUFFIX),
+            Map.entry("BOOK_DETECTED", "Phát hiện vật giống sách/tài liệu" + HINT_SUFFIX),
+            Map.entry("SOUND_DETECTED", "Có âm thanh bất thường nhưng không thấy môi mấp máy" + HINT_SUFFIX),
             Map.entry("IDENTITY_MISMATCH", "Khuôn mặt không khớp hồ sơ"),
             Map.entry("SPOOF_DETECTED", "Nghi dùng ảnh/video giả mặt")
     );
