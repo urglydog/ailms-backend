@@ -93,6 +93,9 @@ public class DemoDataLoader {
             final DemoCatalog catalog = extra != null ? merge(base, extra) : base;
             tx.executeWithoutResult(status -> {
                 backdates.clear();
+                // Nạp hàng nghìn bản ghi trong 1 giao dịch: tự flush trước MỖI truy vấn khiến thời gian tăng theo bình phương.
+                // ID kiểu IDENTITY vẫn INSERT ngay khi save, nên chỉ cần flush lúc em.flush()/commit.
+                em.setFlushMode(jakarta.persistence.FlushModeType.COMMIT);
                 String hash = encoder.encode(password);
                 LocalDateTime now = LocalDateTime.now();
                 Random rnd = new Random(SEED + 1);
@@ -144,7 +147,7 @@ public class DemoDataLoader {
                     int ageDays = d.ageDays() > 0 ? d.ageDays() : d.ageMonths() * 30;
                     inputs.add(new CourseInput(lessonCount, d.price(), ageDays, published, totalSec));
                     if (courses.existsBySlug(d.slug())) {
-                        refreshExisting(jdbc, d);
+                        refreshExisting(jdbc, mapper, d);
                         continue;
                     }
                     Course course = new Course();
@@ -160,6 +163,9 @@ public class DemoDataLoader {
                     course.setReferralCode(UUID.randomUUID().toString().replace("-", "").substring(0, 10));
                     course.setStatus(CourseStatus.valueOf(d.status()));
                     course.setTotalLessons(lessonCount);
+                    course.setLearningOutcomes(listOf(d.learningOutcomes()));
+                    course.setRequirements(listOf(d.requirements()));
+                    course.setTargetAudience(listOf(d.targetAudience()));
                     if (course.getStatus() == CourseStatus.PENDING) {
                         course.setResubmitCount(1);
                     }
@@ -346,6 +352,21 @@ public class DemoDataLoader {
         };
     }
 
+    private static List<String> listOf(List<String> values) {
+        return values == null ? new ArrayList<>() : new ArrayList<>(values);
+    }
+
+    private void updateGoals(JdbcTemplate jdbc, ObjectMapper mapper, String column, List<String> values, String slug) {
+        if (values == null || values.isEmpty()) {
+            return;
+        }
+        try {
+            jdbc.update("UPDATE courses SET " + column + " = ? WHERE slug = ?", mapper.writeValueAsString(values), slug);
+        } catch (com.fasterxml.jackson.core.JsonProcessingException e) {
+            throw new IllegalStateException("Khong chuyen duoc danh sach muc tieu cua khoa " + slug, e);
+        }
+    }
+
     private DemoCatalog readCatalog(ObjectMapper mapper, String resource) throws java.io.IOException {
         try (InputStream in = getClass().getResourceAsStream(resource)) {
             return in == null ? null : mapper.readValue(in, DemoCatalog.class);
@@ -372,9 +393,13 @@ public class DemoDataLoader {
      * Khóa demo đã tồn tại: nội dung hiển thị (tên, mô tả, ảnh bìa, tên chương và mô tả bài) do bộ nạp sở hữu nên được
      * đồng bộ theo file mới nhất. Không đụng tới giá, trạng thái, ghi danh hay bất kỳ dữ liệu hoạt động nào.
      */
-    private void refreshExisting(JdbcTemplate jdbc, DemoCatalog.Course d) {
+    private void refreshExisting(JdbcTemplate jdbc, ObjectMapper mapper, DemoCatalog.Course d) {
         jdbc.update("UPDATE courses SET title = ?, description = ?, thumbnail_url = ? WHERE slug = ?",
                 d.title(), d.description(), d.thumbnailUrl(), d.slug());
+        // Chỉ ghi mục tiêu khi file có dữ liệu, để không xóa nội dung đã nhập tay.
+        updateGoals(jdbc, mapper, "learning_outcomes", d.learningOutcomes(), d.slug());
+        updateGoals(jdbc, mapper, "requirements", d.requirements(), d.slug());
+        updateGoals(jdbc, mapper, "target_audience", d.targetAudience(), d.slug());
         Long courseId = jdbc.queryForObject("SELECT id FROM courses WHERE slug = ?", Long.class, d.slug());
         int order = 0;
         for (DemoCatalog.Chapter ch : d.chapters()) {
