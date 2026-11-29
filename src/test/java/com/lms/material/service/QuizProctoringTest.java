@@ -1,0 +1,205 @@
+package com.lms.material.service;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.inOrder;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
+
+import com.lms.auth.entity.User;
+import com.lms.common.exception.AccessDeniedDomainException;
+import com.lms.common.exception.InvalidRequestException;
+import com.lms.material.dto.QuizAttemptDto;
+import com.lms.material.entity.Quiz;
+import com.lms.material.entity.QuizAttempt;
+import com.lms.material.entity.QuizAttemptViolation;
+import com.lms.material.repository.QuizAttemptRepository;
+import com.lms.material.repository.QuizAttemptViolationRepository;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.ArgumentCaptor;
+import org.mockito.InOrder;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.Spy;
+import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.transaction.PlatformTransactionManager;
+import org.springframework.transaction.support.TransactionTemplate;
+
+/** Giám sát thi phía BE: whitelist loại vi phạm và lời gọi Gemini nằm NGOÀI giao dịch, fail-open khi AI-worker không phản hồi. */
+@ExtendWith(MockitoExtension.class)
+class QuizProctoringTest {
+
+    @Mock private com.lms.material.repository.QuizRepository quizRepository;
+    @Mock private com.lms.material.repository.QuizQuestionRepository quizQuestionRepository;
+    @Mock private com.lms.material.repository.QuizOptionRepository quizOptionRepository;
+    @Mock private QuizAttemptRepository quizAttemptRepository;
+    @Mock private com.lms.material.repository.QuizAnswerRepository quizAnswerRepository;
+    @Mock private com.lms.auth.repository.UserRepository userRepository;
+    @Mock private com.lms.auth.security.AccountRestrictionService accountRestrictionService;
+    @Mock private com.lms.catalog.repository.CourseRepository courseRepository;
+    @Mock private com.lms.enrollment.repository.EnrollmentRepository enrollmentRepository;
+    @Mock private org.springframework.web.client.RestTemplate restTemplate;
+    @Mock private com.lms.common.config.AiWorkerConfig aiWorkerConfig;
+    @Mock private com.lms.enrollment.service.LessonProgressService lessonProgressService;
+    @Mock private QuizAttemptViolationRepository quizAttemptViolationRepository;
+    @Mock private com.lms.material.repository.ProctoringRecordingRepository proctoringRecordingRepository;
+    @Mock private com.lms.common.storage.StorageService storageService;
+    @Mock private org.springframework.context.ApplicationEventPublisher eventPublisher;
+    @Mock private com.lms.auth.service.XpService xpService;
+    @Mock private ProctoringFrameClient proctoringFrameClient;
+    @Spy private ProctoringSettings proctoringSettings = new ProctoringSettings();
+    @Spy private TransactionTemplate transactionTemplate = new TransactionTemplate(org.mockito.Mockito.mock(PlatformTransactionManager.class));
+    @InjectMocks private QuizService service;
+
+    private QuizAttempt attempt;
+
+    @BeforeEach
+    void setUp() {
+        User u = new User();
+        u.setEmail("hs@example.com");
+        Quiz quiz = new Quiz();
+        quiz.setIsProctored(true);
+        quiz.setMaxViolations(3);
+        attempt = new QuizAttempt();
+        attempt.setUser(u);
+        attempt.setQuiz(quiz);
+        attempt.setStatus("IN_PROGRESS");
+        attempt.setViolationCount(0);
+    }
+
+    private QuizAttemptDto.ViolationReq violation(String type) {
+        return new QuizAttemptDto.ViolationReq(type, "chi tiết", 12);
+    }
+
+    private QuizAttemptDto.ProctorFrameReq frame() {
+        return new QuizAttemptDto.ProctorFrameReq("AAAA", "image/jpeg", 30);
+    }
+
+    // ---------- whitelist loại vi phạm ----------
+
+    @Test
+    void loaiViPhamLa_biTuChoi_vaKhongGhiGi() {
+        assertThatThrownBy(() -> service.recordViolation("hs@example.com", 1L, violation("KHONG_CO_LOAI_NAY")))
+                .isInstanceOf(InvalidRequestException.class);
+        assertThatThrownBy(() -> service.recordViolation("hs@example.com", 1L, violation(null)))
+                .isInstanceOf(InvalidRequestException.class);
+        verify(quizAttemptViolationRepository, never()).save(any());
+    }
+
+    @Test
+    void moiLoaiDangDuocFeVaMobileGui_vanGhiDuoc() {
+        List<String> cu = List.of("TAB_SWITCH", "WINDOW_BLUR", "FULLSCREEN_EXIT", "NO_FACE", "MULTIPLE_FACES",
+                "HEAD_TURNED", "GAZE_AWAY", "AUDIO_VOICE_DETECTED", "DEVTOOLS_OPEN", "COPY_PASTE_BLOCKED",
+                "SCREENSHOT", "IDLE_TOO_LONG");
+        List<String> moi = List.of("EYE_GAZE_AWAY", "TALKING_DETECTED", "LIP_MOVEMENT", "PHONE_DETECTED",
+                "BOOK_DETECTED", "IDENTITY_MISMATCH", "SPOOF_DETECTED");
+        when(quizAttemptRepository.findByIdForUpdate(1L)).thenReturn(Optional.of(attempt));
+
+        for (String type : cu) {
+            service.recordViolation("hs@example.com", 1L, violation(type));
+        }
+        for (String type : moi) {
+            service.recordViolation("hs@example.com", 1L, violation(type));
+        }
+
+        ArgumentCaptor<QuizAttemptViolation> saved = ArgumentCaptor.forClass(QuizAttemptViolation.class);
+        verify(quizAttemptViolationRepository, org.mockito.Mockito.times(cu.size() + moi.size())).save(saved.capture());
+        assertThat(saved.getAllValues()).extracting(QuizAttemptViolation::getType).containsAll(cu).containsAll(moi);
+    }
+
+    @Test
+    void tatCoEnforce_nhanMoiChuoiNhuTruocDay() {
+        proctoringSettings.setViolationTypesEnforce(false);
+        when(quizAttemptRepository.findByIdForUpdate(1L)).thenReturn(Optional.of(attempt));
+
+        service.recordViolation("hs@example.com", 1L, violation("LOAI_TU_DAT"));
+
+        verify(quizAttemptViolationRepository).save(any(QuizAttemptViolation.class));
+    }
+
+    // ---------- analyzeProctorFrame ----------
+
+    @Test
+    void khungHinhBatThuong_ghiViPham_vaGoiAiWorkerGiuaHaiGiaoDichNganRieng() {
+        when(quizAttemptRepository.findById(5L)).thenReturn(Optional.of(attempt));
+        when(quizAttemptRepository.findByIdForUpdate(5L)).thenReturn(Optional.of(attempt));
+        Map<String, Object> ai = new HashMap<>();
+        ai.put("person_count", 2);
+        ai.put("gaze_direction", "screen");
+        ai.put("reasoning", "Có hai người trong khung hình");
+        when(proctoringFrameClient.analyze(any())).thenReturn(ai);
+
+        QuizAttemptDto.ProctorFrameRes res = service.analyzeProctorFrame("hs@example.com", 5L, frame());
+
+        assertThat(res.flagged()).isTrue();
+        assertThat(res.violationCount()).isEqualTo(1);
+        ArgumentCaptor<QuizAttemptViolation> saved = ArgumentCaptor.forClass(QuizAttemptViolation.class);
+        verify(quizAttemptViolationRepository).save(saved.capture());
+        assertThat(saved.getValue().getType()).isEqualTo("MULTIPLE_FACES");
+
+        // Thứ tự: (1) giao dịch đọc quyền → (2) gọi AI-worker → (3) giao dịch ghi. Gọi AI ở giữa = ngoài mọi giao dịch.
+        InOrder order = inOrder(transactionTemplate, proctoringFrameClient);
+        order.verify(transactionTemplate).execute(any());
+        order.verify(proctoringFrameClient).analyze(any());
+        order.verify(transactionTemplate).execute(any());
+    }
+
+    @Test
+    void khungHinhBinhThuong_khongGhiViPham() {
+        when(quizAttemptRepository.findById(5L)).thenReturn(Optional.of(attempt));
+        Map<String, Object> ai = new HashMap<>();
+        ai.put("person_count", 1);
+        ai.put("gaze_direction", "screen");
+        when(proctoringFrameClient.analyze(any())).thenReturn(ai);
+
+        QuizAttemptDto.ProctorFrameRes res = service.analyzeProctorFrame("hs@example.com", 5L, frame());
+
+        assertThat(res.flagged()).isFalse();
+        assertThat(res.personCount()).isEqualTo(1);
+        verify(quizAttemptViolationRepository, never()).save(any());
+    }
+
+    @Test
+    void aiWorkerKhongPhanHoi_failOpen_khongTinhLaViPham() {
+        attempt.setViolationCount(2);
+        when(quizAttemptRepository.findById(5L)).thenReturn(Optional.of(attempt));
+        when(proctoringFrameClient.analyze(any())).thenReturn(null);
+
+        QuizAttemptDto.ProctorFrameRes res = service.analyzeProctorFrame("hs@example.com", 5L, frame());
+
+        assertThat(res.flagged()).isFalse();
+        assertThat(res.personCount()).isNull();
+        assertThat(res.gazeDirection()).isNull();
+        assertThat(res.violationCount()).isEqualTo(2);
+        assertThat(res.maxViolations()).isEqualTo(3);
+        assertThat(res.shouldAutoSubmit()).isFalse();
+        verify(quizAttemptViolationRepository, never()).save(any());
+    }
+
+    @Test
+    void khongPhaiChuBaiThi_biTuChoi_vaKhongGoiAiWorker() {
+        when(quizAttemptRepository.findById(5L)).thenReturn(Optional.of(attempt));
+
+        assertThatThrownBy(() -> service.analyzeProctorFrame("nguoi.la@example.com", 5L, frame()))
+                .isInstanceOf(AccessDeniedDomainException.class);
+        verify(proctoringFrameClient, never()).analyze(any());
+    }
+
+    @Test
+    void baiThiKhongBatGiamSat_biTuChoi_vaKhongGoiAiWorker() {
+        attempt.getQuiz().setIsProctored(false);
+        when(quizAttemptRepository.findById(5L)).thenReturn(Optional.of(attempt));
+
+        assertThatThrownBy(() -> service.analyzeProctorFrame("hs@example.com", 5L, frame()))
+                .isInstanceOf(AccessDeniedDomainException.class);
+        verify(proctoringFrameClient, never()).analyze(any());
+    }
+}
