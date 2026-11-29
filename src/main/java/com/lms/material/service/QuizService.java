@@ -48,6 +48,9 @@ public class QuizService {
     private final StorageService storageService;
     private final org.springframework.context.ApplicationEventPublisher eventPublisher;
     private final XpService xpService;
+    private final ProctoringFrameClient proctoringFrameClient;
+    private final ProctoringSettings proctoringSettings;
+    private final org.springframework.transaction.support.TransactionTemplate transactionTemplate;
     private final Tika tika = new Tika();
 
     /** Cùng ngưỡng "đạt" đã dùng ở Gradebook/LessonProgressService.recalculateEnrollmentProgress
@@ -734,6 +737,9 @@ public class QuizService {
      * trước đây gửi thẳng mã enum thô (vd "GAZE_AWAY", "IDLE_TOO_LONG") vào prompt, Gemini lặp lại
      * y nguyên các mã này trong `explanation` — giảng viên đọc thấy tên biến nội bộ thay vì câu
      * chữ dễ hiểu. */
+    /** Đồng thời là DANH SÁCH LOẠI VI PHẠM HỢP LỆ: {@link #recordViolation} từ chối loại không có ở đây khi
+     * {@code proctoring.violation-types.enforce=true}. Thêm loại mới ở đây là đủ. 7 loại cuối (EYE_GAZE_AWAY đến
+     * SPOOF_DETECTED) chuẩn bị sẵn cho giám sát v2 để các đợt sau không phải phát hành lại BE. */
     private static final Map<String, String> VIOLATION_LABEL_VI = Map.ofEntries(
             Map.entry("TAB_SWITCH", "Chuyển tab"),
             Map.entry("WINDOW_BLUR", "Chuyển cửa sổ/ứng dụng khác"),
@@ -745,7 +751,15 @@ public class QuizService {
             Map.entry("AUDIO_VOICE_DETECTED", "Phát hiện giọng nói kéo dài"),
             Map.entry("DEVTOOLS_OPEN", "Mở công cụ nhà phát triển (DevTools)"),
             Map.entry("COPY_PASTE_BLOCKED", "Cố gắng copy/paste hoặc chuột phải"),
-            Map.entry("IDLE_TOO_LONG", "Không tương tác quá lâu")
+            Map.entry("IDLE_TOO_LONG", "Không tương tác quá lâu"),
+            Map.entry("SCREENSHOT", "Chụp hoặc quay màn hình"),
+            Map.entry("EYE_GAZE_AWAY", "Ánh mắt rời màn hình (đo mống mắt)"),
+            Map.entry("TALKING_DETECTED", "Mấp máy môi kèm giọng nói"),
+            Map.entry("LIP_MOVEMENT", "Mấp máy môi không có tiếng"),
+            Map.entry("PHONE_DETECTED", "Phát hiện điện thoại"),
+            Map.entry("BOOK_DETECTED", "Phát hiện sách/tài liệu"),
+            Map.entry("IDENTITY_MISMATCH", "Khuôn mặt không khớp hồ sơ"),
+            Map.entry("SPOOF_DETECTED", "Nghi dùng ảnh/video giả mặt")
     );
 
     /** Xem docblock ở lời gọi trong {@link #submitAttempt}. */
@@ -787,6 +801,11 @@ public class QuizService {
      * thật thay cho {@code localStorage} trước đây (client-trust, mất sạch khi đóng tab). */
     @Transactional
     public QuizAttemptDto.ViolationRes recordViolation(String studentEmail, Long attemptId, QuizAttemptDto.ViolationReq req) {
+        // Whitelist loại vi phạm (trước đây nhận mọi chuỗi). Tắt nhanh bằng PROCTORING_VIOLATION_TYPES_ENFORCE=false.
+        if (proctoringSettings.isViolationTypesEnforce()
+                && (req.type() == null || !VIOLATION_LABEL_VI.containsKey(req.type()))) {
+            throw new com.lms.common.exception.InvalidRequestException("Loại vi phạm không được hỗ trợ.");
+        }
         // PESSIMISTIC_WRITE — nhiều nguồn (event rời rạc từ FE + quét webcam định kỳ) có thể gọi
         // gần như đồng thời cho cùng 1 attempt; khoá dòng để đọc-cộng-ghi violationCount bên dưới
         // không bị lost-update.
@@ -807,6 +826,12 @@ public class QuizService {
         violation.setOffsetSec(req.clientOffsetSec());
         quizAttemptViolationRepository.save(violation);
 
+        // Loại "chỉ ghi nhận" (tín hiệu thị giác mới, chưa hiệu chỉnh): giảng viên vẫn thấy trong video/danh sách và AI
+        // chấm rủi ro vẫn tính, nhưng KHÔNG cộng số đếm để 1 lần báo nhầm không làm học viên bị tự nộp bài.
+        if (proctoringSettings.isAdvisory(req.type())) {
+            return new QuizAttemptDto.ViolationRes(attempt.getViolationCount(), attempt.getQuiz().getMaxViolations(), false);
+        }
+
         int newCount = attempt.getViolationCount() + 1;
         attempt.setViolationCount(newCount);
         quizAttemptRepository.save(attempt);
@@ -819,24 +844,31 @@ public class QuizService {
     /** UC-ANTICHEAT — xác minh khung hình webcam bằng Gemini Vision thật (đếm người + đánh giá
      * hướng nhìn), gọi đồng bộ AI-worker đúng khuôn {@link #explainWrongAnswer}. Bất thường thì
      * ghi nhận luôn qua {@link #recordViolation} — dùng chung 1 đường ghi nhận, không tách logic. */
-    @Transactional
+    // KHÔNG đặt @Transactional ở đây: lời gọi Gemini mất 1–3 giây, nếu nằm trong giao dịch sẽ giữ 1 kết nối DB
+    // (pool mặc định 20) suốt thời gian chờ. Chia 3 bước: (1) giao dịch ngắn kiểm tra quyền, (2) gọi AI-worker
+    // ngoài giao dịch, (3) giao dịch ngắn ghi vi phạm. `recordViolation` là @Transactional nhưng gọi nội bộ qua
+    // `this` không đi qua proxy, nên bước 3 phải bọc bằng TransactionTemplate.
     public QuizAttemptDto.ProctorFrameRes analyzeProctorFrame(String studentEmail, Long attemptId, QuizAttemptDto.ProctorFrameReq req) {
-        QuizAttempt attempt = quizAttemptRepository.findById(attemptId)
-                .orElseThrow(() -> new ResourceNotFoundException("QuizAttempt", attemptId));
-        if (!attempt.getUser().getEmail().equals(studentEmail)) {
-            throw new AccessDeniedDomainException("Ban khong co quyen gui khung hinh cho bai thi nay");
-        }
-        if (!Boolean.TRUE.equals(attempt.getQuiz().getIsProctored())) {
-            throw new AccessDeniedDomainException("Bai thi nay khong bat giam sat AI");
-        }
+        int[] counts = transactionTemplate.execute(status -> {
+            QuizAttempt attempt = quizAttemptRepository.findById(attemptId)
+                    .orElseThrow(() -> new ResourceNotFoundException("QuizAttempt", attemptId));
+            if (!attempt.getUser().getEmail().equals(studentEmail)) {
+                throw new AccessDeniedDomainException("Ban khong co quyen gui khung hinh cho bai thi nay");
+            }
+            if (!Boolean.TRUE.equals(attempt.getQuiz().getIsProctored())) {
+                throw new AccessDeniedDomainException("Bai thi nay khong bat giam sat AI");
+            }
+            Integer max = attempt.getQuiz().getMaxViolations();
+            return new int[] {attempt.getViolationCount(), max == null ? -1 : max};
+        });
+        Integer currentCount = counts[0];
+        Integer maxViolationsNow = counts[1] < 0 ? null : counts[1];
 
         Map<String, Object> payload = Map.of("image_base64", req.imageBase64(), "mime_type", req.mimeType());
-        Map res;
-        try {
-            res = restTemplate.postForObject(aiWorkerConfig.getBaseUrl() + "/api/v1/proctoring/analyze-frame", payload, Map.class);
-        } catch (Exception e) {
-            // AI-worker khong phan hoi duoc — khong tinh la vi pham (fail-open), chi bo qua lan quet nay.
-            return new QuizAttemptDto.ProctorFrameRes(null, null, false, attempt.getViolationCount(), attempt.getQuiz().getMaxViolations(), false);
+        Map res = proctoringFrameClient.analyze(payload);
+        if (res == null) {
+            // Hết chỗ đồng thời / quá thời gian / AI-worker lỗi — không tính là vi phạm (fail-open), bỏ qua lượt quét này.
+            return new QuizAttemptDto.ProctorFrameRes(null, null, false, currentCount, maxViolationsNow, false);
         }
 
         Integer personCount = res != null && res.get("person_count") != null ? ((Number) res.get("person_count")).intValue() : null;
@@ -844,7 +876,7 @@ public class QuizService {
 
         boolean flagged = (personCount != null && personCount != 1) || (gazeDirection != null && !"screen".equals(gazeDirection));
         if (!flagged) {
-            return new QuizAttemptDto.ProctorFrameRes(personCount, gazeDirection, false, attempt.getViolationCount(), attempt.getQuiz().getMaxViolations(), false);
+            return new QuizAttemptDto.ProctorFrameRes(personCount, gazeDirection, false, currentCount, maxViolationsNow, false);
         }
 
         String type = personCount != null && personCount == 0 ? "NO_FACE"
@@ -857,8 +889,8 @@ public class QuizService {
         String reasoning = res.get("reasoning") != null ? String.valueOf(res.get("reasoning")) : null;
         String detail = reasoning != null && !reasoning.isBlank() ? reasoning
                 : "Gemini Vision phát hiện bất thường (person_count=" + personCount + ", gaze_direction=" + gazeDirection + ")";
-        QuizAttemptDto.ViolationRes violationRes = recordViolation(studentEmail, attemptId,
-                new QuizAttemptDto.ViolationReq(type, detail, req.clientOffsetSec()));
+        QuizAttemptDto.ViolationRes violationRes = transactionTemplate.execute(status -> recordViolation(studentEmail, attemptId,
+                new QuizAttemptDto.ViolationReq(type, detail, req.clientOffsetSec())));
 
         return new QuizAttemptDto.ProctorFrameRes(personCount, gazeDirection, true,
                 violationRes.violationCount(), violationRes.maxViolations(), violationRes.shouldAutoSubmit());
