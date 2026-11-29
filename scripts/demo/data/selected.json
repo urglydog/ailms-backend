@@ -1,0 +1,5078 @@
+[
+ {
+  "id": "PLQ_-wTi3ayEg",
+  "title": "Firebase Crash course",
+  "channel": "Net Ninja",
+  "channelId": "UCW5YeuERMmlnqo4oq8vwUpg",
+  "itemCount": 13,
+  "usable": 13,
+  "totalHours": 1.6,
+  "medianMin": 7.5,
+  "score": 100,
+  "flags": [],
+  "firstTitles": [
+   "Firebase Crash Course (Auth & Firestore) #1 - Intro & Firebase Setup",
+   "Firebase Crash Course (Auth & Firestore) #2 - Email & Password Authentication",
+   "Firebase Crash Course (Auth & Firestore) #3 - Logging Users In & Out",
+   "Firebase Crash Course (Auth & Firestore) #4 - Realtime Auth Subscription"
+  ],
+  "cat": "lap-trinh-web"
+ },
+ {
+  "id": "PLC3y8-rFHvwhZHH2BksCOYAxLmYrQL__H",
+  "title": "AI SDK V5 Tutorials",
+  "channel": "Codevolution",
+  "channelId": "UC80PWRj_ZU8Zu0HSMNVwKWw",
+  "itemCount": 31,
+  "usable": 31,
+  "totalHours": 6.6,
+  "medianMin": 10.3,
+  "score": 100,
+  "flags": [],
+  "firstTitles": [
+   "AI SDK V5 Tutorial - 1- Introduction",
+   "AI SDK V5 Tutorial - 2 - Project Setup",
+   "AI SDK V5 Tutorial - 3 - Generate Text",
+   "AI SDK V5 Tutorial - 4 - Stream Text"
+  ],
+  "cat": "lap-trinh-web"
+ },
+ {
+  "id": "PLillGF-RfqbYhQsN5WMXy6VsDMKGadrJ-",
+  "title": "Laravel From Scratch",
+  "channel": "Traversy Media",
+  "channelId": "UC29ju8bIPH5as8OGnQzwJyA",
+  "itemCount": 13,
+  "usable": 13,
+  "totalHours": 3.5,
+  "medianMin": 16.7,
+  "score": 100,
+  "flags": [],
+  "firstTitles": [
+   "Laravel From Scratch [Part 1] - Series Introduction",
+   "Laravel From Scratch [Part 2] - Environment Setup & Laravel Installation",
+   "Laravel From Scratch [Part 3] - Basic Routing & Controllers",
+   "Laravel From Scratch [Part 4] - Blade Templating & Compiling Assets"
+  ],
+  "cat": "lap-trinh-web"
+ },
+ {
+  "id": "PL3VM-unCzF8iRyPotjFsgy7EfuCITvr_3",
+  "title": "Learn Vue 2: Step By Step",
+  "channel": "Laracasts",
+  "channelId": "UC3s5g0_lyZYOu8Jjo27udAQ",
+  "itemCount": 33,
+  "usable": 33,
+  "totalHours": 4.5,
+  "medianMin": 6.3,
+  "score": 100,
+  "flags": [],
+  "firstTitles": [
+   "Learn Vue 2: Part 1 - Basic Databinding",
+   "Learn Vue 2: Part 2 - Setup Vue Devtools",
+   "Learn Vue 2: Part 3 - Lists",
+   "Learn Vue 2: Part 4 - Vue Event Listeners"
+  ],
+  "cat": "lap-trinh-web"
+ },
+ {
+  "id": "PLZlA0Gpn_vH-cEDOofOujFIknfZZpIk3a",
+  "title": "Introduction to Web Development",
+  "channel": "Web Dev Simplified",
+  "channelId": "UCFbNIlppjAuEX4znoulh0Cw",
+  "itemCount": 11,
+  "usable": 11,
+  "totalHours": 3.5,
+  "medianMin": 15.6,
+  "score": 100,
+  "flags": [],
+  "firstTitles": [
+   "Introduction to Web Development || Setup || Part 1",
+   "Introduction to Web Development || Understanding the Web || Part 2",
+   "Introduction to HTML || Your First Web Page || Part 1",
+   "Introduction to HTML || Basic HTML Elements || Part 2"
+  ],
+  "cat": "lap-trinh-web"
+ },
+ {
+  "id": "PL4-IK0AVhVjM0xE0K2uZRvsM7LkIhsPT-",
+  "title": "HTML & CSS for beginners",
+  "channel": "Kevin Powell",
+  "channelId": "UCJZv4d5rbIKd4QHMPkcABCw",
+  "itemCount": 26,
+  "usable": 24,
+  "totalHours": 4.9,
+  "medianMin": 11.3,
+  "score": 92,
+  "flags": [
+   "2 video riêng tư/đã xóa"
+  ],
+  "firstTitles": [
+   "HTML and CSS for Beginners Part 1: Introduction to HTML",
+   "HTML and CSS for Beginners Part 2: Building your first web page!",
+   "HTML & CSS for Beginners Part 3: Paragraphs and Headings",
+   "HTML & CSS for Beginners Part 4: Bold and Italic text and HTML comments"
+  ],
+  "cat": "lap-trinh-web"
+ },
+ {
+  "id": "PL0Zuz27SZ-6O6B63J0GYHeNDzBMKE7RSD",
+  "title": "How To in JavaScript",
+  "channel": "Dave Gray",
+  "channelId": "UCY38RvRIxYODO4penyxUwTg",
+  "itemCount": 14,
+  "usable": 14,
+  "totalHours": 5.9,
+  "medianMin": 20.6,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "8 Javascript Solutions You HAVE TO KNOW",
+   "I Have Only One Javascript Question",
+   "10 Javascript Functions Examples You Can Use to Save Time",
+   "How to Build a REST API with Javascript | Node and Express JS Basics Tutorial"
+  ],
+  "cat": "lap-trinh-web"
+ },
+ {
+  "id": "PL4cUxeGkcC9iA2_S2wIeolG6GoOvIPvw3",
+  "title": "Copilot CLI Crash Course",
+  "channel": "Net Ninja",
+  "channelId": "UCW5YeuERMmlnqo4oq8vwUpg",
+  "itemCount": 11,
+  "usable": 11,
+  "totalHours": 1.4,
+  "medianMin": 8.3,
+  "score": 100,
+  "flags": [],
+  "firstTitles": [
+   "Copilot CLI Tutorial #1 - Intro & Setup",
+   "Copilot CLI Tutorial #2 - Commands",
+   "Copilot CLI Tutorial #3 - Code Changes",
+   "Copilot CLI Tutorial #4 - Custom Instructions"
+  ],
+  "cat": "lap-trinh-web"
+ },
+ {
+  "id": "PLC3y8-rFHvwgVmqbtQkPDxkvDf6w5_eGA",
+  "title": "Expo Router Tutorial",
+  "channel": "Codevolution",
+  "channelId": "UC80PWRj_ZU8Zu0HSMNVwKWw",
+  "itemCount": 15,
+  "usable": 15,
+  "totalHours": 1.7,
+  "medianMin": 6.2,
+  "score": 100,
+  "flags": [],
+  "firstTitles": [
+   "Expo Router Tutorial - 1 - Introduction",
+   "Expo Router Tutorial - 2 - Project Setup",
+   "Expo Router Tutorial - 3 - File-based Routing",
+   "Expo Router Tutorial - 4 - Dynamic Routes"
+  ],
+  "cat": "lap-trinh-web"
+ },
+ {
+  "id": "PLillGF-RfqbYRpji8t4SxUkMxfowG4Kqp",
+  "title": "Node.js & Express From Scratch",
+  "channel": "Traversy Media",
+  "channelId": "UC29ju8bIPH5as8OGnQzwJyA",
+  "itemCount": 12,
+  "usable": 12,
+  "totalHours": 3.5,
+  "medianMin": 16.7,
+  "score": 100,
+  "flags": [],
+  "firstTitles": [
+   "Node.js & Express From Scratch [Part 1] - Intro & Environment",
+   "Node.js & Express From Scratch [Part 2] - App Setup & Express Install",
+   "Node.js & Express From Scratch [Part 3] - Pug Template Engine",
+   "Node.js & Express From Scratch [Part 4] - Mongoose & Model Setup"
+  ],
+  "cat": "lap-trinh-web"
+ },
+ {
+  "id": "PL3VM-unCzF8iPERY07XRw0JXG_c50CapR",
+  "title": "Laravel 5.4 From Scratch",
+  "channel": "Laracasts",
+  "channelId": "UC3s5g0_lyZYOu8Jjo27udAQ",
+  "itemCount": 32,
+  "usable": 32,
+  "totalHours": 4.2,
+  "medianMin": 6.5,
+  "score": 100,
+  "flags": [],
+  "firstTitles": [
+   "Laravel From Scratch: Part 1 - Installation and Composer",
+   "Laravel From Scratch: Part 2 - Basic Routing and Views",
+   "Laravel From Scratch: Part 3 - Laravel Valet is Your Best Friend",
+   "Laravel From Scratch: Part 4 - Database Setup and Sequel Pro"
+  ],
+  "cat": "lap-trinh-web"
+ },
+ {
+  "id": "PLZlA0Gpn_vH_uZs4vJMIhcinABSTUH2bY",
+  "title": "Introduction to Node.js",
+  "channel": "Web Dev Simplified",
+  "channelId": "UCFbNIlppjAuEX4znoulh0Cw",
+  "itemCount": 13,
+  "usable": 13,
+  "totalHours": 6.9,
+  "medianMin": 28.9,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "Your First Node.js Web Server",
+   "How To Setup Payments With Node.js And Stripe",
+   "Build a Weather App With JavaScript",
+   "Build A REST API With Node.js, Express, & MongoDB - Quick"
+  ],
+  "cat": "lap-trinh-web"
+ },
+ {
+  "id": "PL4-IK0AVhVjNMUcnzWixthjBKlOMgh-q4",
+  "title": "Next steps after the very basics",
+  "channel": "Kevin Powell",
+  "channelId": "UCJZv4d5rbIKd4QHMPkcABCw",
+  "itemCount": 9,
+  "usable": 9,
+  "totalHours": 4.6,
+  "medianMin": 17.2,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "Flexbox or grid - How to decide?",
+   "5 simple tips to making responsive layouts the easy way",
+   "Learn CSS Grid the easy way",
+   "Learn flexbox the easy way"
+  ],
+  "cat": "lap-trinh-web"
+ },
+ {
+  "id": "PL0Zuz27SZ-6NamGNr7dEqzNFEcZ_FAUVX",
+  "title": "Python Django Tutorials for Beginners",
+  "channel": "Dave Gray",
+  "channelId": "UCY38RvRIxYODO4penyxUwTg",
+  "itemCount": 13,
+  "usable": 13,
+  "totalHours": 6.9,
+  "medianMin": 17.7,
+  "score": 75,
+  "flags": [
+   "1 video dài hơn 180 phút",
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "Python Django Introduction and Beginners Tutorial",
+   "Python Django App & Templates tutorial",
+   "Python Django Models and Migrations",
+   "Python Django ORM Intro Tutorial"
+  ],
+  "cat": "lap-trinh-web"
+ },
+ {
+  "id": "PL4cUxeGkcC9hXL99yOeCcUrdUee8u36s3",
+  "title": "Astro Crash Course",
+  "channel": "Net Ninja",
+  "channelId": "UCW5YeuERMmlnqo4oq8vwUpg",
+  "itemCount": 13,
+  "usable": 13,
+  "totalHours": 1.5,
+  "medianMin": 6.5,
+  "score": 100,
+  "flags": [],
+  "firstTitles": [
+   "Astro Crash Course #1 - Why Astro? (& Setup)",
+   "Astro Crash Course #2 - Pages & Routes",
+   "Astro Crash Course #3 - Layouts",
+   "Astro Crash Course #4 - Styles"
+  ],
+  "cat": "lap-trinh-web"
+ },
+ {
+  "id": "PLC3y8-rFHvwiaOAuTtVXittwybYIorRB3",
+  "title": "Redux Toolkit Tutorial",
+  "channel": "Codevolution",
+  "channelId": "UC80PWRj_ZU8Zu0HSMNVwKWw",
+  "itemCount": 32,
+  "usable": 32,
+  "totalHours": 3.6,
+  "medianMin": 5.8,
+  "score": 100,
+  "flags": [],
+  "firstTitles": [
+   "Redux Toolkit Tutorial - 1 - Intro feat. React",
+   "Redux Toolkit Tutorial - 2 - Getting Started",
+   "Redux Toolkit Tutorial - 3 - Three Core Concepts",
+   "Redux Toolkit Tutorial - 4 - Three Principles"
+  ],
+  "cat": "lap-trinh-web"
+ },
+ {
+  "id": "PL-osiE80TeTsak-c-QsVeg0YYG_0TeyXI",
+  "title": "FastAPI Tutorials",
+  "channel": "Corey Schafer",
+  "channelId": "UCCezIgC97PvUuR4_gbFUs5g",
+  "itemCount": 19,
+  "usable": 19,
+  "totalHours": 14.6,
+  "medianMin": 37.4,
+  "score": 100,
+  "flags": [],
+  "firstTitles": [
+   "Python FastAPI Tutorial (Part 1): Getting Started - Web App + REST API",
+   "Python FastAPI Tutorial (Part 2): HTML Frontend for Your API - Jinja2 Templates",
+   "Python FastAPI Tutorial (Part 3): Path Parameters - Validation and Error Handling",
+   "Python FastAPI Tutorial (Part 4): Pydantic Schemas - Request and Response Validation"
+  ],
+  "cat": "khoa-hoc-du-lieu"
+ },
+ {
+  "id": "PLQVvvaa0QuDejNczz7dbpyu3JnwUBvNch",
+  "title": "Programming to Aid Fundamental Investing",
+  "channel": "sentdex",
+  "channelId": "UCfzlCWGWYyIQ0aLC5w48gBQ",
+  "itemCount": 18,
+  "usable": 18,
+  "totalHours": 2.9,
+  "medianMin": 9.9,
+  "score": 100,
+  "flags": [],
+  "firstTitles": [
+   "Using Programming for Fundamental Investing - Intro and Python",
+   "Getting Company Information - Using Programming for Fundamental Investing Part 2",
+   "Price to Book Ratio Example - Using Programming for Fundamental Investing Part 3",
+   "Stock screener with Price to Book - Using Programming for Fundamental Investing Part 4"
+  ],
+  "cat": "khoa-hoc-du-lieu"
+ },
+ {
+  "id": "PLUaB-1hjhk8GZOuylZqLz-Qt9RIdZZMBE",
+  "title": "Pandas for Beginners",
+  "channel": "Alex The Analyst",
+  "channelId": "UC7cs8q-gJRlGwj4A8OmCmXg",
+  "itemCount": 8,
+  "usable": 8,
+  "totalHours": 2.7,
+  "medianMin": 19.3,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "Reading in Files in Pandas | Python Pandas Tutorials",
+   "Filtering Columns and Rows in Pandas | Python Pandas Tutorials",
+   "Indexes in Pandas | Python Pandas Tutorials",
+   "Group By and Aggregate Functions in Pandas | Python Pandas Tutorials"
+  ],
+  "cat": "khoa-hoc-du-lieu"
+ },
+ {
+  "id": "PL_CkpxkuPiT_sRLeU_5JSArjc0P1lGU2_",
+  "title": "Tableau Dashboard Tutorial",
+  "channel": "Luke Barousse",
+  "channelId": "UCLLw7jmFsvfIVaUFsLs8mlQ",
+  "itemCount": 10,
+  "usable": 10,
+  "totalHours": 1.4,
+  "medianMin": 7.6,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "Connect Google Sheets to Tableau & Joining Data - Tableau Tutorial P.1",
+   "How To Use Tableau Desktop Controls - Tableau Tutorial P.2",
+   "Dimensions Vs Measures  (Blue Vs Green Data) - Tableau Tutorial P.3",
+   "Create Stacked Bar Chart (and any other visuals EASILY!) w/ Show Me! - Tableau Tutorial P.4"
+  ],
+  "cat": "khoa-hoc-du-lieu"
+ },
+ {
+  "id": "PLblh5JKOoLUKxzEP5HA2d-Li7IJkHfXSe",
+  "title": "Logistic Regression",
+  "channel": "StatQuest with Josh Starmer",
+  "channelId": "UCtYLUTtgS3k1Fg4y5tAhLbw",
+  "itemCount": 9,
+  "usable": 9,
+  "totalHours": 2.1,
+  "medianMin": 15.4,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "StatQuest: Logistic Regression",
+   "Odds and Log(Odds), Clearly Explained!!!",
+   "Odds Ratios and Log(Odds Ratios), Clearly Explained!!!",
+   "Logistic Regression Details Pt1: Coefficients"
+  ],
+  "cat": "khoa-hoc-du-lieu"
+ },
+ {
+  "id": "PL-osiE80TeTvipOqomVEeZ1HRrcEvtZB_",
+  "title": "Matplotlib Tutorials",
+  "channel": "Corey Schafer",
+  "channelId": "UCCezIgC97PvUuR4_gbFUs5g",
+  "itemCount": 10,
+  "usable": 10,
+  "totalHours": 3.6,
+  "medianMin": 20.6,
+  "score": 100,
+  "flags": [],
+  "firstTitles": [
+   "Matplotlib Tutorial (Part 1): Creating and Customizing Our First Plots",
+   "Matplotlib Tutorial (Part 2): Bar Charts and Analyzing Data from CSVs",
+   "Matplotlib Tutorial (Part 3): Pie Charts",
+   "Matplotlib Tutorial (Part 4): Stack Plots"
+  ],
+  "cat": "khoa-hoc-du-lieu"
+ },
+ {
+  "id": "PLQVvvaa0QuDcjD5BAw2DxE6OF2tius3V3",
+  "title": "Neural Networks from Scratch in Python",
+  "channel": "sentdex",
+  "channelId": "UCfzlCWGWYyIQ0aLC5w48gBQ",
+  "itemCount": 9,
+  "usable": 9,
+  "totalHours": 3.6,
+  "medianMin": 17.9,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "Neural Networks from Scratch - P.1 Intro and Neuron Code",
+   "Neural Networks from Scratch - P.2 Coding a Layer",
+   "Neural Networks from Scratch - P.3 The Dot Product",
+   "Neural Networks from Scratch - P.4 Batches, Layers, and Objects"
+  ],
+  "cat": "khoa-hoc-du-lieu"
+ },
+ {
+  "id": "PLUaB-1hjhk8GHKfndKjyDMHPg_HlQ4vpK",
+  "title": "Python for Beginners",
+  "channel": "Alex The Analyst",
+  "channelId": "UC7cs8q-gJRlGwj4A8OmCmXg",
+  "itemCount": 10,
+  "usable": 10,
+  "totalHours": 1.8,
+  "medianMin": 10.1,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "Installing Jupyter Notebooks/Anaconda | Python for Beginners",
+   "Variables in Python | Python for Beginners",
+   "Data Types in Python | Python for Beginners",
+   "Comparison, Logical, and Membership Operators in Python | Python for Beginners"
+  ],
+  "cat": "khoa-hoc-du-lieu"
+ },
+ {
+  "id": "PL_CkpxkuPiT9jf_2_VfqGvo7RSABeMqcM",
+  "title": "How I use... as a Data Analyst",
+  "channel": "Luke Barousse",
+  "channelId": "UCLLw7jmFsvfIVaUFsLs8mlQ",
+  "itemCount": 13,
+  "usable": 13,
+  "totalHours": 2.7,
+  "medianMin": 12.4,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "How I use ChatGPT as a Data Analyst",
+   "How I use Excel as a Data Analyst",
+   "How I use Python as a Data Analyst",
+   "How I use Math as a Data Analyst"
+  ],
+  "cat": "khoa-hoc-du-lieu"
+ },
+ {
+  "id": "PLblh5JKOoLUJJpBNfk8_YadPwDTO2SCbx",
+  "title": "Statistics and Machine Learning in R",
+  "channel": "StatQuest with Josh Starmer",
+  "channelId": "UCtYLUTtgS3k1Fg4y5tAhLbw",
+  "itemCount": 9,
+  "usable": 9,
+  "totalHours": 1.7,
+  "medianMin": 8.9,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "StatQuest: PCA in R",
+   "StatQuest: MDS and PCoA in R",
+   "StatQuest: Random Forests in R",
+   "Linear Regression in R, Step-by-Step"
+  ],
+  "cat": "khoa-hoc-du-lieu"
+ },
+ {
+  "id": "PL-osiE80TeTucQUM10Ezv4S7SVoFozLMK",
+  "title": "JavaScript Tutorials",
+  "channel": "Corey Schafer",
+  "channelId": "UCCezIgC97PvUuR4_gbFUs5g",
+  "itemCount": 8,
+  "usable": 8,
+  "totalHours": 1.3,
+  "medianMin": 10.7,
+  "score": 100,
+  "flags": [],
+  "firstTitles": [
+   "JavaScript Tutorial: Run JavaScript in Sublime Text with a NodeJS Build System",
+   "JavaScript Arrays: Properties, Methods, and Manipulation (Part 1 of 7)",
+   "JavaScript Arrays: Properties, Methods, and Manipulation (Part 2 of 7)",
+   "JavaScript Arrays: Properties, Methods, and Manipulation (Part 3 of 7)"
+  ],
+  "cat": "khoa-hoc-du-lieu"
+ },
+ {
+  "id": "PLQVvvaa0QuDfhTox0AjmQ6tvTgMBZBEXN",
+  "title": "Deep Learning basics with Python, TensorFlow and Keras",
+  "channel": "sentdex",
+  "channelId": "UCfzlCWGWYyIQ0aLC5w48gBQ",
+  "itemCount": 11,
+  "usable": 11,
+  "totalHours": 3.4,
+  "medianMin": 19.1,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "Deep Learning with Python, TensorFlow, and Keras tutorial",
+   "Loading in your own data - Deep Learning basics with Python, TensorFlow and Keras p.2",
+   "Convolutional Neural Networks - Deep Learning basics with Python, TensorFlow and Keras p.3",
+   "Analyzing Models with TensorBoard - Deep Learning with Python, TensorFlow and Keras p.4"
+  ],
+  "cat": "khoa-hoc-du-lieu"
+ },
+ {
+  "id": "PLUaB-1hjhk8HqnmK0gQhfmIdCbxwoAoys",
+  "title": "Power BI Tutorials for Beginners",
+  "channel": "Alex The Analyst",
+  "channelId": "UC7cs8q-gJRlGwj4A8OmCmXg",
+  "itemCount": 9,
+  "usable": 9,
+  "totalHours": 2.2,
+  "medianMin": 12.8,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "How to Install Power BI | Building First Visualization | Microsoft Power BI for Beginners",
+   "How to use Power Query in Power BI | Microsoft Power BI for Beginners",
+   "How to Create and Manage Relationships in Power BI | Microsoft Power BI for Beginners",
+   "How to use DAX in Power BI | Microsoft Power BI for Beginners"
+  ],
+  "cat": "khoa-hoc-du-lieu"
+ },
+ {
+  "id": "PL_CkpxkuPiT8PiFBDeExiDqOH9-1w4FY7",
+  "title": "Data Analysts: Start Here",
+  "channel": "Luke Barousse",
+  "channelId": "UCLLw7jmFsvfIVaUFsLs8mlQ",
+  "itemCount": 11,
+  "usable": 11,
+  "totalHours": 1.9,
+  "medianMin": 10.6,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "How I Would Learn to be a Data Analyst",
+   "THEY became Data Analysts with NO degree",
+   "PROJECTS that landed Data Jobs for my Subscribers",
+   "THIS got me my job as a Data Analyst - My portfolio tip"
+  ],
+  "cat": "khoa-hoc-du-lieu"
+ },
+ {
+  "id": "PLZbbT5o_s2xr34kj-vyrIXzvUJsG3z5S_",
+  "title": "Deep Learning Deployment Basics - Neural Network Web Apps",
+  "channel": "deeplizard",
+  "channelId": "UC4UJ26WkceqONNF5S26OiVw",
+  "itemCount": 18,
+  "usable": 18,
+  "totalHours": 2.4,
+  "medianMin": 7.8,
+  "score": 100,
+  "flags": [],
+  "firstTitles": [
+   "Deploy Keras Neural Network to Flask web service | Part 1 - Overview",
+   "Deploy Keras neural network to Flask web service | Part 2 - Build your first Flask app",
+   "Deploy Keras neural network to Flask web service | Part 3 - Send and Receive Data with Flask",
+   "Deploy Keras neural network to Flask web service | Part 4 - Build a front end web application"
+  ],
+  "cat": "tri-tue-nhan-tao"
+ },
+ {
+  "id": "PLZoTAELRMXVM8Pf4U67L4UuDRgV4TNX9D",
+  "title": "Complete RAG Playlist",
+  "channel": "Krish Naik",
+  "channelId": "UCNU_lfiiWBdtULKOw6X0Dig",
+  "itemCount": 8,
+  "usable": 8,
+  "totalHours": 4.2,
+  "medianMin": 23.1,
+  "score": 100,
+  "flags": [],
+  "firstTitles": [
+   "Introduction To Undertsanding RAG(Retrieval-Augmented Generation)",
+   "2-Build RAG Pipeline From Scratch-Data Ingestion to Vector DB Pipeline-Part 1",
+   "3-Build RAG Pipeline From Scratch-Building Advanced Retreival Query Pipline-Part 2",
+   "4-Building RAG With Typesense- Lightning Fast,Open Source Search"
+  ],
+  "cat": "tri-tue-nhan-tao"
+ },
+ {
+  "id": "PLkDaE6sCZn6HJ1XrZLpKeWQN5XMKhEz_V",
+  "title": "AI for Good Specialization by DeepLearning.AI",
+  "channel": "DeepLearningAI",
+  "channelId": "UCcIXc5mJsHVYTZR1maL5l9w",
+  "itemCount": 37,
+  "usable": 37,
+  "totalHours": 4,
+  "medianMin": 5.9,
+  "score": 100,
+  "flags": [],
+  "firstTitles": [
+   "#1 AI for Good Specialization [Course 1, Week 1, Lesson 1]",
+   "#2 AI for Good Specialization [Course 1, Week 1, Lesson 1]",
+   "#3 AI for Good Specialization [Course 1, Week 1, Lesson 1]",
+   "#4 AI for Good Specialization [Course 1, Week 1, Lesson 1]"
+  ],
+  "cat": "tri-tue-nhan-tao"
+ },
+ {
+  "id": "PLZHQObOWTQDMsr9K-rj53DwVRMYO3t5Yr",
+  "title": "Essence of calculus",
+  "channel": "3Blue1Brown",
+  "channelId": "UCYO_jab_esuFRV4b17AJtAw",
+  "itemCount": 12,
+  "usable": 12,
+  "totalHours": 3.2,
+  "medianMin": 16.8,
+  "score": 100,
+  "flags": [],
+  "firstTitles": [
+   "The essence of calculus",
+   "The paradox of the derivative | Chapter 2, Essence of calculus",
+   "Derivative formulas through geometry | Chapter 3, Essence of calculus",
+   "Visualizing the chain rule and product rule | Chapter 4, Essence of calculus"
+  ],
+  "cat": "tri-tue-nhan-tao"
+ },
+ {
+  "id": "PLqnslRFeH2Uqfv1Vz3DqeQfy0w20ldbaV",
+  "title": "TensorFlow 2 Beginner Course",
+  "channel": "Patrick Loeber",
+  "channelId": "UCbXgNpp0jedKWcQiULLbDTA",
+  "itemCount": 11,
+  "usable": 11,
+  "totalHours": 3.3,
+  "medianMin": 20.6,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "TensorFlow Tutorial 01 - Installation - Beginner Course",
+   "TensorFlow Tutorial 02 - Tensor Basics - Beginner Course",
+   "TensorFlow Tutorial 03 - First Neural Network (Training, Evaluation & Prediction)",
+   "TensorFlow Tutorial 04 - Linear Regression - Full Project Walkthrough"
+  ],
+  "cat": "tri-tue-nhan-tao"
+ },
+ {
+  "id": "PLcWfeUsAys2k_xub3mHks85sBHZvg24Jd",
+  "title": "Machine Learning From Scratch",
+  "channel": "AssemblyAI",
+  "channelId": "UCtatfZMf-8EkIwASXM4ts0A",
+  "itemCount": 11,
+  "usable": 11,
+  "totalHours": 2.9,
+  "medianMin": 14.1,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "Machine Learning From Scratch Full course",
+   "How to implement KNN from scratch with Python",
+   "How to implement Linear Regression from scratch with Python",
+   "How to implement Logistic Regression from scratch with Python"
+  ],
+  "cat": "tri-tue-nhan-tao"
+ },
+ {
+  "id": "PLZbbT5o_s2xrth-Cqs_R9-us6IWk9x27z",
+  "title": "Beginner's Guide to Coding and DataData Science - Learn to code for beginners",
+  "channel": "deeplizard",
+  "channelId": "UC4UJ26WkceqONNF5S26OiVw",
+  "itemCount": 18,
+  "usable": 18,
+  "totalHours": 2,
+  "medianMin": 6.7,
+  "score": 90,
+  "flags": [
+   "chỉ 11% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "Data science explained | Learning to code for data science beginners - Programming concepts playlist",
+   "Computer programming explained | A look inside computer programs for beginners",
+   "Command line interfaces explained | Introducing CLIs for programming beginners",
+   "Hello world explained | First interactive program for programming beginners (Part 1)"
+  ],
+  "cat": "tri-tue-nhan-tao"
+ },
+ {
+  "id": "PLZoTAELRMXVPFd7JdvB-rnTb_5V26NYNO",
+  "title": "Agentic AI With Langgraph",
+  "channel": "Krish Naik",
+  "channelId": "UCNU_lfiiWBdtULKOw6X0Dig",
+  "itemCount": 12,
+  "usable": 12,
+  "totalHours": 9.4,
+  "medianMin": 40.5,
+  "score": 100,
+  "flags": [],
+  "firstTitles": [
+   "1-LangGraph Tutorial-Getting Started With Pydantic-Data Validations",
+   "Tutorials 2-Live Getting Started With LangGraph For Building AI Agents",
+   "Tutorial 3- Live Build Agentic AI Chatbot Using LangGraph",
+   "Agentic AI With Langgraph And MCP Crash Course-Part 1"
+  ],
+  "cat": "tri-tue-nhan-tao"
+ },
+ {
+  "id": "PLkDaE6sCZn6FNC6YRfRQc_FbeQrF8BwGI",
+  "title": "Machine Learning Specialization by Andrew Ng",
+  "channel": "DeepLearningAI",
+  "channelId": "UCcIXc5mJsHVYTZR1maL5l9w",
+  "itemCount": 41,
+  "usable": 41,
+  "totalHours": 5.2,
+  "medianMin": 7,
+  "score": 100,
+  "flags": [],
+  "firstTitles": [
+   "#1 Machine Learning Specialization [Course 1, Week 1, Lesson 1]",
+   "#2 Machine Learning Specialization [Course 1, Week 1, Lesson 1]",
+   "#3 Machine Learning Specialization [Course 1, Week 1, Lesson 2]",
+   "#4 Machine Learning Specialization [Course 1, Week 1, Lesson 2]"
+  ],
+  "cat": "tri-tue-nhan-tao"
+ },
+ {
+  "id": "PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab",
+  "title": "Essence of linear algebra",
+  "channel": "3Blue1Brown",
+  "channelId": "UCYO_jab_esuFRV4b17AJtAw",
+  "itemCount": 16,
+  "usable": 16,
+  "totalHours": 3,
+  "medianMin": 12.2,
+  "score": 100,
+  "flags": [],
+  "firstTitles": [
+   "Vectors | Chapter 1, Essence of linear algebra",
+   "Linear combinations, span, and basis vectors | Chapter 2, Essence of linear algebra",
+   "Linear transformations and matrices | Chapter 3, Essence of linear algebra",
+   "Matrix multiplication as composition | Chapter 4, Essence of linear algebra"
+  ],
+  "cat": "tri-tue-nhan-tao"
+ },
+ {
+  "id": "PLqnslRFeH2Upcrywf-u2etjdxxkL8nl7E",
+  "title": "Machine Learning from Scratch - Python Tutorials",
+  "channel": "Patrick Loeber",
+  "channelId": "UCbXgNpp0jedKWcQiULLbDTA",
+  "itemCount": 15,
+  "usable": 15,
+  "totalHours": 4.9,
+  "medianMin": 19.5,
+  "score": 90,
+  "flags": [
+   "chỉ 13% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "KNN (K Nearest Neighbors) in Python - Machine Learning From Scratch 01 - Python Tutorial",
+   "Linear Regression in Python - Machine Learning From Scratch 02 - Python Tutorial",
+   "Logistic Regression in Python - Machine Learning From Scratch 03 - Python Tutorial",
+   "Linear and Logistic Regression in 60 lines of Python - Machine Learning From Scratch 04"
+  ],
+  "cat": "tri-tue-nhan-tao"
+ },
+ {
+  "id": "PLcWfeUsAys2my8yUlOa6jEWB1-QbkNSUl",
+  "title": "ML Tutorials",
+  "channel": "AssemblyAI",
+  "channelId": "UCtatfZMf-8EkIwASXM4ts0A",
+  "itemCount": 13,
+  "usable": 13,
+  "totalHours": 3.2,
+  "medianMin": 14.8,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "How to create free GPU-powered ML apps in Python",
+   "Deploy ML models with FastAPI, Docker, and Heroku | Tutorial",
+   "JAX Crash Course - Accelerating Machine Learning code!",
+   "Getting Started With Hugging Face in 15 Minutes | Transformers, Pipeline, Tokenizer, Models"
+  ],
+  "cat": "tri-tue-nhan-tao"
+ },
+ {
+  "id": "PLZbbT5o_s2xq7LwI2y8_QtvuXZedL6tQU",
+  "title": "Deep Learning Fundamentals - Intro to Neural Networks",
+  "channel": "deeplizard",
+  "channelId": "UC4UJ26WkceqONNF5S26OiVw",
+  "itemCount": 38,
+  "usable": 38,
+  "totalHours": 4.5,
+  "medianMin": 6.3,
+  "score": 90,
+  "flags": [
+   "chỉ 13% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "Deep Learning playlist overview & Machine Learning intro",
+   "Deep Learning explained",
+   "Artificial Neural Networks explained",
+   "Layers in a Neural Network explained"
+  ],
+  "cat": "tri-tue-nhan-tao"
+ },
+ {
+  "id": "PLZoTAELRMXVOQPRG7VAuHL--y97opD5GQ",
+  "title": "Updated Langchain",
+  "channel": "Krish Naik",
+  "channelId": "UCNU_lfiiWBdtULKOw6X0Dig",
+  "itemCount": 17,
+  "usable": 17,
+  "totalHours": 6.9,
+  "medianMin": 27,
+  "score": 100,
+  "flags": [],
+  "firstTitles": [
+   "Fresh And Updated Langchain Series- Understanding Langchain Ecosystem",
+   "1- Lets Learn About Langchain-What We Will Learn And Demo Projects",
+   "2-Langchain Series-Building Chatbot Using Paid And Open Source LLM's using Langchain And Ollama",
+   "3-Langchain Series-Production Grade Deployment LLM As API With Langchain And FastAPI"
+  ],
+  "cat": "tri-tue-nhan-tao"
+ },
+ {
+  "id": "PLkDaE6sCZn6GMoA0wbpJLi3t34Gd8l0aK",
+  "title": "Machine Learning Engineering for Production (MLOps)",
+  "channel": "DeepLearningAI",
+  "channelId": "UCcIXc5mJsHVYTZR1maL5l9w",
+  "itemCount": 40,
+  "usable": 40,
+  "totalHours": 5.2,
+  "medianMin": 8.3,
+  "score": 100,
+  "flags": [],
+  "firstTitles": [
+   "#1 Machine Learning Engineering for Production (MLOps) Specialization [Course 1, Week 1, Lesson 1]",
+   "#2 Machine Learning Engineering for Production (MLOps) Specialization [Course 1, Week 1, Lesson 2]",
+   "#3 Machine Learning Engineering for Production (MLOps) Specialization [Course 1, Week 1, Lesson 3]",
+   "#4 Machine Learning Engineering for Production (MLOps) Specialization [Course 1, Week 1, Lesson 4]"
+  ],
+  "cat": "tri-tue-nhan-tao"
+ },
+ {
+  "id": "PLZHQObOWTQDP5CVelJJ1bNDouqrAhVPev",
+  "title": "Lockdown math",
+  "channel": "3Blue1Brown",
+  "channelId": "UCYO_jab_esuFRV4b17AJtAw",
+  "itemCount": 11,
+  "usable": 11,
+  "totalHours": 11.5,
+  "medianMin": 68.3,
+  "score": 90,
+  "flags": [
+   "thời lượng trung vị 68 phút"
+  ],
+  "firstTitles": [
+   "Lockdown math announcement",
+   "The simpler quadratic formula | Ep. 1 Lockdown live math",
+   "Trigonometry fundamentals | Ep. 2 Lockdown live math",
+   "Complex number fundamentals | Ep. 3 Lockdown live math"
+  ],
+  "cat": "tri-tue-nhan-tao"
+ },
+ {
+  "id": "PLPV2KyIb3jR6ZkG8gZwJYSjnXxmfPAl51",
+  "title": "How to program in C# - Beginner Course",
+  "channel": "Brackeys",
+  "channelId": "UCYbK_tjZ2OrIZFBvU6CCMiA",
+  "itemCount": 15,
+  "usable": 15,
+  "totalHours": 3.9,
+  "medianMin": 14.1,
+  "score": 100,
+  "flags": [],
+  "firstTitles": [
+   "1. How to program in C# - BASICS - Beginner Tutorial",
+   "2. How to program in C# - Beginner Tutorial",
+   "3. How to program in C# - VARIABLES - Beginner Tutorial",
+   "4. How to program in C# - IF STATEMENTS - Beginner Tutorial"
+  ],
+  "cat": "phat-trien-game"
+ },
+ {
+  "id": "PLcRSafycjWFeKAS40OdIvhL7j-vsgE3eg",
+  "title": "Wave Function Collapse Tutorial Unity",
+  "channel": "Sunny Valley Studio",
+  "channelId": "UC0UD2KSZESc5PCPzTBZC_dw",
+  "itemCount": 23,
+  "usable": 23,
+  "totalHours": 5.4,
+  "medianMin": 15.1,
+  "score": 90,
+  "flags": [
+   "chỉ 43% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "Wave function collapse Unity Tutorial 01 Introduction",
+   "Wave function collapse Tutorial 02 Theory - Big picture",
+   "Wave function collapse Tutorial 03 Theory - Find Patterns",
+   "Wave function collapse Tutorial 04 Theory - Finding Neighbours"
+  ],
+  "cat": "phat-trien-game"
+ },
+ {
+  "id": "PLhqJJNjsQ7KEeKKQCcyWnORf4g4l_niTM",
+  "title": "Godot - Beginner Game Creation Tutorials",
+  "channel": "GDQuest",
+  "channelId": "UCxboW7x0jZqFdvMdCFKTMsQ",
+  "itemCount": 31,
+  "usable": 31,
+  "totalHours": 9.3,
+  "medianMin": 12.8,
+  "score": 90,
+  "flags": [
+   "chỉ 32% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "Make a 2d Fighting Game's Camera in Godot (tutorial)",
+   "Make a 3d Fighting Game Style Camera in Godot (tutorial)",
+   "How to use Pixel Art Sprites in Godot (beginner tutorial) 🖌",
+   "How to light a 3d scene in Godot (3d tutorial)"
+  ],
+  "cat": "phat-trien-game"
+ },
+ {
+  "id": "PLzDRvYVwl53tqzN5R-j33Sd7kf_f6b6z4",
+  "title": "Awesome Top-Down Shooter in Unity (Complete Project)",
+  "channel": "Code Monkey",
+  "channelId": "UCFK6NCbuCIVzA6Yj1G_ZqCg",
+  "itemCount": 9,
+  "usable": 9,
+  "totalHours": 2.7,
+  "medianMin": 14.7,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "I made a Top-Down Shooter in 7 Days!",
+   "Aim at Mouse in Unity 2D (Shoot Weapon, Unity Tutorial for Beginners)",
+   "Sprite Outline (Animated!) - 2D Shader Graph Tutorial",
+   "Simple Key Door System in Unity"
+  ],
+  "cat": "phat-trien-game"
+ },
+ {
+  "id": "PLPV2KyIb3jR4_IYZY2V0G3IUYcx1zZkJe",
+  "title": "How to make a 2D Game - Unity 4.3 Course",
+  "channel": "Brackeys",
+  "channelId": "UCYbK_tjZ2OrIZFBvU6CCMiA",
+  "itemCount": 10,
+  "usable": 10,
+  "totalHours": 2.4,
+  "medianMin": 17.5,
+  "score": 97,
+  "flags": [
+   "1 video dưới 1 phút"
+  ],
+  "firstTitles": [
+   "How to make a 2D Game - Promo",
+   "1. How to make a 2D Game - Unity 4.3 Tutorial",
+   "2. How to make a 2D Game - Unity 4.3 Tutorial",
+   "3. How to make a 2D Game - Unity 4.3 Tutorial"
+  ],
+  "cat": "phat-trien-game"
+ },
+ {
+  "id": "PLcRSafycjWFcwCxOHnc83yA0p4Gzx0PTM",
+  "title": "Unity RPG Mechanics",
+  "channel": "Sunny Valley Studio",
+  "channelId": "UC0UD2KSZESc5PCPzTBZC_dw",
+  "itemCount": 11,
+  "usable": 11,
+  "totalHours": 2.7,
+  "medianMin": 14.1,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "How to use NEW Input System in Unity",
+   "How to Aim a weapon at Mouse in Unity 2D",
+   "Create Melee Attack / Combat in Unity - P1 - Attack Animation",
+   "Create Melee Attack / Combat in Unity - P2 - Hitting objects"
+  ],
+  "cat": "phat-trien-game"
+ },
+ {
+  "id": "PLhqJJNjsQ7KHGd_Zuf_Yx6XQ6BazFyoLh",
+  "title": "Godot 3d tutorials",
+  "channel": "GDQuest",
+  "channelId": "UCxboW7x0jZqFdvMdCFKTMsQ",
+  "itemCount": 10,
+  "usable": 10,
+  "totalHours": 2.2,
+  "medianMin": 14.4,
+  "score": 90,
+  "flags": [
+   "chỉ 40% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "Make a 3d Maze game in Godot (1): Getting Started",
+   "Make a 3d Maze game in Godot (2): Player Movement",
+   "Make a 3d Maze game in Godot (3): Level Design",
+   "Make a 3d Maze game in Godot (4): User Interface and Timer"
+  ],
+  "cat": "phat-trien-game"
+ },
+ {
+  "id": "PLzDRvYVwl53uhO8yhqxcyjDImRjO9W722",
+  "title": "Grid System in Unity (How to make it and where to use it)",
+  "channel": "Code Monkey",
+  "channelId": "UCFK6NCbuCIVzA6Yj1G_ZqCg",
+  "itemCount": 17,
+  "usable": 17,
+  "totalHours": 6,
+  "medianMin": 20.7,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "Grid System in Unity (Heatmap, Pathfinding, Building Area)",
+   "Powerful Generics Added! Grid System in Unity (Terraria, Minesweeper, Tilemap)",
+   "A* Pathfinding in Unity",
+   "Cool Heatmap in Unity"
+  ],
+  "cat": "phat-trien-game"
+ },
+ {
+  "id": "PLPV2KyIb3jR4CtEelGPsmPzlvP7ISPYzR",
+  "title": "HOW TO PROGRAM in C#",
+  "channel": "Brackeys",
+  "channelId": "UCYbK_tjZ2OrIZFBvU6CCMiA",
+  "itemCount": 8,
+  "usable": 8,
+  "totalHours": 2.1,
+  "medianMin": 17,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "HOW TO PROGRAM - Getting Started!",
+   "How to Program in C# - BASICS (E01)",
+   "How to Program in C# - Variables (E02)",
+   "How to Program in C# - Conditions (E03)"
+  ],
+  "cat": "phat-trien-game"
+ },
+ {
+  "id": "PLcRSafycjWFegXSGBBf4fqIKWkHDw_G8D",
+  "title": "Inventory System in Unity 2D using Scriptable Objects",
+  "channel": "Sunny Valley Studio",
+  "channelId": "UC0UD2KSZESc5PCPzTBZC_dw",
+  "itemCount": 23,
+  "usable": 23,
+  "totalHours": 4.5,
+  "medianMin": 12.6,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "Inventory System in Unity based on Scriptable Objects - P1",
+   "Project setup - Inventory System in Unity P2",
+   "Using UI Layout Element  - Inventory System in Unity P3",
+   "Grid Layout with Scroll View in Unity - Inventory System in Unity P4"
+  ],
+  "cat": "phat-trien-game"
+ },
+ {
+  "id": "PLhqJJNjsQ7KEHh1pfBLVnLftf0of-tHQu",
+  "title": "Learn 2d and 3d Game Creation with Godot: 2019 Kickstarter Tutorials",
+  "channel": "GDQuest",
+  "channelId": "UCxboW7x0jZqFdvMdCFKTMsQ",
+  "itemCount": 30,
+  "usable": 30,
+  "totalHours": 6.5,
+  "medianMin": 10.4,
+  "score": 90,
+  "flags": [
+   "chỉ 23% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "Create your Own 2d and 3d Games with Godot: 2019 Kickstarter",
+   "Refactoring code in Godot: Quest System Overview",
+   "Godot Quest system tutorial (1): Quests in GDscript",
+   "Make a 3d Maze game in Godot (1): Getting Started"
+  ],
+  "cat": "phat-trien-game"
+ },
+ {
+  "id": "PLzDRvYVwl53s40yP5RQXitbT--IRcHqba",
+  "title": "Unity DOTS / ECS Tutorials",
+  "channel": "Code Monkey",
+  "channelId": "UCFK6NCbuCIVzA6Yj1G_ZqCg",
+  "itemCount": 29,
+  "usable": 29,
+  "totalHours": 10.1,
+  "medianMin": 18.8,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "Unity DOTS Explained (ECS, Job System, Burst Compiler - 2024 Still Updated)",
+   "EXTREME PERFORMANCE with Unity DOTS! (ECS, Job System, Burst, Hybrid Game Objects)",
+   "Getting Started with ECS in Unity 2019",
+   "Getting Started with the Job System in Unity 2019"
+  ],
+  "cat": "phat-trien-game"
+ },
+ {
+  "id": "PLPV2KyIb3jR6TFcFuzI2bB7TMNIIBpKMQ",
+  "title": "How to make a 2D Game in Unity",
+  "channel": "Brackeys",
+  "channelId": "UCYbK_tjZ2OrIZFBvU6CCMiA",
+  "itemCount": 10,
+  "usable": 10,
+  "totalHours": 2.9,
+  "medianMin": 21.1,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "How to make a 2D Game in Unity",
+   "2D Movement in Unity (Tutorial)",
+   "2D Animation in Unity (Tutorial)",
+   "2D Camera in Unity (Cinemachine Tutorial)"
+  ],
+  "cat": "phat-trien-game"
+ },
+ {
+  "id": "PLcRSafycjWFceHTT-m5wU51oVlJySCJbr",
+  "title": "Minecraft in Unity Section 3 Multithreading",
+  "channel": "Sunny Valley Studio",
+  "channelId": "UC0UD2KSZESc5PCPzTBZC_dw",
+  "itemCount": 14,
+  "usable": 14,
+  "totalHours": 3,
+  "medianMin": 13.1,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "Create MINECRAFT in Unity - S3 - P1 Intro to multithreading",
+   "Create MINECRAFT in Unity - S3 - P2 Async & Await in Unity",
+   "Create MINECRAFT in Unity - S3 - P3 Making our code multithreaded P1",
+   "Create MINECRAFT in Unity - S3 - P4 Making our code multithreaded P2"
+  ],
+  "cat": "phat-trien-game"
+ },
+ {
+  "id": "PLhqJJNjsQ7KGXNbfsUHJbb5-s2Tujtjt4",
+  "title": "Godot User Interface Tutorials",
+  "channel": "GDQuest",
+  "channelId": "UCxboW7x0jZqFdvMdCFKTMsQ",
+  "itemCount": 10,
+  "usable": 10,
+  "totalHours": 2.2,
+  "medianMin": 9.6,
+  "score": 90,
+  "flags": [
+   "chỉ 20% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "Create a Game Interface From Scratch in Godot 3 (tutorial)",
+   "Introduction to UI Containers in Godot 3 (tutorial)",
+   "Grid, Guides, and Smart Snapping in Godot 3 (tutorial)",
+   "Getting Started with Screen Sizes in Godot 3"
+  ],
+  "cat": "phat-trien-game"
+ },
+ {
+  "id": "PLlxmoA0rQ-LyMoEYRyd1L9oDaTRXOXdZa",
+  "title": "Node Js Tutorial for Beginners: Getting Started with Node",
+  "channel": "Smartherd",
+  "channelId": "UC0FPjuZLQ16UpvLtbs6LYpg",
+  "itemCount": 27,
+  "usable": 27,
+  "totalHours": 3,
+  "medianMin": 6.8,
+  "score": 100,
+  "flags": [],
+  "firstTitles": [
+   "Node Js Tutorials. Beginners Guide to Node [FREE COURSE] #0",
+   "What is Node.js? Introduction and Overview of Node",
+   "Install Node and NPM",
+   "Node REPL ( Read Eval Print Loop ). What is REPL? #1.3"
+  ],
+  "cat": "lap-trinh-di-dong"
+ },
+ {
+  "id": "PLMRqhzcHGw1bVghYq_TAiPeoKaBVlOJu5",
+  "title": "Learn Swift for Beginners 2026 Course",
+  "channel": "CodeWithChris",
+  "channelId": "UC2D6eRvCeMtcF5OGHf1-trw",
+  "itemCount": 12,
+  "usable": 12,
+  "totalHours": 1.7,
+  "medianMin": 8.4,
+  "score": 100,
+  "flags": [],
+  "firstTitles": [
+   "Learn Swift for Beginners 2026 - Lesson 1 - Intro to Swift",
+   "Learn Swift for Beginners 2026 - Lesson 2 - Print Output",
+   "Learn Swift for Beginners 2026 - Lesson 3 - Variables and Constants",
+   "Learn Swift for Beginners - Lesson 4 - Data Types"
+  ],
+  "cat": "lap-trinh-di-dong"
+ },
+ {
+  "id": "PLQkwcJG4YTCSVDhww92llY3CAnc_vUhsm",
+  "title": "Android Basics 2024",
+  "channel": "Philipp Lackner",
+  "channelId": "UCKNTZMRHPLXfqlbdOI7mCkg",
+  "itemCount": 11,
+  "usable": 11,
+  "totalHours": 3.3,
+  "medianMin": 16.2,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "Activities & the Activity Lifecycle - Android Basics 2023",
+   "Tasks, Back Stack & Launch Modes - Android Basics 2023",
+   "ViewModels & Configuration Changes - Android Basics 2023",
+   "What is the Context? - Android Basics 2023"
+  ],
+  "cat": "lap-trinh-di-dong"
+ },
+ {
+  "id": "PLXGqqcxNBa1s",
+  "title": "Flutter Create",
+  "channel": "Flutter",
+  "channelId": "UCwXdFgeE9KYzlDdR7TG9cMw",
+  "itemCount": 11,
+  "usable": 11,
+  "totalHours": 4.1,
+  "medianMin": 9.2,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "Latest updates, Google AI Edge Eloquent, & much more",
+   "What’s new in Flutter 3.50 and Dart 3.14",
+   "Multi-window on desktop with Flutter",
+   "The new way to build custom design libraries with Flutter"
+  ],
+  "cat": "lap-trinh-di-dong"
+ },
+ {
+  "id": "PLD2U7gd1-ieo",
+  "title": "Build adaptive for the expanding device ecosystem",
+  "channel": "Android Developers",
+  "channelId": "UCVHFbqXqoYvEWM1Ddxl0QDg",
+  "itemCount": 8,
+  "usable": 8,
+  "totalHours": 2.6,
+  "medianMin": 17.1,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "The future unfolds! How to optimize Android apps for adaptive layouts",
+   "Adaptive development for the expanding Android ecosystem",
+   "Build adaptive layouts with Navigation 3",
+   "Build adaptive widgets for cars, phones, watches, and more"
+  ],
+  "cat": "lap-trinh-di-dong"
+ },
+ {
+  "id": "PLlxmoA0rQ-Lw6tAs2fGFuXGP13-dWdKsB",
+  "title": "Flutter Tutorial for Beginners using Dart: Develop Android and iOS mobile app",
+  "channel": "Smartherd",
+  "channelId": "UC0FPjuZLQ16UpvLtbs6LYpg",
+  "itemCount": 34,
+  "usable": 34,
+  "totalHours": 4.4,
+  "medianMin": 7.7,
+  "score": 100,
+  "flags": [],
+  "firstTitles": [
+   "Flutter Tutorial for Beginners with Dart: Develop Android and iOS Apps [ FREE COURSE ]",
+   "Why develop Android and iOS apps using Flutter? Introduction to Flutter",
+   "Flutter Installation for Windows, Mac OS and Linux ( ubuntu ). Flutter Dart Tutorial #1.2",
+   "Create First Flutter Application: Flutter Hello World Tutorial: Flutter Dart Tutorial #1.3"
+  ],
+  "cat": "lap-trinh-di-dong"
+ },
+ {
+  "id": "PLMRqhzcHGw1YqPh-ggQHJPAUxdHov_uNJ",
+  "title": "How to Make an App for Beginners (SwiftUI)",
+  "channel": "CodeWithChris",
+  "channelId": "UC2D6eRvCeMtcF5OGHf1-trw",
+  "itemCount": 14,
+  "usable": 14,
+  "totalHours": 3.5,
+  "medianMin": 15.8,
+  "score": 100,
+  "flags": [],
+  "firstTitles": [
+   "How To Make An App for Beginners 2021 / SwiftUI - Lesson 1",
+   "How To Make An App - Xcode Tutorial (SwiftUI)",
+   "Build User Interfaces with SwiftUI - Lesson 3 (How To Make An App)",
+   "SwiftUI Essential Views and Containers - Lesson 4  (How To Make An App)"
+  ],
+  "cat": "lap-trinh-di-dong"
+ },
+ {
+  "id": "PLQkwcJG4YTCTq1raTb5iMuxnEB06J1VHX",
+  "title": "ANDROID FUNDAMENTALS FOR BEGINNERS",
+  "channel": "Philipp Lackner",
+  "channelId": "UCKNTZMRHPLXfqlbdOI7mCkg",
+  "itemCount": 32,
+  "usable": 32,
+  "totalHours": 7.5,
+  "medianMin": 14,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "SETUP AND PREREQUISITES - Android Fundamentals",
+   "ANDROID STUDIO ROUNDTRIP - Android Fundamentals",
+   "ACTIVITIES AND LIFECYCLE - Android Fundamentals",
+   "SOLVING EVERY ERROR IN ANDROID STUDIO - Android Fundamentals"
+  ],
+  "cat": "lap-trinh-di-dong"
+ },
+ {
+  "id": "PLWz5rJ2EKKc8lSdmWQ_fSpV9yEGRvEL6S",
+  "title": "Premium Android Experiences at Google I/O 2026",
+  "channel": "Android Developers",
+  "channelId": "UCVHFbqXqoYvEWM1Ddxl0QDg",
+  "itemCount": 12,
+  "usable": 12,
+  "totalHours": 4.3,
+  "medianMin": 23.4,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "How to build premium Android experiences",
+   "Supercharge Android media experiences with Jetpack Media3 and CameraX",
+   "Build adaptive widgets for cars, phones, watches, and more",
+   "Engineering memory-performant Android apps"
+  ],
+  "cat": "lap-trinh-di-dong"
+ },
+ {
+  "id": "PLlxmoA0rQ-LyVuVR1LFvpR1K8A0HsIBYx",
+  "title": "Android Jetpack Tutorials: Architecture Components",
+  "channel": "Smartherd",
+  "channelId": "UC0FPjuZLQ16UpvLtbs6LYpg",
+  "itemCount": 13,
+  "usable": 13,
+  "totalHours": 1.7,
+  "medianMin": 7.8,
+  "score": 100,
+  "flags": [],
+  "firstTitles": [
+   "Android Jetpack: Architecture Components - Course Prerequisites",
+   "Android Jetpack Tutorials: Architecture Components Overview and Introduction #1.2",
+   "Android Jetpack Tutorials: Lifecycle-aware Components: Android Architecture #2.1",
+   "Android ViewModel Tutorial : View Model Introduction : Android Jetpack Architecture #3.1"
+  ],
+  "cat": "lap-trinh-di-dong"
+ },
+ {
+  "id": "PLUiEVrjEWTLw",
+  "title": "iOS App Development for Beginners | SwiftUI + Swift Foundations",
+  "channel": "CodeWithChris",
+  "channelId": "UC2D6eRvCeMtcF5OGHf1-trw",
+  "itemCount": 8,
+  "usable": 8,
+  "totalHours": 1.7,
+  "medianMin": 13.6,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "Should You Still Learn iOS Development in the Age of AI?",
+   "How iOS Apps Are Built: Swift, SwiftUI, Xcode & the App Store",
+   "Xcode 27 Beginner Tutorial: Install, Set Up & Learn Xcode",
+   "Build Your First SwiftUI Interface | SwiftUI for Beginners"
+  ],
+  "cat": "lap-trinh-di-dong"
+ },
+ {
+  "id": "PLQkwcJG4YTCSYKHPg1ziGfU2Q-3fG22nJ",
+  "title": "Material3 Expressive",
+  "channel": "Philipp Lackner",
+  "channelId": "UCKNTZMRHPLXfqlbdOI7mCkg",
+  "itemCount": 8,
+  "usable": 8,
+  "totalHours": 1.7,
+  "medianMin": 12.8,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "The New Material3 Expressive Explained In 7 Minutes",
+   "The NEW Material3 Expressive Motion Physics Animation System",
+   "Split Buttons in Material3 Expressive - Full Guide",
+   "Single & Multi-Choice Button Groups In Material3 Expressive"
+  ],
+  "cat": "lap-trinh-di-dong"
+ },
+ {
+  "id": "PLWz5rJ2EKKc_7f78mo2Ip8nsgE8nnLiEd",
+  "title": "Android Basics in Kotlin",
+  "channel": "Android Developers",
+  "channelId": "UCVHFbqXqoYvEWM1Ddxl0QDg",
+  "itemCount": 11,
+  "usable": 11,
+  "totalHours": 0.6,
+  "medianMin": 1.9,
+  "score": 75,
+  "flags": [
+   "thời lượng trung vị 2 phút",
+   "chỉ 0% tiêu đề có số thứ tự",
+   "1 tiêu đề giống video rác/tổng hợp"
+  ],
+  "firstTitles": [
+   "Android Basics in Kotlin: Course trailer",
+   "Affirmations app - Android Basics in Kotlin",
+   "Layouts - Android Basics in Kotlin",
+   "Tip calculator app - Android Basics in Kotlin"
+  ],
+  "cat": "lap-trinh-di-dong"
+ },
+ {
+  "id": "PLlxmoA0rQ-LyHW9voBdNo4gEEIh0SjG-q",
+  "title": "Dart Tutorial for Beginners: Basics and Fundamentals for Flutter",
+  "channel": "Smartherd",
+  "channelId": "UC0FPjuZLQ16UpvLtbs6LYpg",
+  "itemCount": 44,
+  "usable": 44,
+  "totalHours": 4.8,
+  "medianMin": 6.4,
+  "score": 95,
+  "flags": [
+   "1 tiêu đề giống video rác/tổng hợp"
+  ],
+  "firstTitles": [
+   "Dart Programming for Flutter: Beginners Tutorial [ FREE COURSE ] Overview",
+   "Dart Installation: Setup DartPad or Intellij IDEA for Windows, Mac or Linux #1.2",
+   "Dart Hello World : Write your First Code in Dart and run it in DartPad or Intellij IDEA #2.1",
+   "Dart Basic Syntax Tutorial: COMMENTS #2.2"
+  ],
+  "cat": "lap-trinh-di-dong"
+ },
+ {
+  "id": "PLsyeobzWxl7rv0U64ZI-skrv4mk2SoZ3_",
+  "title": "Terraform for Beginners",
+  "channel": "Telusko",
+  "channelId": "UC59K-uG2A5ogwIrHw4bmlEg",
+  "itemCount": 14,
+  "usable": 14,
+  "totalHours": 2.7,
+  "medianMin": 9.8,
+  "score": 100,
+  "flags": [],
+  "firstTitles": [
+   "#1 Why Terraform and what is Terraform?",
+   "#2 Terraform Installation on Linux VM on AWS",
+   "#3 Terraform Installation Locally on Windows",
+   "#4 Terraform Security Credentials"
+  ],
+  "cat": "devops-dam-may"
+ },
+ {
+  "id": "PLIhvC56v63ILPDA2DQBv0IKzqsWTZxCkp",
+  "title": "Python RIGHT NOW!! (FREE Python course for everyone)",
+  "channel": "NetworkChuck",
+  "channelId": "UC9x0AN7BWHpCDHSm9NiJFJQ",
+  "itemCount": 10,
+  "usable": 10,
+  "totalHours": 2.5,
+  "medianMin": 17.1,
+  "score": 100,
+  "flags": [],
+  "firstTitles": [
+   "you need to learn Python RIGHT NOW!! // EP 1",
+   "let’s go deeper into Python!! // Python RIGHT NOW!! // EP 2",
+   "do you need to be good at MATH to learn Python? // Python RIGHT NOW!! // EP 3",
+   "If Else Statements in Python // Python RIGHT NOW!! // EP 4"
+  ],
+  "cat": "devops-dam-may"
+ },
+ {
+  "id": "PLy7NrYWoggjzDAxOxWazuVSsndW3fUinz",
+  "title": "IT Fundamentals",
+  "channel": "TechWorld with Nana",
+  "channelId": "UCdngmbVKX1Tgre699-XLlUA",
+  "itemCount": 11,
+  "usable": 11,
+  "totalHours": 6,
+  "medianMin": 26.1,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "Git Explained in 25 Mins | Git and GitHub Tutorial",
+   "Networking Concepts Every DevOps Engineer Must Know",
+   "Linux Commands in 30 Mins (Real-World Example)",
+   "3 Git Workflows Every Developer Should Know (And When to Use Each)"
+  ],
+  "cat": "devops-dam-may"
+ },
+ {
+  "id": "PLlrxD0HtieHglvVKJ79O3EFuF1kpaNDKk",
+  "title": "Java and AI for Beginners",
+  "channel": "Microsoft Developer",
+  "channelId": "UCsMica-v34Irf9KVTh6xx-g",
+  "itemCount": 15,
+  "usable": 15,
+  "totalHours": 4.7,
+  "medianMin": 10.9,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "Intro to Java and AI for Beginners",
+   "GenAI for Java Developers 1: Getting started",
+   "GenAI for Java Developers 2: Techniques",
+   "GenAI for Java Developers 3:  Apps"
+  ],
+  "cat": "devops-dam-may"
+ },
+ {
+  "id": "PL2We04F3Y_42xzPuP0BxvKZSluQF-vdIP",
+  "title": "Shell Scripting for Beginners",
+  "channel": "KodeKloud",
+  "channelId": "UCSWj8mqQCcrcBlXPi4ThRDQ",
+  "itemCount": 10,
+  "usable": 10,
+  "totalHours": 1.7,
+  "medianMin": 6.1,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "Shell Scripting - Case Statements | Shell Script for Beginners | KodeKloud",
+   "Shell Scripting - Variables | Shell Scripting for Beginners | KodeKloud",
+   "Shell Script Tutorial for Beginners -  Create Your First Script Now!",
+   "Shell Scripting - While Loops | Shell Script for Beginners | KodeKloud"
+  ],
+  "cat": "devops-dam-may"
+ },
+ {
+  "id": "PLsyeobzWxl7qJSZcMaN18c5l-k2n1FWHx",
+  "title": "Spring AI Tutorial",
+  "channel": "Telusko",
+  "channelId": "UC59K-uG2A5ogwIrHw4bmlEg",
+  "itemCount": 8,
+  "usable": 8,
+  "totalHours": 0.8,
+  "medianMin": 6,
+  "score": 100,
+  "flags": [],
+  "firstTitles": [
+   "#1 Spring AI Tutorial | Introduction",
+   "#2 Spring AI |  OpenAI and Anthropic API keys",
+   "#3 Spring AI | Ollama Setup",
+   "#4 Spring AI | Running the UI"
+  ],
+  "cat": "devops-dam-may"
+ },
+ {
+  "id": "PLIhvC56v63IIJZRa3lzK6IeBQOH_VFjUQ",
+  "title": "Learn Ethical Hacking (CEH Journey)",
+  "channel": "NetworkChuck",
+  "channelId": "UC9x0AN7BWHpCDHSm9NiJFJQ",
+  "itemCount": 10,
+  "usable": 10,
+  "totalHours": 2.7,
+  "medianMin": 17.1,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "you need to learn HACKING RIGHT NOW!! // CEH (ethical hacking)",
+   "Google HACKING (use google search to HACK!)",
+   "Nmap Tutorial to find Network Vulnerabilities",
+   "how a social engineering attack DESTROYED Twitter (feat. Marcus Hutchins) // Twitter Hack 2020"
+  ],
+  "cat": "devops-dam-may"
+ },
+ {
+  "id": "PLy7NrYWoggjwPggqtFsI_zMAwvG0SqYCb",
+  "title": "Docker and Kubernetes Tutorial for Beginners",
+  "channel": "TechWorld with Nana",
+  "channelId": "UCdngmbVKX1Tgre699-XLlUA",
+  "itemCount": 33,
+  "usable": 33,
+  "totalHours": 8.4,
+  "medianMin": 14.6,
+  "score": 90,
+  "flags": [
+   "chỉ 3% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "What is Docker? Docker container concept explained || Docker Tutorial 1",
+   "What is a Docker Container? Docker Demo || Docker Tutorial 2",
+   "How to install docker? Step by Step || Docker Tutorial 3",
+   "8 Basic Docker Commands || Docker Tutorial 4"
+  ],
+  "cat": "devops-dam-may"
+ },
+ {
+  "id": "PLlrxD0HtieHjYfVUpGl_-ai7D6FRBjV-d",
+  "title": "MCP for Beginners",
+  "channel": "Microsoft Developer",
+  "channelId": "UCsMica-v34Irf9KVTh6xx-g",
+  "itemCount": 12,
+  "usable": 12,
+  "totalHours": 1.7,
+  "medianMin": 5,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "Full Course (Lessons 1-11) MCP for Beginners",
+   "Introduction to Model Context Protocol (MCP)",
+   "MCP core concepts",
+   "MCP security best practices"
+  ],
+  "cat": "devops-dam-may"
+ },
+ {
+  "id": "PL2We04F3Y_420k7wttA45wtpg50FPWJcu",
+  "title": "Learn Python Today",
+  "channel": "KodeKloud",
+  "channelId": "UCSWj8mqQCcrcBlXPi4ThRDQ",
+  "itemCount": 10,
+  "usable": 10,
+  "totalHours": 2.5,
+  "medianMin": 7.5,
+  "score": 90,
+  "flags": [
+   "chỉ 20% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "🔥Meet UV — The Fastest Python Package Manager",
+   "Python Crash Course for Beginners (2025)",
+   "Python Exception Handling Explained | Python Tutorial | KodeKloud",
+   "Python Tuples Explained | Python Tutorial | KodeKloud"
+  ],
+  "cat": "devops-dam-may"
+ },
+ {
+  "id": "PLsyeobzWxl7r0bn6dzVA8bQNxcx7DRl5F",
+  "title": "NoSQL Tutorial for Beginners",
+  "channel": "Telusko",
+  "channelId": "UC59K-uG2A5ogwIrHw4bmlEg",
+  "itemCount": 10,
+  "usable": 10,
+  "totalHours": 2,
+  "medianMin": 12.4,
+  "score": 100,
+  "flags": [],
+  "firstTitles": [
+   "What is No SQL?",
+   "Getting Started with NoSQL",
+   "Cassandra Query Language Part 1 | NoSQL Tutorial #2",
+   "Cassandra Query Language  | UPSERT | NoSQL Tutorial #3"
+  ],
+  "cat": "devops-dam-may"
+ },
+ {
+  "id": "PLIhvC56v63IJzZZpe4SLlzWIWRnxUU5lD",
+  "title": "Raspberry Pi - Learn Linux, Hacking, and Coding",
+  "channel": "NetworkChuck",
+  "channelId": "UC9x0AN7BWHpCDHSm9NiJFJQ",
+  "itemCount": 15,
+  "usable": 15,
+  "totalHours": 6.9,
+  "medianMin": 26.8,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "How to Setup a Raspberry Pi LEARNING Desktop (Linux, Hacking, Coding)",
+   "the Raspberry Pi PHONE SYSTEM! (3CX PBX at home)",
+   "VMware on a Raspberry Pi!?!?! (ESXi Install)",
+   "i put a DARK WEB website on a Raspberry Pi!!"
+  ],
+  "cat": "devops-dam-may"
+ },
+ {
+  "id": "PLy7NrYWoggjxWelYwfEPe7YU-DKGFugtt",
+  "title": "Step by Step Roadmaps",
+  "channel": "TechWorld with Nana",
+  "channelId": "UCdngmbVKX1Tgre699-XLlUA",
+  "itemCount": 9,
+  "usable": 9,
+  "totalHours": 4,
+  "medianMin": 27,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "Kubernetes Roadmap - Complete Step-by-Step Learning Path",
+   "From Zero to DevOps Engineer - DevOps Roadmap for YOUR specific background",
+   "DevOps Roadmap - How to become a DevOps Engineer? What is DevOps?",
+   "Complete DevOps Roadmap 2026 - Master these 4 Levels!"
+  ],
+  "cat": "devops-dam-may"
+ },
+ {
+  "id": "PLlrxD0HtieHiYy5kRzDweVsW7dd1ha9eb",
+  "title": "Azure Arc-enabled Infrastructure Technical Series",
+  "channel": "Microsoft Developer",
+  "channelId": "UCsMica-v34Irf9KVTh6xx-g",
+  "itemCount": 17,
+  "usable": 17,
+  "totalHours": 3.3,
+  "medianMin": 10.5,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "Key Note: Unlocking the Azure Experience at the Edge with Azure Stack HCI",
+   "Leverage RBAC for Azure Arc VMs on Azure Stack HCI",
+   "VM networking for Arc VMs on HCI",
+   "Enable Arc VM managment on the Azure Stack HCI cluster"
+  ],
+  "cat": "devops-dam-may"
+ },
+ {
+  "id": "PL2We04F3Y_42_PN52bT_U5o_lt6uPQqqq",
+  "title": "Ansible for the Absolute Beginners",
+  "channel": "KodeKloud",
+  "channelId": "UCSWj8mqQCcrcBlXPi4ThRDQ",
+  "itemCount": 11,
+  "usable": 11,
+  "totalHours": 1.3,
+  "medianMin": 7.1,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "Ansible for the Absolute Beginners - Hands-On!",
+   "Introduction to Ansible - Hands-On",
+   "Ansible - Understanding YAML with Coding Exercises",
+   "Ansible Playbook for Beginners: Quick 10-Minute Guide"
+  ],
+  "cat": "devops-dam-may"
+ },
+ {
+  "id": "PLsyeobzWxl7qbKoSgR5ub6jolI8-ocxCF",
+  "title": "Spring 6 and Spring Boot Tutorial for Beginners",
+  "channel": "Telusko",
+  "channelId": "UC59K-uG2A5ogwIrHw4bmlEg",
+  "itemCount": 41,
+  "usable": 41,
+  "totalHours": 8.8,
+  "medianMin": 12.9,
+  "score": 94,
+  "flags": [
+   "2 video dưới 1 phút"
+  ],
+  "firstTitles": [
+   "#1 What is Spring Framework?",
+   "#2  Project for Spring Tutorial",
+   "#3  Prerequisite and Tools required for Spring",
+   "#4  IoC and DI in Spring"
+  ],
+  "cat": "devops-dam-may"
+ },
+ {
+  "id": "PLhfrWIlLOoKPM3poHlHLpw-b6cigthng2",
+  "title": "Free CCNP 350-401 ENCOR Complete Course",
+  "channel": "David Bombal",
+  "channelId": "UCP7WmQ_U4GB3K51Od9QvM0w",
+  "itemCount": 45,
+  "usable": 43,
+  "totalHours": 8.8,
+  "medianMin": 11.9,
+  "score": 92,
+  "flags": [
+   "2 video riêng tư/đã xóa"
+  ],
+  "firstTitles": [
+   "Free CCNP 350-401 ENCOR Complete Course: Exam Experience",
+   "Free CCNP 350-401 ENCOR Complete Course: 6.0 Automation",
+   "Free CCNP 350-401 ENCOR Complete Course: 6.0 Overlay SDN and SD-Access networks",
+   "Free CCNP 350-401 ENCOR Complete Course: 6.2 JSON"
+  ],
+  "cat": "an-toan-thong-tin"
+ },
+ {
+  "id": "PL1H1sBF1VAKUdXGN03SFFXcW9-lTF1Ug6",
+  "title": "Google CTF: Beginner Quest",
+  "channel": "John Hammond",
+  "channelId": "UCVeW9qkBjo3zosnqUbG7CFw",
+  "itemCount": 10,
+  "usable": 10,
+  "totalHours": 1.4,
+  "medianMin": 8.3,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "Google CTF: Beginner Quest: FLOPPY (File Carving with Binwalk)",
+   "Google CTF: Beginner Quest: MOAR",
+   "Google CTF: Beginner Quest: OCR IS COOL! (Simple Cryptography)",
+   "Google CTF: Beginner Quest: ADMIN UI (Local File Inclusion)"
+  ],
+  "cat": "an-toan-thong-tin"
+ },
+ {
+  "id": "PL7zRJGi6nMRyB2f3BHfecjyd7_nuO63P0",
+  "title": "Wireless Networking Technology",
+  "channel": "PowerCert Animated Videos",
+  "channelId": "UCJQJ4GjTiq5lmn8czf8oo0Q",
+  "itemCount": 15,
+  "usable": 15,
+  "totalHours": 1.6,
+  "medianMin": 6.4,
+  "score": 90,
+  "flags": [
+   "chỉ 7% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "WIFI (wireless) Standards and Generations Explained",
+   "2.4 GHz vs 5 GHz WiFi: What is the difference?",
+   "Tri-Band WiFi Router Explained.",
+   "WiFi 6 Explained"
+  ],
+  "cat": "an-toan-thong-tin"
+ },
+ {
+  "id": "PLhixgUqwRTjxKYsPTegCyL5adZaq5eILt",
+  "title": "Bug Bounty",
+  "channel": "LiveOverflow",
+  "channelId": "UClcE-kVhqyiHCcjYwcpfj9w",
+  "itemCount": 43,
+  "usable": 43,
+  "totalHours": 10.1,
+  "medianMin": 12.8,
+  "score": 90,
+  "flags": [
+   "chỉ 9% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "GitLab 11.4.7 Remote Code Execution - Real World CTF 2018",
+   "Hacking into Google's Network for $133,337",
+   "How SUDO on Linux was HACKED! // CVE-2021-3156",
+   "$100k Hacking Prize - Security Bugs in Google Cloud Platform"
+  ],
+  "cat": "an-toan-thong-tin"
+ },
+ {
+  "id": "PLG49S3nxzAnnpJB4i3aEH7tE-6AEi87wU",
+  "title": "CompTIA 220-1102 A+ Study Groups",
+  "channel": "Professor Messer",
+  "channelId": "UCkefXKtInZ9PLsoGRtml2FQ",
+  "itemCount": 34,
+  "usable": 34,
+  "totalHours": 86.3,
+  "medianMin": 151.7,
+  "score": 80,
+  "flags": [
+   "thời lượng trung vị 152 phút",
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "Professor Messer's 220-1102 A+ Study Group - May 2025",
+   "Professor Messer's 220-1102 A+ Study Group - April 2025",
+   "Professor Messer's 220-1102 A+ Study Group - March 2025",
+   "Professor Messer's 220-1102 A+ Study Group - February 2025"
+  ],
+  "cat": "an-toan-thong-tin"
+ },
+ {
+  "id": "PLhfrWIlLOoKMWacB0PxrS2k0jxqSLPiP8",
+  "title": "ThreatLocker Black Hat 2025",
+  "channel": "David Bombal",
+  "channelId": "UCP7WmQ_U4GB3K51Od9QvM0w",
+  "itemCount": 8,
+  "usable": 8,
+  "totalHours": 1.9,
+  "medianMin": 19,
+  "score": 87,
+  "flags": [
+   "1 video dưới 1 phút",
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "Using AI to Code? Watch This FIRST",
+   "Catch those following you!",
+   "The State of Hacking in 2025 (With John Hammond)",
+   "AI Built My Hacking Tool in Minutes"
+  ],
+  "cat": "an-toan-thong-tin"
+ },
+ {
+  "id": "PL1H1sBF1VAKXMz8kETLHRo1LwnvB08Q2J",
+  "title": "C++ SDL Tutorials",
+  "channel": "John Hammond",
+  "channelId": "UCVeW9qkBjo3zosnqUbG7CFw",
+  "itemCount": 11,
+  "usable": 11,
+  "totalHours": 2.6,
+  "medianMin": 11.3,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "C++ [SDL] 00 Installation and Initialization",
+   "C++ [SDL] 01 Basic Window",
+   "C++ [SDL] 02 The Main Loop",
+   "C++ [SDL] 03 Window Functions"
+  ],
+  "cat": "an-toan-thong-tin"
+ },
+ {
+  "id": "PLhixgUqwRTjxtDt2ABuejRxrIFSroqyEY",
+  "title": "DevOps System Hacking",
+  "channel": "LiveOverflow",
+  "channelId": "UClcE-kVhqyiHCcjYwcpfj9w",
+  "itemCount": 8,
+  "usable": 8,
+  "totalHours": 2.2,
+  "medianMin": 17,
+  "score": 90,
+  "flags": [
+   "chỉ 13% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "Syscalls, Kernel vs. User Mode and Linux Kernel Source Code - bin 0x09",
+   "How Do Linux Kernel Drivers Work? - Learning Resource",
+   "Introduction to Docker for CTFs",
+   "How Docker Works - Intro to Namespaces"
+  ],
+  "cat": "an-toan-thong-tin"
+ },
+ {
+  "id": "PLG49S3nxzAnmBEJ6q9_0shRldwuJlHuUS",
+  "title": "CompTIA A+ 220-1201 Study Group",
+  "channel": "Professor Messer",
+  "channelId": "UCkefXKtInZ9PLsoGRtml2FQ",
+  "itemCount": 19,
+  "usable": 19,
+  "totalHours": 43.7,
+  "medianMin": 145.4,
+  "score": 77,
+  "flags": [
+   "1 video dưới 1 phút",
+   "thời lượng trung vị 145 phút",
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "Professor Messer's A+ 220-1201 Study Group - December 2026",
+   "Professor Messer's A+ 220-1201 Study Group - November 2026",
+   "Professor Messer's A+ 220-1201 Study Group - October 2026",
+   "Professor Messer's A+ 220-1201 Study Group - September 2026"
+  ],
+  "cat": "an-toan-thong-tin"
+ },
+ {
+  "id": "PLhfrWIlLOoKMBv50Y8NH6Dtfge_MrHYnl",
+  "title": "Wireshark and Ethical hacking course",
+  "channel": "David Bombal",
+  "channelId": "UCP7WmQ_U4GB3K51Od9QvM0w",
+  "itemCount": 20,
+  "usable": 19,
+  "totalHours": 4.9,
+  "medianMin": 12,
+  "score": 81,
+  "flags": [
+   "1 video riêng tư/đã xóa",
+   "chỉ 32% tiêu đề có số thứ tự",
+   "1 tiêu đề giống video rác/tổng hợp"
+  ],
+  "firstTitles": [
+   "Free Wireshark and Ethical Hacking Course: Video #0",
+   "Free Wireshark and Ethical Hacking Course: Video #1",
+   "Free Wireshark and Ethical Hacking Course: Video #2",
+   "Free Wireshark and Ethical Hacking Course: Video #3"
+  ],
+  "cat": "an-toan-thong-tin"
+ },
+ {
+  "id": "PL1H1sBF1VAKWaQykj6F4qqKkLLMpDSQxN",
+  "title": "C++ Tutorials",
+  "channel": "John Hammond",
+  "channelId": "UCVeW9qkBjo3zosnqUbG7CFw",
+  "itemCount": 12,
+  "usable": 12,
+  "totalHours": 1.2,
+  "medianMin": 5.5,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "C++ 01 Hello World!",
+   "C++ 02 Data Types and Variables",
+   "C++ 03 Operating on Data",
+   "C++ 04 Comments"
+  ],
+  "cat": "an-toan-thong-tin"
+ },
+ {
+  "id": "PLhixgUqwRTjzTvVyL_8H-DJBf8VT3uiu2",
+  "title": "Haxember 2019",
+  "channel": "LiveOverflow",
+  "channelId": "UClcE-kVhqyiHCcjYwcpfj9w",
+  "itemCount": 24,
+  "usable": 24,
+  "totalHours": 4.9,
+  "medianMin": 12.2,
+  "score": 90,
+  "flags": [
+   "chỉ 4% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "Exploit Fails? Debug Your Shellcode - bin 0x2B",
+   "SECRET HACKER FORUM - The Place Where We Talk and Learn",
+   "Finding main() in Stripped Binary - bin 0x2C",
+   "Reversing Statically-Linked Binaries with Function Signatures - bin 0x2D"
+  ],
+  "cat": "an-toan-thong-tin"
+ },
+ {
+  "id": "PLMx3kMc9s8HE",
+  "title": "Fundamentals of ML | Chapter 1 | Machine Learning (ML)",
+  "channel": "Neso Academy",
+  "channelId": "UCQYMhOMi_Cdj1CEAU-fv80A",
+  "itemCount": 23,
+  "usable": 23,
+  "totalHours": 6.5,
+  "medianMin": 16.8,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "Introduction to Machine Learning",
+   "History of Machine Learning",
+   "Well-Defined Learning Problem",
+   "Machine Learning Model"
+  ],
+  "cat": "nen-tang-lap-trinh"
+ },
+ {
+  "id": "PLTjRvDozrdlyXC_6mOBhmCWoMAmvHarng",
+  "title": "Beginner's Questions",
+  "channel": "Programming with Mosh",
+  "channelId": "UCWv7vMbMWH4-V0ZXdmDpPBA",
+  "itemCount": 14,
+  "usable": 14,
+  "totalHours": 1.4,
+  "medianMin": 6.1,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "How to Learn to Code and Make $60k+ a Year",
+   "Top Programming Languages in 2020",
+   "React vs Angular vs Vue: What to Learn to Get a Front-end Job",
+   "What is Python? Why Python is So Popular?"
+  ],
+  "cat": "nen-tang-lap-trinh"
+ },
+ {
+  "id": "PLai5B987bZ9CoVR-QEIN9foz4QCJ0H2Y8",
+  "title": "The Rust Lang Book",
+  "channel": "Let's Get Rusty",
+  "channelId": "UCSp-OaMpsO8K0KkOqyBl7_w",
+  "itemCount": 44,
+  "usable": 44,
+  "totalHours": 10.1,
+  "medianMin": 13.6,
+  "score": 90,
+  "flags": [
+   "chỉ 14% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "ULTIMATE Rust Lang Tutorial! - Getting Started",
+   "Programming a Guessing Game in Rust!",
+   "Common Programming Concepts in Rust",
+   "Understanding Ownership in Rust"
+  ],
+  "cat": "nen-tang-lap-trinh"
+ },
+ {
+  "id": "PLRqwX-V7Uu6YPSwT06y_AEYTqIwbeam3y",
+  "title": "Beginners Guide to Machine Learning in JavaScript",
+  "channel": "The Coding Train",
+  "channelId": "UCvjgXvBlbQiydffZU7m1_aw",
+  "itemCount": 32,
+  "usable": 32,
+  "totalHours": 10.2,
+  "medianMin": 18.4,
+  "score": 90,
+  "flags": [
+   "chỉ 19% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "Beginner's Guide to Machine Learning in JavaScript with ml5.js",
+   "A Beginner's Guide to Machine Learning with ml5.js",
+   "Image Classification with ml5.js",
+   "Pose Estimation with ml5.js"
+  ],
+  "cat": "nen-tang-lap-trinh"
+ },
+ {
+  "id": "PLhQjrBD2T383RLDItqbDRs-4gWy8Wgec2",
+  "title": "CS50 Presents: Project 5050",
+  "channel": "CS50",
+  "channelId": "UCcabW7890RKJzL968QWEykA",
+  "itemCount": 14,
+  "usable": 14,
+  "totalHours": 0.7,
+  "medianMin": 3.2,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "CS50 Presents Project 5050",
+   "Elephant in the Room: Meena Boppana",
+   "Albuquerque, 1995: Natasha Chornesky",
+   "A Middle Path: Ana Chaves"
+  ],
+  "cat": "nen-tang-lap-trinh"
+ },
+ {
+  "id": "PLBlnK6fEyqRiX-MTFchejkxghIsqkIdkj",
+  "title": "C++ Basics | Chapter 2 | C++ Programming",
+  "channel": "Neso Academy",
+  "channelId": "UCQYMhOMi_Cdj1CEAU-fv80A",
+  "itemCount": 18,
+  "usable": 18,
+  "totalHours": 4.7,
+  "medianMin": 13.6,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "Keywords and Identifiers in C++",
+   "Identifiers in C++ (Best Practices)",
+   "Declaring and Defining Variables in C++",
+   "Initializing Variables in C++"
+  ],
+  "cat": "nen-tang-lap-trinh"
+ },
+ {
+  "id": "PLRqwX-V7Uu6bF5uyveC9z0KPNz9lEtdB1",
+  "title": "The Coding Train Express",
+  "channel": "The Coding Train",
+  "channelId": "UCvjgXvBlbQiydffZU7m1_aw",
+  "itemCount": 15,
+  "usable": 15,
+  "totalHours": 6.2,
+  "medianMin": 24,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "Coding Challenge 1: Starfield Simulation",
+   "Coding Challenge 4: Purple Rain in Processing",
+   "Coding Challenge 3: The Snake Game",
+   "Coding Challenge 11: 3D Terrain Generation with Perlin Noise in Processing"
+  ],
+  "cat": "nen-tang-lap-trinh"
+ },
+ {
+  "id": "PLhQjrBD2T382yfNp_-xzX244d-O9W6YmD",
+  "title": "CS50's Introduction to Programming with R",
+  "channel": "CS50",
+  "channelId": "UCcabW7890RKJzL968QWEykA",
+  "itemCount": 8,
+  "usable": 8,
+  "totalHours": 8.8,
+  "medianMin": 72.2,
+  "score": 80,
+  "flags": [
+   "thời lượng trung vị 72 phút",
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "CS50R - Introduction",
+   "CS50R - Lecture 1 - Representing Data",
+   "CS50R - Lecture 2 - Transforming Data",
+   "CS50R - Lecture 3 - Applying Functions"
+  ],
+  "cat": "nen-tang-lap-trinh"
+ },
+ {
+  "id": "PLBlnK6fEyqRiD0mBVMOOye846W5tipxiC",
+  "title": "Introduction to Algorithms | Chapter 1 | Design and Analysis of Algorithms",
+  "channel": "Neso Academy",
+  "channelId": "UCQYMhOMi_Cdj1CEAU-fv80A",
+  "itemCount": 8,
+  "usable": 8,
+  "totalHours": 1.6,
+  "medianMin": 9.9,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "Introduction to Algorithms",
+   "Algorithm vs. Program",
+   "Characteristics of an Algorithm",
+   "Significance of Algorithms"
+  ],
+  "cat": "nen-tang-lap-trinh"
+ },
+ {
+  "id": "PLTjRvDozrdlydy3uUBWZlLUTNpJSGGCEm",
+  "title": "Node js Tutorials",
+  "channel": "Programming with Mosh",
+  "channelId": "UCWv7vMbMWH4-V0ZXdmDpPBA",
+  "itemCount": 14,
+  "usable": 14,
+  "totalHours": 1.2,
+  "medianMin": 5,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "Node.js Architecture | Mosh",
+   "How Node.js Works | Mosh",
+   "Installing Node.js",
+   "Your First Node App"
+  ],
+  "cat": "nen-tang-lap-trinh"
+ },
+ {
+  "id": "PLRqwX-V7Uu6bPhi8sS1hHJ77n3zRO9FR_",
+  "title": "18: WebGL - p5.js Tutorial",
+  "channel": "The Coding Train",
+  "channelId": "UCvjgXvBlbQiydffZU7m1_aw",
+  "itemCount": 8,
+  "usable": 8,
+  "totalHours": 1.6,
+  "medianMin": 10.8,
+  "score": 85,
+  "flags": [
+   "7 số bài bị trùng"
+  ],
+  "firstTitles": [
+   "18.1: Introduction to WebGL in p5.js - WebGL and p5.js Tutorial",
+   "18.2: 3D Geometries - WebGL and p5.js Tutorial",
+   "18.3: Light and Material - WebGL and p5.js Tutorial",
+   "18.4: Texture - WebGL and p5.js Tutorial"
+  ],
+  "cat": "nen-tang-lap-trinh"
+ },
+ {
+  "id": "PLhQjrBD2T381PopUTYtMSstgk-hsTGkVm",
+  "title": "CS50's Introduction to Artificial Intelligence with Python",
+  "channel": "CS50",
+  "channelId": "UCcabW7890RKJzL968QWEykA",
+  "itemCount": 8,
+  "usable": 8,
+  "totalHours": 11.8,
+  "medianMin": 105.8,
+  "score": 80,
+  "flags": [
+   "thời lượng trung vị 106 phút",
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "Introduction - CS50's Introduction to Artificial Intelligence with Python 2020",
+   "Search - Lecture 0 - CS50's Introduction to Artificial Intelligence with Python 2020",
+   "Knowledge - Lecture 1 - CS50's Introduction to Artificial Intelligence with Python 2020",
+   "Uncertainty - Lecture 2 - CS50's Introduction to Artificial Intelligence with Python 2020"
+  ],
+  "cat": "nen-tang-lap-trinh"
+ },
+ {
+  "id": "PLBlnK6fEyqRjO3Jqrkbu_l2aI9qgj4o43",
+  "title": "Solved Problems on Basics of Network Theory",
+  "channel": "Neso Academy",
+  "channelId": "UCQYMhOMi_Cdj1CEAU-fv80A",
+  "itemCount": 19,
+  "usable": 19,
+  "totalHours": 2.3,
+  "medianMin": 6.2,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "Basics of Network Theory (Solved Problem 1)",
+   "Basics of Network Theory (Solved Problem 2)",
+   "Basics of Network Theory (Solved Problem 3)",
+   "Basics of Network Theory (Solved Problem 4)"
+  ],
+  "cat": "nen-tang-lap-trinh"
+ },
+ {
+  "id": "PLTjRvDozrdlxAhsPP4ZYtt3G8KbJ449oT",
+  "title": "Angular Tutorials",
+  "channel": "Programming with Mosh",
+  "channelId": "UCWv7vMbMWH4-V0ZXdmDpPBA",
+  "itemCount": 14,
+  "usable": 14,
+  "totalHours": 7.6,
+  "medianMin": 26.9,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "Angular Tutorial for Beginners: Learn Angular & TypeScript",
+   "AngularJS vs Angular 2 vs Angular 4 | Mosh",
+   "Directives in Angular Applications",
+   "Two-way Binding and ngModel in Angular 4"
+  ],
+  "cat": "nen-tang-lap-trinh"
+ },
+ {
+  "id": "PLRqwX-V7Uu6bw0bVn4M63p8TMJf3OhGy8",
+  "title": "11: Video - Processing Tutorial",
+  "channel": "The Coding Train",
+  "channelId": "UCvjgXvBlbQiydffZU7m1_aw",
+  "itemCount": 10,
+  "usable": 10,
+  "totalHours": 3.1,
+  "medianMin": 20.3,
+  "score": 85,
+  "flags": [
+   "9 số bài bị trùng"
+  ],
+  "firstTitles": [
+   "11.1: Capture and Live Video - Processing Tutorial",
+   "11.2: Using the Movie Object for Displaying Recorded Videos - Processing Tutorial",
+   "11.3: Slit-Scan Video - Processing Tutorial",
+   "11.4: Introduction to Computer Vision - Processing Tutorial"
+  ],
+  "cat": "nen-tang-lap-trinh"
+ },
+ {
+  "id": "PLhQjrBD2T382v1MBjNOhPu9SiJ1fsD4C0",
+  "title": "CS50's Introduction to Databases with SQL",
+  "channel": "CS50",
+  "channelId": "UCcabW7890RKJzL968QWEykA",
+  "itemCount": 8,
+  "usable": 8,
+  "totalHours": 11.1,
+  "medianMin": 88.9,
+  "score": 80,
+  "flags": [
+   "thời lượng trung vị 89 phút",
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "CS50 SQL - Introduction",
+   "CS50 SQL - Lecture 0 - Querying",
+   "CS50 SQL - Lecture 1 - Relating",
+   "CS50 SQL - Lecture 2 - Designing"
+  ],
+  "cat": "nen-tang-lap-trinh"
+ },
+ {
+  "id": "PLCJ6fUepduT0",
+  "title": "Combinational Circuits using VHDL | Chapter 6 | VHDL Programming",
+  "channel": "Neso Academy",
+  "channelId": "UCQYMhOMi_Cdj1CEAU-fv80A",
+  "itemCount": 13,
+  "usable": 13,
+  "totalHours": 4.3,
+  "medianMin": 20.2,
+  "score": 90,
+  "flags": [
+   "chỉ 8% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "First VHDL Code in Vivado",
+   "Logic Gates using VHDL",
+   "Half Adder using Behavioral Modeling in VHDL",
+   "Half Adder using Structural Modeling in VHDL"
+  ],
+  "cat": "nen-tang-lap-trinh"
+ },
+ {
+  "id": "PLTjRvDozrdlz3_FPXwb6lX_HoGXa09Yef",
+  "title": "C#.NET Tutorials",
+  "channel": "Programming with Mosh",
+  "channelId": "UCWv7vMbMWH4-V0ZXdmDpPBA",
+  "itemCount": 14,
+  "usable": 14,
+  "totalHours": 5.3,
+  "medianMin": 19.9,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "C# Tutorial For Beginners - Learn C# Basics in 1 Hour",
+   "Debugging C# Code in Visual Studio | Mosh",
+   "C# Classes Tutorial | Mosh",
+   "C# Constructors Tutorial | Mosh"
+  ],
+  "cat": "nen-tang-lap-trinh"
+ },
+ {
+  "id": "PLRqwX-V7Uu6aFcVjlDAkkGIixw70s7jpW",
+  "title": "17: p5.js Sound Tutorial",
+  "channel": "The Coding Train",
+  "channelId": "UCvjgXvBlbQiydffZU7m1_aw",
+  "itemCount": 11,
+  "usable": 11,
+  "totalHours": 2.2,
+  "medianMin": 12.8,
+  "score": 85,
+  "flags": [
+   "10 số bài bị trùng"
+  ],
+  "firstTitles": [
+   "17.1: Loading and Playing - p5.js Sound Tutorial",
+   "17.2: Play and Pause Button - p5.js Sound Tutorial",
+   "17.3: Timing, Jumps and Cues - p5.js Sound Tutorial",
+   "17.4: Amplitude Analysis - p5.js Sound Tutorial"
+  ],
+  "cat": "nen-tang-lap-trinh"
+ },
+ {
+  "id": "PLhQjrBD2T3817j24-GogXmWqO5Q5vYy0V",
+  "title": "CS50's Introduction to Programming with Python (CS50P)",
+  "channel": "CS50",
+  "channelId": "UCcabW7890RKJzL968QWEykA",
+  "itemCount": 11,
+  "usable": 11,
+  "totalHours": 15.9,
+  "medianMin": 80.8,
+  "score": 80,
+  "flags": [
+   "thời lượng trung vị 81 phút",
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "CS50P - Introduction",
+   "CS50P - Lecture 0 - Functions, Variables",
+   "CS50P - Lecture 1 - Conditionals",
+   "CS50P - Lecture 2 - Loops"
+  ],
+  "cat": "nen-tang-lap-trinh"
+ },
+ {
+  "id": "PL0lNJEnwfVVPu7ECNnhT2KKb7y8M5Sw8v",
+  "title": "Learn UI/UX in 30 Days - 2026 Edition",
+  "channel": "DesignCourse",
+  "channelId": "UCVyRiMvfUNMA1UPlDPzG5Ow",
+  "itemCount": 10,
+  "usable": 10,
+  "totalHours": 1.4,
+  "medianMin": 8.4,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "Learn UI/UX in 2026 - Free 30 Day Challenge",
+   "50 Designers used Claude Code to Design a Layout",
+   "Use Claude Code DESIGNER Skill to 10x UI Designs",
+   "Using AI to Generate UI Embellishments & Assets"
+  ],
+  "cat": "thiet-ke-ui-ux"
+ },
+ {
+  "id": "PLrJQSKQvgHS43VLbEJrsCtSHUrGnV49EU",
+  "title": "Design tutorials",
+  "channel": "CharliMarieTV",
+  "channelId": "UCScRSwdX0t31gjk3MYXIuYQ",
+  "itemCount": 22,
+  "usable": 22,
+  "totalHours": 3.7,
+  "medianMin": 10.5,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "Using Procreate to design YouTube thumbnails - My process",
+   "Making a basic After Effects animation for a website",
+   "The process for making and selling a font",
+   "How to wireframe a website"
+  ],
+  "cat": "thiet-ke-ui-ux"
+ },
+ {
+  "id": "PLxk9zj3EDi0VzC4BmYsOpxPBPeJh7ujEq",
+  "title": "Remote Design Sprints",
+  "channel": "AJ&Smart",
+  "channelId": "UCeB_OpLspKJGiKv1CYkWFFw",
+  "itemCount": 12,
+  "usable": 12,
+  "totalHours": 4.8,
+  "medianMin": 22.3,
+  "score": 90,
+  "flags": [
+   "chỉ 8% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "How To Run Amazing Remote Design Sprints!",
+   "Jason Fried's Remote Work Secrets (An Interview)",
+   "Remote Design Sprints - Your Ultimate Guide! (In Miro)",
+   "Remote Design Sprints - Everything You NEED To Know!"
+  ],
+  "cat": "thiet-ke-ui-ux"
+ },
+ {
+  "id": "PLJOFJ3Ok_idsPYbMyJOK3NQEYFe52SW79",
+  "title": "UX Roadmaps",
+  "channel": "NNgroup",
+  "channelId": "UC2oCugzU6W8-h95W7eBTUEg",
+  "itemCount": 13,
+  "usable": 13,
+  "totalHours": 1,
+  "medianMin": 4.6,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "Field Guide to Explaining UX Strategy",
+   "Template Trap",
+   "UX Roadmap Tool Tradeoffs",
+   "Roadmaps vs. Project Timelines"
+  ],
+  "cat": "thiet-ke-ui-ux"
+ },
+ {
+  "id": "PLXDU_eVOJTx6FXYNkD5cMJXOng8D15m8R",
+  "title": "K-12 FigJam Classroom Basics",
+  "channel": "Figma",
+  "channelId": "UCQsVmhSa4X-G3lHlUtejzLA",
+  "itemCount": 17,
+  "usable": 17,
+  "totalHours": 1.5,
+  "medianMin": 4.3,
+  "score": 85,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự",
+   "1 tiêu đề giống video rác/tổng hợp"
+  ],
+  "firstTitles": [
+   "FigJam 101 for the K12 classroom",
+   "Adding multimedia in FigJam for K12",
+   "FigJam Classroom Management 101",
+   "5 FigJam Must Knows"
+  ],
+  "cat": "thiet-ke-ui-ux"
+ },
+ {
+  "id": "PL0lNJEnwfVVO7neEAyqUVV-bannq8hu6x",
+  "title": "Adobe XD Tutorials",
+  "channel": "DesignCourse",
+  "channelId": "UCVyRiMvfUNMA1UPlDPzG5Ow",
+  "itemCount": 24,
+  "usable": 24,
+  "totalHours": 12.4,
+  "medianMin": 27.3,
+  "score": 90,
+  "flags": [
+   "chỉ 17% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "How to use the New Adobe XD UI Kits",
+   "Adobe XD Web Design Tutorial",
+   "Previewing your XD Prototypes on a Phone (Windows users)",
+   "Adobe XD Scroll & Blur Tutorial (New Updates to XD)"
+  ],
+  "cat": "thiet-ke-ui-ux"
+ },
+ {
+  "id": "PLrJQSKQvgHS4cjmLhZE3LPppEzBMKs5iL",
+  "title": "Learning design? Watch these!",
+  "channel": "CharliMarieTV",
+  "channelId": "UCScRSwdX0t31gjk3MYXIuYQ",
+  "itemCount": 24,
+  "usable": 24,
+  "totalHours": 3.2,
+  "medianMin": 6.7,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "The best way to build your design skillset",
+   "The best way to build your design skillset",
+   "Planning + wireframing a new landing page | Design With Me",
+   "Using Invision prototyping to get design feedback"
+  ],
+  "cat": "thiet-ke-ui-ux"
+ },
+ {
+  "id": "PLxk9zj3EDi0VwHoVhlWnzp8PxgB323m3E",
+  "title": "AT WORK",
+  "channel": "AJ&Smart",
+  "channelId": "UCeB_OpLspKJGiKv1CYkWFFw",
+  "itemCount": 16,
+  "usable": 16,
+  "totalHours": 2.8,
+  "medianMin": 8.7,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "THE WORST JOB ADVICE EVER",
+   "What Books to Read if You're New to Product/UX Design",
+   "HOW TO DEAL WITH OVERWHELM AT WORK - Aj&Smart",
+   "HOW TO PRIORITISE YOUR WORK & REDUCE STRESS AT WORK | Aj&Smart"
+  ],
+  "cat": "thiet-ke-ui-ux"
+ },
+ {
+  "id": "PLJOFJ3Ok_iduA0pi4nIdr-_rKY6-TarU2",
+  "title": "UX Stakeholders",
+  "channel": "NNgroup",
+  "channelId": "UC2oCugzU6W8-h95W7eBTUEg",
+  "itemCount": 28,
+  "usable": 28,
+  "totalHours": 1.7,
+  "medianMin": 3.5,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "Collaborating With Stakeholders",
+   "Tips for Motivating Stakeholders to Participate in User Research",
+   "How to Get Stakeholders to Sketch: A Magic Formula",
+   "Facilitating UX Workshops with Stakeholders in the Room"
+  ],
+  "cat": "thiet-ke-ui-ux"
+ },
+ {
+  "id": "PLXDU_eVOJTx5IuSrbtanZHnDuPB3Hx0hq",
+  "title": "Figma Design for beginners 2025",
+  "channel": "Figma",
+  "channelId": "UCQsVmhSa4X-G3lHlUtejzLA",
+  "itemCount": 18,
+  "usable": 18,
+  "totalHours": 3,
+  "medianMin": 8.8,
+  "score": 75,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự",
+   "tiêu đề không đồng nhất ngôn ngữ (72% tiếng Anh)"
+  ],
+  "firstTitles": [
+   "Course overview: Figma Design for beginners [1 of 13]",
+   "Set up your Figma account: Figma Design for beginners [2 of 13]",
+   "Figma Design for beginners: Advocate sidebar — Kaitie and Lauren talk portfolios",
+   "Navigate Figma Design files: Figma Design for beginners [3 of 13]"
+  ],
+  "cat": "thiet-ke-ui-ux"
+ },
+ {
+  "id": "PL0lNJEnwfVVM-fcgw3LVWZOKFnOAbl2id",
+  "title": "Free Angular 2 Fundamentals Course",
+  "channel": "DesignCourse",
+  "channelId": "UCVyRiMvfUNMA1UPlDPzG5Ow",
+  "itemCount": 10,
+  "usable": 10,
+  "totalHours": 1.9,
+  "medianMin": 13.2,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "How to Install Angular 2 Manually",
+   "How to Install Angular 2 - Cloning Quickstart with Git",
+   "How to Install Angular 2 with the Angular-cli",
+   "Understanding Angular 2 Components"
+  ],
+  "cat": "thiet-ke-ui-ux"
+ },
+ {
+  "id": "PLrJQSKQvgHS6_C7k3llFoTHA95ptDDAHU",
+  "title": "Freelancing as a designer",
+  "channel": "CharliMarieTV",
+  "channelId": "UCScRSwdX0t31gjk3MYXIuYQ",
+  "itemCount": 10,
+  "usable": 10,
+  "totalHours": 1.3,
+  "medianMin": 6,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "Freelance design business tips with Hollie Arnett",
+   "What's it like to be a freelance designer?",
+   "Advice for working with clients - w/ Pat Flynn",
+   "You NEED a design contract for freelancing!"
+  ],
+  "cat": "thiet-ke-ui-ux"
+ },
+ {
+  "id": "PLxk9zj3EDi0WG8jU6-RI4GnL4l7Oz0Jhg",
+  "title": "UX Design - How To Get Started!",
+  "channel": "AJ&Smart",
+  "channelId": "UCeB_OpLspKJGiKv1CYkWFFw",
+  "itemCount": 28,
+  "usable": 28,
+  "totalHours": 8.3,
+  "medianMin": 14.5,
+  "score": 85,
+  "flags": [
+   "chỉ 4% tiêu đề có số thứ tự",
+   "1 tiêu đề giống video rác/tổng hợp"
+  ],
+  "firstTitles": [
+   "UX Design: How To Get Started (A Full Guide)",
+   "UX Design: Steal Ideas With These FREE Resources!",
+   "UX Design: Most Juniors FAIL At This!",
+   "UX Design - How To Get Started (For Beginners)"
+  ],
+  "cat": "thiet-ke-ui-ux"
+ },
+ {
+  "id": "PLjEaoINr3zgEPv5y--4MKpciLaoQYZB1Z",
+  "title": "Blender 4.0 Beginner Donut Tutorial (Old)",
+  "channel": "Blender Guru",
+  "channelId": "UCOKHwx1VCdgnxwbjyb9Iu1g",
+  "itemCount": 14,
+  "usable": 14,
+  "totalHours": 4.9,
+  "medianMin": 20.7,
+  "score": 100,
+  "flags": [],
+  "firstTitles": [
+   "Beginner Blender 4.0 Tutorial (2023)",
+   "Beginner Blender 4.0 Tutorial - Part 2: Basic Modelling",
+   "Beginner Blender 4.0 Tutorial - Part 3: Modelling the Icing",
+   "Beginner Blender 4.0 Tutorial - Part 4: Sculpting"
+  ],
+  "cat": "do-hoa-dung-phim"
+ },
+ {
+  "id": "PLLlSBGLVsEPJbnaQBoiFubS1FcEGcUZ0-",
+  "title": "Basics of Photoshop - Fundamentals for Beginners",
+  "channel": "PiXimperfect",
+  "channelId": "UCMrvLMUITAImCHMOhX88PYQ",
+  "itemCount": 9,
+  "usable": 9,
+  "totalHours": 4,
+  "medianMin": 29.2,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "Master Curves from Start to Finish in Photoshop",
+   "Master Hue/Saturation from Start to Finish in Photoshop!",
+   "Master the Pen Tool in 30 Minutes | Photoshop In-Depth Tutorial",
+   "Complete Guide to Clone Stamp Tool in Photoshop"
+  ],
+  "cat": "do-hoa-dung-phim"
+ },
+ {
+  "id": "PLT6TzADDEXvZ42SaGOeBV3QTDA7WG9w1P",
+  "title": "After Effects Transition Tutorials",
+  "channel": "Ben Marriott",
+  "channelId": "UCjJk212xU15y_NPYKuCsKQA",
+  "itemCount": 8,
+  "usable": 8,
+  "totalHours": 1.3,
+  "medianMin": 11.2,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "After Effects Smooth Transitions - Animation Tutorial pt. 1",
+   "After Effects Smooth Transitions - Animation Tutorial pt. 2",
+   "Easy After Effects Transition Tutorial for Animation",
+   "Liquid Text in After Effects Tutorial - Melt Anything!"
+  ],
+  "cat": "do-hoa-dung-phim"
+ },
+ {
+  "id": "PLynG8gQD-n8AM3rmi1QxaUyi24IjwEfUo",
+  "title": "Logo Design Tutorials",
+  "channel": "Logos By Nick",
+  "channelId": "UCEQXp_fcqwPcqrzNtWJ1w9w",
+  "itemCount": 22,
+  "usable": 22,
+  "totalHours": 5.4,
+  "medianMin": 14.8,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "Easy Three-Letter Logo Design Technique in Inkscape",
+   "Beginner Emblem Designs in Inkscape",
+   "Create A Laurel Wreath Logo with Inkscape",
+   "Beginner Logo Design Tutorial in Inkscape"
+  ],
+  "cat": "do-hoa-dung-phim"
+ },
+ {
+  "id": "PLgGbWId6zgaXBiDavmln7VXKhDdtlgVw7",
+  "title": "Learn Magazine Design",
+  "channel": "Envato",
+  "channelId": "UC8lxnUR_CzruT2KA6cb7p0Q",
+  "itemCount": 13,
+  "usable": 13,
+  "totalHours": 4.2,
+  "medianMin": 9.6,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "Magazine Cover Design With Matt | Cover Designer @ The Economist",
+   "Magazine Cover Design in InDesign | FREE COURSE",
+   "10 Tips for Designing High-Impact Magazines | FREE COURSE",
+   "Make a Time Magazine Cover Template"
+  ],
+  "cat": "do-hoa-dung-phim"
+ },
+ {
+  "id": "PLctxmvGGoqMQ",
+  "title": "Pro YouTube Video Creation",
+  "channel": "Casey Faris",
+  "channelId": "UCdfDjoLF5L6lLuDCkJw0P3g",
+  "itemCount": 16,
+  "usable": 15,
+  "totalHours": 2.7,
+  "medianMin": 10.2,
+  "score": 86,
+  "flags": [
+   "1 video riêng tư/đã xóa",
+   "chỉ 7% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "The TRUTH About Color Grading LUTS for Your YouTube Videos...",
+   "#1 Tip to Make Your YouTube Vids Less BORING in DaVinci Resolve!",
+   "How to Sync Audio and Video For Your YouTube Videos in DaVinci Resolve",
+   "Shoot & Color Grade Better YouTube Interviews - Our Full Guide"
+  ],
+  "cat": "do-hoa-dung-phim"
+ },
+ {
+  "id": "PLjEaoINr3zgFX8ZsChQVQsuDSjEqdWMAD",
+  "title": "Blender 3.0 Beginner Donut Tutorial (OLD)",
+  "channel": "Blender Guru",
+  "channelId": "UCOKHwx1VCdgnxwbjyb9Iu1g",
+  "itemCount": 17,
+  "usable": 16,
+  "totalHours": 6.1,
+  "medianMin": 25.6,
+  "score": 96,
+  "flags": [
+   "1 video riêng tư/đã xóa"
+  ],
+  "firstTitles": [
+   "Blender 3.0 Beginner Tutorial - Part 1",
+   "Blender 3.0 Beginner Tutorial Part 2: Editing",
+   "Blender 3.0 Beginner Tutorial Part 3: Modifiers",
+   "Blender 3.0 Beginner Tutorial Part 4: Modelling"
+  ],
+  "cat": "do-hoa-dung-phim"
+ },
+ {
+  "id": "PLLlSBGLVsEPLBPOHsWXM2jbPgZ-sfL0iF",
+  "title": "In-Depth Concepts of Photoshop",
+  "channel": "PiXimperfect",
+  "channelId": "UCMrvLMUITAImCHMOhX88PYQ",
+  "itemCount": 20,
+  "usable": 20,
+  "totalHours": 3.6,
+  "medianMin": 11.7,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "Master the Pen Tool in 30 Minutes | Photoshop In-Depth Tutorial",
+   "Remove Anything Automatically by Tricking the Content-Aware Fill in Photoshop",
+   "A Secret Blend Mode for Compositing in Photoshop",
+   "The Untold Secret of Color Balance in Photoshop!"
+  ],
+  "cat": "do-hoa-dung-phim"
+ },
+ {
+  "id": "PLT6TzADDEXvZWTb2k3_XeNkUOipqePXGH",
+  "title": "Texture in After Effects Masterclass",
+  "channel": "Ben Marriott",
+  "channelId": "UCjJk212xU15y_NPYKuCsKQA",
+  "itemCount": 9,
+  "usable": 9,
+  "totalHours": 1.4,
+  "medianMin": 9.8,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "Textures in After Effects | Looping backgrounds and overlays tutorial",
+   "After Effects Textures and Mattes - Animation Tutorial",
+   "Animated Grain shading in After Effects tutorial - Noise and textured gradients",
+   "Hand Drawn Style in After Effects | Animation Tutorial"
+  ],
+  "cat": "do-hoa-dung-phim"
+ },
+ {
+  "id": "PLynG8gQD-n8DRZgaexLuwWx_rTTOEp-qD",
+  "title": "GIMP Tutorials",
+  "channel": "Logos By Nick",
+  "channelId": "UCEQXp_fcqwPcqrzNtWJ1w9w",
+  "itemCount": 13,
+  "usable": 13,
+  "totalHours": 1.9,
+  "medianMin": 8.6,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "Delete The Background From Glass with GIMP",
+   "How To Create Animated GIFs With GIMP",
+   "Inkscape vs GIMP: Complete Comparison for New Users",
+   "How To Show All Tools in GIMP and Remove Tool Groups"
+  ],
+  "cat": "do-hoa-dung-phim"
+ },
+ {
+  "id": "PLgGbWId6zgaXEqhwuq19JGbnEgIZ3Vtoy",
+  "title": "Learn Photography",
+  "channel": "Envato",
+  "channelId": "UC8lxnUR_CzruT2KA6cb7p0Q",
+  "itemCount": 17,
+  "usable": 17,
+  "totalHours": 12.3,
+  "medianMin": 26.7,
+  "score": 82,
+  "flags": [
+   "1 video dưới 1 phút",
+   "chỉ 0% tiêu đề có số thứ tự",
+   "1 tiêu đề giống video rác/tổng hợp"
+  ],
+  "firstTitles": [
+   "What Every Photographer Should Know About Lenses",
+   "A Photographer's Guide to Light | FREE COURSE",
+   "What Every Photographer Should Know About Depth of Field and Exposure | FREE COURSE",
+   "Lightroom Classic Tutorial for Beginners | FREE COURSE"
+  ],
+  "cat": "do-hoa-dung-phim"
+ },
+ {
+  "id": "PLjEaoINr3zgGgS-N9Ews90bDAYYLoP0NO",
+  "title": "Couch Tutorial Series",
+  "channel": "Blender Guru",
+  "channelId": "UCOKHwx1VCdgnxwbjyb9Iu1g",
+  "itemCount": 9,
+  "usable": 8,
+  "totalHours": 2.1,
+  "medianMin": 16.9,
+  "score": 96,
+  "flags": [
+   "1 video riêng tư/đã xóa"
+  ],
+  "firstTitles": [
+   "How to Make a Couch in Blender (Part 1)",
+   "Couch Tutorial Part 2: Cushion Simulation",
+   "Introduction to Blender's Cloth Brushes (Couch Part 3)",
+   "Making Couch Cushion Seats (Part 4)"
+  ],
+  "cat": "do-hoa-dung-phim"
+ },
+ {
+  "id": "PLLlSBGLVsEPKWlEa5mDVnkV9ZGptjfJ-L",
+  "title": "The Amazing Photoshop Class!",
+  "channel": "PiXimperfect",
+  "channelId": "UCMrvLMUITAImCHMOhX88PYQ",
+  "itemCount": 28,
+  "usable": 27,
+  "totalHours": 5.3,
+  "medianMin": 11.2,
+  "score": 86,
+  "flags": [
+   "1 video riêng tư/đã xóa",
+   "chỉ 4% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "Photoshop CC Camera RAW Trick",
+   "How to Sharpen Eyes in Photoshop",
+   "Automate Color Correction in Photoshop CC 2017",
+   "How to Replace a Sky in Photoshop CC 2017"
+  ],
+  "cat": "do-hoa-dung-phim"
+ },
+ {
+  "id": "PLT6TzADDEXvYY5Mjyx46gmZSULsnbV_db",
+  "title": "Motion Design Workflow",
+  "channel": "Ben Marriott",
+  "channelId": "UCjJk212xU15y_NPYKuCsKQA",
+  "itemCount": 9,
+  "usable": 9,
+  "totalHours": 1.2,
+  "medianMin": 10.1,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "Animating a Youtube Intro - Motion Design Workflow Tutorial",
+   "Liquid Transition - After Effects Workflow & Tutorial",
+   "Animating a Simple Character in After Effects - Animation Tutorial",
+   "Animating a Winter Scene in After Effects | Motion Design Tutorial"
+  ],
+  "cat": "do-hoa-dung-phim"
+ },
+ {
+  "id": "PLrRPvpgDmw0k7ocn_EnBaSJ6RwLDOZdfo",
+  "title": "Excel 365 Basics Free Course: Learn to Efficiently Use Excel at Work and to Get a Job. (More Videos To Come)",
+  "channel": "excelisfun",
+  "channelId": "UCkndrGoNpUDV-uia6a9jwVg",
+  "itemCount": 18,
+  "usable": 18,
+  "totalHours": 11.3,
+  "medianMin": 42.5,
+  "score": 92,
+  "flags": [
+   "1 video dưới 1 phút",
+   "1 tiêu đề giống video rác/tổng hợp"
+  ],
+  "firstTitles": [
+   "Excel 365 Basics #1: What is Excel?, Formulas, Functions, Formatting, Cell References & Page Setup",
+   "Excel 365 Basics #2: SUMIFS, COUNTIFS, COUNT, COUNTA, ROWS, SUM & IF Functions to Add & Count",
+   "Excel 365 Basics #3: Number Formatting as Façade & when you MUST use ROUND Function",
+   "Excel 365 Basics #4: Date & Time Formulas, Functions & Formatting: All The Basics You Need to Know"
+  ],
+  "cat": "tin-hoc-van-phong"
+ },
+ {
+  "id": "PLmHVyfmcRKyzmbDy6QoBuUDrU5D-jD-Se",
+  "title": "Excel VBA & Macros Tutorials",
+  "channel": "Leila Gharani",
+  "channelId": "UCJtUOos_MwJa_Ewii-R3cJA",
+  "itemCount": 23,
+  "usable": 23,
+  "totalHours": 4,
+  "medianMin": 10,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "Excel VBA: Copy Data from one Sheet to Another (Absolute Vs. Relative Macro Recording)",
+   "Excel VBA tutorial for beginners: The Visual Basic Editor (VBE)",
+   "Learn How to Use Properties and Methods in Excel VBA Effectively",
+   "Excel VBA: Referring to Ranges & Writing to Cells (Range, Cells, Offset, Names)"
+  ],
+  "cat": "tin-hoc-van-phong"
+ },
+ {
+  "id": "PLmkaw6oRnRv9z0Qk79EcMrthofqpoHMxG",
+  "title": "Anthropic Claude Tutorials",
+  "channel": "Teacher's Tech",
+  "channelId": "UCO66zvpQorlNfs_7hFCfmaw",
+  "itemCount": 21,
+  "usable": 21,
+  "totalHours": 5.4,
+  "medianMin": 15.2,
+  "score": 90,
+  "flags": [
+   "chỉ 5% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "How to Build a Web App with Claude Code (It Puts It Online for You)",
+   "How to Use Claude Artifacts Step by Step (It's Not Just Chat Now)",
+   "How to Build Your First AI Agent in Claude Code (It Runs Your Week)",
+   "How to Make Motion Graphics with Claude (Free, No Editing Software)"
+  ],
+  "cat": "tin-hoc-van-phong"
+ },
+ {
+  "id": "PLlKpQrBME6xLjkQJWaRWv6gKuO3jiX2kJ",
+  "title": "Claude",
+  "channel": "Kevin Stratvert",
+  "channelId": "UCfJT_eYDTmDE-ovKaxVE1ig",
+  "itemCount": 24,
+  "usable": 24,
+  "totalHours": 3.7,
+  "medianMin": 9.4,
+  "score": 84,
+  "flags": [
+   "2 video dưới 1 phút",
+   "chỉ 4% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "How to Use Claude with Blender",
+   "How to Use Claude Code for FREE with Ollama",
+   "How to Build AI Agents with Claude Code + UiPath for Coding Agents",
+   "Claude Design Tutorial for Beginners"
+  ],
+  "cat": "tin-hoc-van-phong"
+ },
+ {
+  "id": "PLrRPvpgDmw0kCv2ulsHk4uitL9meshr_k",
+  "title": "Excel & Power BI Basics Data Analysis Free Course (More Videos Coming)",
+  "channel": "excelisfun",
+  "channelId": "UCkndrGoNpUDV-uia6a9jwVg",
+  "itemCount": 9,
+  "usable": 9,
+  "totalHours": 5,
+  "medianMin": 35.9,
+  "score": 90,
+  "flags": [
+   "chỉ 44% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "MS 365 Excel Basics 08: PivotTables, Slicers, Charts, Conditional Formatting, Data Analysis Tips!",
+   "MS 365 Excel Basics 09: PIVOTBY & GROUPBY Functions Beat PivotTable: 10 Mind-Blowing Examples!",
+   "MS 365 Excel Basics 10: Power Query, FlashFill, XLOOKUP, PivotTables Sort & Filter! 7 DA Examples.",
+   "MS 365 Excel Basics #10 Part 02: SORT Array Function  &  the Many Varied Tasks It Can Achieve!"
+  ],
+  "cat": "tin-hoc-van-phong"
+ },
+ {
+  "id": "PLmHVyfmcRKyx1KSoobwukzf1Nf-Y97Rw0",
+  "title": "Excel Introduction - Learn Excel Basics",
+  "channel": "Leila Gharani",
+  "channelId": "UCJtUOos_MwJa_Ewii-R3cJA",
+  "itemCount": 37,
+  "usable": 37,
+  "totalHours": 5.9,
+  "medianMin": 8.4,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "Excel Tutorial for Beginners | How to Use Excel",
+   "Excel Cell Reference: Absolute, Relative or Mixed?",
+   "Excel Cell Modes Explained: Ready, Enter, Point, Edit",
+   "How to Filter Data in Excel (Beginner’s Guide)"
+  ],
+  "cat": "tin-hoc-van-phong"
+ },
+ {
+  "id": "PLmkaw6oRnRv8B9JFK7z9cq2x_pJV3KdfC",
+  "title": "Microsoft Excel - Topics to Know for Beginners",
+  "channel": "Teacher's Tech",
+  "channelId": "UCO66zvpQorlNfs_7hFCfmaw",
+  "itemCount": 23,
+  "usable": 23,
+  "totalHours": 5.4,
+  "medianMin": 8.9,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "Master Excel Basics in NO TIME",
+   "How to Create Linked Drop-Down Lists in Excel",
+   "Learn VLOOKUP in Simple Steps",
+   "How to use AutoFill & Flash Fill in Excel - Tips for Beginners"
+  ],
+  "cat": "tin-hoc-van-phong"
+ },
+ {
+  "id": "PLlKpQrBME6xKJr2uf2UGcStf9EgNV-AUU",
+  "title": "CapCut Video Editing Course: From Beginner to Pro",
+  "channel": "Kevin Stratvert",
+  "channelId": "UCfJT_eYDTmDE-ovKaxVE1ig",
+  "itemCount": 32,
+  "usable": 32,
+  "totalHours": 4.4,
+  "medianMin": 7.1,
+  "score": 80,
+  "flags": [
+   "4 bài không thuộc mạch đánh số (lẫn video ngoài series)",
+   "1 tiêu đề giống video rác/tổng hợp"
+  ],
+  "firstTitles": [
+   "CapCut Essentials for YouTube",
+   "WATCH THE VIDEO - This is What We'll Make in This Course!",
+   "02 - CapCut Overview",
+   "03 - Essential Settings"
+  ],
+  "cat": "tin-hoc-van-phong"
+ },
+ {
+  "id": "PLrRPvpgDmw0lAIQ6DPvSe_hfAraNhTvS4",
+  "title": "Excel & Power BI Advanced Data Analysis Free Course (DAME MPT)",
+  "channel": "excelisfun",
+  "channelId": "UCkndrGoNpUDV-uia6a9jwVg",
+  "itemCount": 22,
+  "usable": 22,
+  "totalHours": 12.6,
+  "medianMin": 17.5,
+  "score": 90,
+  "flags": [
+   "chỉ 5% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "DAME 01: Data Analysis Terms & the Awesome Microsoft Power Tools!",
+   "DAME 2 (Updated): MS Data Analysis Tools: Excel, Power Query, Power BI, Data Flow, DAX & M Code!",
+   "DAME 03: PivotTables Rule for Quick & Easy Reports! 34 Amazing PT Tricks.",
+   "DAME 05: Master Power Query M Code & Become a Data Shaping Ninja (The Secret Behind Data Analysis)"
+  ],
+  "cat": "tin-hoc-van-phong"
+ },
+ {
+  "id": "PLmHVyfmcRKyxoMlFsXyiDVy9xQa9JfoJK",
+  "title": "Power Pivot & DAX",
+  "channel": "Leila Gharani",
+  "channelId": "UCJtUOos_MwJa_Ewii-R3cJA",
+  "itemCount": 8,
+  "usable": 8,
+  "totalHours": 1.6,
+  "medianMin": 11,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "3 Ways to Switch Data in Columns to Rows in Excel (Multiple Values)",
+   "Smart Excel Pivot Table Trick - Choose Your KPI from Slicer (Excel Dashboard with DAX)",
+   "Create a Pivot Table from Multiple Sheets in Excel | Comprehensive Tutorial!",
+   "Excel Power Pivot & Data Model explained"
+  ],
+  "cat": "tin-hoc-van-phong"
+ },
+ {
+  "id": "PLmkaw6oRnRv86T0vsJJE4PaMgLIx7mUPy",
+  "title": "Getting Started with Microsoft 365 Apps: Easy Tutorials",
+  "channel": "Teacher's Tech",
+  "channelId": "UCO66zvpQorlNfs_7hFCfmaw",
+  "itemCount": 38,
+  "usable": 38,
+  "totalHours": 13.2,
+  "medianMin": 20.5,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "Master Excel Basics in NO TIME",
+   "How to use Microsoft Word for Beginners and Beyond!",
+   "How to use PowerPoint: A Beginner's Step-by-Step Tutorial",
+   "📧 How to use the New Microsoft Outlook:Beginner's Class"
+  ],
+  "cat": "tin-hoc-van-phong"
+ },
+ {
+  "id": "PLlKpQrBME6xJ3FP5Zv3RBfqH_NiSuVbad",
+  "title": "Google Gemini: Step-by-Step Tutorials",
+  "channel": "Kevin Stratvert",
+  "channelId": "UCfJT_eYDTmDE-ovKaxVE1ig",
+  "itemCount": 9,
+  "usable": 9,
+  "totalHours": 1.2,
+  "medianMin": 7.1,
+  "score": 75,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự",
+   "tiêu đề không đồng nhất ngôn ngữ (89% tiếng Anh)"
+  ],
+  "firstTitles": [
+   "How to Use Gemini in Google Docs",
+   "Gemini Tasks Tutorial in 7 Minutes",
+   "How to Use Gemini Omni (Step-by-Step Tutorial)",
+   "Google Gemini’s Biggest Update Yet: AI Agents, Omni AI, and Smart Glasses"
+  ],
+  "cat": "tin-hoc-van-phong"
+ },
+ {
+  "id": "PLrRPvpgDmw0lPPRiJO5dCUratRGpGx3aT",
+  "title": "Excel & Power BI Basics Data Analysis Free Course (E-DAB)",
+  "channel": "excelisfun",
+  "channelId": "UCkndrGoNpUDV-uia6a9jwVg",
+  "itemCount": 11,
+  "usable": 11,
+  "totalHours": 5.5,
+  "medianMin": 29.9,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "Free Excel Data Analysis Basics Course at YouTube (E-DAB)",
+   "E-DAB 01: What is Data Analysis & Business Intelligence?",
+   "E-DAB 02: Data, Proper Data Sets, Excel Tables, Logical Tests, More",
+   "E-DAB 03: Excel Spreadsheet Formulas Old School? Or Dynamic Arrays?"
+  ],
+  "cat": "tin-hoc-van-phong"
+ },
+ {
+  "id": "PLmHVyfmcRKyy3jmMCBbNaDCNNXIZdeUY1",
+  "title": "Power Automate | Flow | Power Platform",
+  "channel": "Leila Gharani",
+  "channelId": "UCJtUOos_MwJa_Ewii-R3cJA",
+  "itemCount": 11,
+  "usable": 11,
+  "totalHours": 2.4,
+  "medianMin": 13.2,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "Power Automate Tutorial for Beginners (2 Real Examples)",
+   "10 Microsoft Teams Tips to Work Faster (Shortcuts & More)",
+   "Streamline Excel: Power Automate Tricks You Need to Know!",
+   "How to Create & Update Planner Tasks from Excel (or Teams)"
+  ],
+  "cat": "tin-hoc-van-phong"
+ },
+ {
+  "id": "PLmkaw6oRnRv-YMebEjk95APw9p6QIlNRp",
+  "title": "Video Editors for YouTube-Beginners",
+  "channel": "Teacher's Tech",
+  "channelId": "UCO66zvpQorlNfs_7hFCfmaw",
+  "itemCount": 19,
+  "usable": 19,
+  "totalHours": 7.1,
+  "medianMin": 22.9,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "Best Video Editor for YouTube-Beginners - Movavi Video Editor Plus",
+   "CyberLink PowerDirector 17 Tutorial - Designed for Beginners",
+   "6 Best FREE Video Editors",
+   "6 Best FREE Video Editors"
+  ],
+  "cat": "tin-hoc-van-phong"
+ },
+ {
+  "id": "PLlKpQrBME6xL8ejpr-MowH3AllIl8IRMk",
+  "title": "AI Presentation Tools",
+  "channel": "Kevin Stratvert",
+  "channelId": "UCfJT_eYDTmDE-ovKaxVE1ig",
+  "itemCount": 12,
+  "usable": 12,
+  "totalHours": 2.1,
+  "medianMin": 10.1,
+  "score": 75,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự",
+   "tiêu đề không đồng nhất ngôn ngữ (67% tiếng Anh)"
+  ],
+  "firstTitles": [
+   "PowerPoint Copilot Tutorial: How Microsoft’s New AI Changes Everything",
+   "Automate Slide Creation with the Gamma API (Spreadsheet → Presentation)",
+   "AI Presentation Tools: Skywork vs Gamma? I Put Them Head-to-Head (You’ll Be Surprised!)",
+   "How to Use Gamma AI (Full Tutorial for Presentations, Websites & More)"
+  ],
+  "cat": "tin-hoc-van-phong"
+ },
+ {
+  "id": "PLlw9qxNtFom2mBnn-A0trc-dqjy1kt_qM",
+  "title": "How to Create Fans out of your customers",
+  "channel": "HubSpot Marketing",
+  "channelId": "UCVeuau7DLrg7zlAjxxDbdww",
+  "itemCount": 9,
+  "usable": 9,
+  "totalHours": 1,
+  "medianMin": 5.9,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "Turning Fans Into Customers and Customers Into Fans",
+   "What is Fanocracy, and why does it matter?",
+   "How to Grow fans For Any Business! Hagerty",
+   "How did NASA build a fan base?"
+  ],
+  "cat": "kinh-doanh-tai-chinh"
+ },
+ {
+  "id": "PL5zKSeS09l319EwVk4-Y8xq0O4Cn18Y4c",
+  "title": "Accounting Basics: Full Beginner Course (Start Here)",
+  "channel": "Accounting Stuff",
+  "channelId": "UCYJLdSmyKoXCbnd-pklMn5Q",
+  "itemCount": 29,
+  "usable": 29,
+  "totalHours": 4.2,
+  "medianMin": 9.2,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "ACCOUNTING EQUATION: Explained in (Almost) 2 Minutes!",
+   "DOUBLE-ENTRY ACCOUNTING: Explained in (Almost) 2 Minutes!",
+   "ASSETS, LIABILITIES & EQUITY: Explained in (Almost) 2 Minutes!",
+   "DEBITS & CREDITS: Explained in (Almost) 2 Minutes!"
+  ],
+  "cat": "kinh-doanh-tai-chinh"
+ },
+ {
+  "id": "PL43fQz8J8VByofI4c8Y79o4ARhw22X9CH",
+  "title": "Behavioral Finance",
+  "channel": "Two Cents",
+  "channelId": "UCL8w_A8p8P1HWI3k6PR5Z6w",
+  "itemCount": 11,
+  "usable": 11,
+  "totalHours": 1.2,
+  "medianMin": 6.6,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "Do You Have a Money Disorder?",
+   "Games That Can Teach You About Money!",
+   "Do Kids Need to Learn About Money?",
+   "The Truth About Airline Miles"
+  ],
+  "cat": "kinh-doanh-tai-chinh"
+ },
+ {
+  "id": "PLh9mgdi4rNex7lnSCJiCkXGtM8cmTwgfs",
+  "title": "Essentials of Global Health",
+  "channel": "YaleCourses",
+  "channelId": "UC4EY_qnSeAP1xGsh61eOoJA",
+  "itemCount": 36,
+  "usable": 36,
+  "totalHours": 12.4,
+  "medianMin": 19.6,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "Course Introduction | Essentials of Global Health with Richard Skolnik",
+   "Key Perspectives on Global Health & the Determinants of Health | Essentials of Global Health",
+   "The Global Health Context and Who Plays | Essentials of Global Health with Richard Skolnik",
+   "The State of the World's Health | Essentials of Global Health with Richard Skolnik"
+  ],
+  "cat": "kinh-doanh-tai-chinh"
+ },
+ {
+  "id": "PLSQl0a2vh4HB-gkycxoc-hjjn0YdxEkJ2",
+  "title": "Algebraic expressions | Algebra Basics | Khan Academy",
+  "channel": "Khan Academy",
+  "channelId": "UC4a-Gbdw7vOaccHmFo40b9g",
+  "itemCount": 15,
+  "usable": 15,
+  "totalHours": 0.9,
+  "medianMin": 3.4,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "How to simplify a big expression by combining like terms | Algebra I | Khan Academy",
+   "How to simplify an expression by combining like terms and the distributive property | Khan Academy",
+   "Example: Evaluating expressions with 2 variables | Algebra I | Khan Academy",
+   "Combining like terms introduction | Introduction to algebra | Algebra I | Khan Academy"
+  ],
+  "cat": "kinh-doanh-tai-chinh"
+ },
+ {
+  "id": "PLlw9qxNtFom3JM1MfKO0ZwVOtbljQw_F8",
+  "title": "Loop Marketing: How Consumers Actually Connect with Brands",
+  "channel": "HubSpot Marketing",
+  "channelId": "UCVeuau7DLrg7zlAjxxDbdww",
+  "itemCount": 9,
+  "usable": 9,
+  "totalHours": 2.1,
+  "medianMin": 16.9,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "Why Your Shoes Don't Fit (And One Brand Finally Fixing It)",
+   "From Apartment Startup to Luxury Tech Brand",
+   "How to Scale a Skincare Brand (Marketing Breakdown)",
+   "The Marketing Playbook That Helped This Gym Beat Equinox"
+  ],
+  "cat": "kinh-doanh-tai-chinh"
+ },
+ {
+  "id": "PL5zKSeS09l32jwwZchgmJyUpOGYT8ZbNM",
+  "title": "ACCOUNTING: 2 Minute Tutorials",
+  "channel": "Accounting Stuff",
+  "channelId": "UCYJLdSmyKoXCbnd-pklMn5Q",
+  "itemCount": 17,
+  "usable": 17,
+  "totalHours": 1.6,
+  "medianMin": 4.9,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "ACCOUNTING EQUATION: Explained in (Almost) 2 Minutes!",
+   "DOUBLE-ENTRY ACCOUNTING: Explained in (Almost) 2 Minutes!",
+   "DEBITS & CREDITS: Explained in (Almost) 2 Minutes!",
+   "EXPANDED ACCOUNTING EQUATION: Explained in (Almost) 2 Minutes!"
+  ],
+  "cat": "kinh-doanh-tai-chinh"
+ },
+ {
+  "id": "PL43fQz8J8VBzZR-a-lgvnb_s3MvOaE1rU",
+  "title": "Smart Shopping",
+  "channel": "Two Cents",
+  "channelId": "UCL8w_A8p8P1HWI3k6PR5Z6w",
+  "itemCount": 13,
+  "usable": 13,
+  "totalHours": 1.4,
+  "medianMin": 6.5,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "Can I Save Money Buying Medicine Abroad?",
+   "How Can I Avoid Hidden Fees?",
+   "The Truth About Airline Miles",
+   "The Dark Business Model of Free-to-Play Games"
+  ],
+  "cat": "kinh-doanh-tai-chinh"
+ },
+ {
+  "id": "PLD00D35CBC75941BD",
+  "title": "Introduction to Theory of Literature with Paul H. Fry",
+  "channel": "YaleCourses",
+  "channelId": "UC4EY_qnSeAP1xGsh61eOoJA",
+  "itemCount": 26,
+  "usable": 26,
+  "totalHours": 21.9,
+  "medianMin": 51.3,
+  "score": 90,
+  "flags": [
+   "thời lượng trung vị 51 phút"
+  ],
+  "firstTitles": [
+   "1. Introduction",
+   "2. Introduction (cont.)",
+   "3. Ways In and Out of the Hermeneutic Circle",
+   "4. Configurative Reading"
+  ],
+  "cat": "kinh-doanh-tai-chinh"
+ },
+ {
+  "id": "PLSQl0a2vh4HCnd_jI7E7IUcMasEgT6hpe",
+  "title": "Linear equations and inequalities | Algebra Basics | Khan Academy",
+  "channel": "Khan Academy",
+  "channelId": "UC4a-Gbdw7vOaccHmFo40b9g",
+  "itemCount": 35,
+  "usable": 35,
+  "totalHours": 3.2,
+  "medianMin": 5.2,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "One-step inequality involving addition | Linear inequalities | Algebra I | Khan Academy",
+   "Recognizing direct and inverse variation | Rational expressions | Algebra II | Khan Academy",
+   "Solving a consecutive integer problem algebraically | Linear equations | Algebra I | Khan Academy",
+   "Direct and inverse variation | Rational expressions | Algebra II | Khan Academy"
+  ],
+  "cat": "kinh-doanh-tai-chinh"
+ },
+ {
+  "id": "PLlw9qxNtFom2gfTAur_EGvzbDqp42yU1F",
+  "title": "Market Movers",
+  "channel": "HubSpot Marketing",
+  "channelId": "UCVeuau7DLrg7zlAjxxDbdww",
+  "itemCount": 8,
+  "usable": 8,
+  "totalHours": 1,
+  "medianMin": 7.8,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "Find Your Target Audience: What You Can Learn From Stanley",
+   "TikTok Marketing Secrets from e.l.f  Cosmetics Success",
+   "How Shopify Redefined the Online Shopping Experience",
+   "How did Fabletics grow $235M in revenue?"
+  ],
+  "cat": "kinh-doanh-tai-chinh"
+ },
+ {
+  "id": "PL5zKSeS09l32y2NCQD71JJ-0m9aLNGtgJ",
+  "title": "Your Guide to FINANCIAL STATEMENTS (Mini-Series)",
+  "channel": "Accounting Stuff",
+  "channelId": "UCYJLdSmyKoXCbnd-pklMn5Q",
+  "itemCount": 11,
+  "usable": 11,
+  "totalHours": 2.2,
+  "medianMin": 11.4,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "FINANCIAL STATEMENTS: all the basics in 8 MINS!",
+   "The KEY to Understanding Financial Statements",
+   "How The BALANCE SHEET Works (Statement of Financial Position / SOFP)",
+   "The BALANCE SHEET for BEGINNERS (Full Example)"
+  ],
+  "cat": "kinh-doanh-tai-chinh"
+ },
+ {
+  "id": "PL43fQz8J8VBzrakInnS8ccGn1ir4dU1Ee",
+  "title": "Investing Basics",
+  "channel": "Two Cents",
+  "channelId": "UCL8w_A8p8P1HWI3k6PR5Z6w",
+  "itemCount": 16,
+  "usable": 16,
+  "totalHours": 1.9,
+  "medianMin": 6.7,
+  "score": 85,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự",
+   "1 tiêu đề giống video rác/tổng hợp"
+  ],
+  "firstTitles": [
+   "When Is the Best Time To Buy Stocks?",
+   "The Problem with Real Estate Speculation",
+   "Should I Invest In NFTs",
+   "Is It Too Late To Buy Bitcoin?"
+  ],
+  "cat": "kinh-doanh-tai-chinh"
+ },
+ {
+  "id": "PL023BCE5134243987",
+  "title": "Introduction to Ancient Greek History with Donald Kagan",
+  "channel": "YaleCourses",
+  "channelId": "UC4EY_qnSeAP1xGsh61eOoJA",
+  "itemCount": 24,
+  "usable": 24,
+  "totalHours": 28.5,
+  "medianMin": 73,
+  "score": 90,
+  "flags": [
+   "thời lượng trung vị 73 phút"
+  ],
+  "firstTitles": [
+   "1. Introduction",
+   "2. The Dark Ages",
+   "3. The Dark Ages (cont.)",
+   "4. The Rise of the Polis"
+  ],
+  "cat": "kinh-doanh-tai-chinh"
+ },
+ {
+  "id": "PLSQl0a2vh4HBrHg_YOsXhkyMpCrWH9Pbo",
+  "title": "Graphing lines and slope | Algebra Basics | Khan Academy",
+  "channel": "Khan Academy",
+  "channelId": "UC4a-Gbdw7vOaccHmFo40b9g",
+  "itemCount": 33,
+  "usable": 33,
+  "totalHours": 2.9,
+  "medianMin": 4,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "Graphing inequalities 2 | Algebra Basics | Khan Academy",
+   "Coordinate plane: quadrants | Negative numbers | 6th grade | Khan Academy",
+   "Checking solutions of two-variable linear inequalities example | Algebra I | Khan Academy",
+   "Slope-intercept form from table | Linear equations and functions | 8th grade | Khan Academy"
+  ],
+  "cat": "kinh-doanh-tai-chinh"
+ },
+ {
+  "id": "PLlw9qxNtFom0nGBPq3RJVzTtLxm6dn75E",
+  "title": "HubSpot Marketing YTN Website",
+  "channel": "HubSpot Marketing",
+  "channelId": "UCVeuau7DLrg7zlAjxxDbdww",
+  "itemCount": 15,
+  "usable": 15,
+  "totalHours": 2.4,
+  "medianMin": 9.4,
+  "score": 90,
+  "flags": [
+   "chỉ 20% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "Artificial Intelligence (AI) | What it Means for YOU in 2024",
+   "Facebook Ads Strategy for 2024 (Complete Beginner's Guide)",
+   "YouTube SEO : NEW Strategies to Get YOUR VIDEOS to Rank #1",
+   "NEW Instagram Updates 2023: Strategies for Success (STOP Using Outdated Tips!)"
+  ],
+  "cat": "kinh-doanh-tai-chinh"
+ },
+ {
+  "id": "PLEWFSKHjyrwzInbd3LHZ14gUAdo9CcRLd",
+  "title": "50 Project Management Tools from the PMBOK Guide",
+  "channel": "David McLachlan",
+  "channelId": "UC8uqqZwyoW303ZeWyUiNdMg",
+  "itemCount": 9,
+  "usable": 9,
+  "totalHours": 2.5,
+  "medianMin": 9.3,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "63 Project Management Tools Explained: From the PMBOK Guide",
+   "6 Risk Management Tools You MUST KNOW From the PMBOK Guide",
+   "4 MUST KNOW Resource Management Tools from the PMBOK Guide",
+   "6 MUST KNOW Quality Tools for your Project, from the PMBOK Guide"
+  ],
+  "cat": "lanh-dao-quan-ly"
+ },
+ {
+  "id": "PLsz8d8r2a9943rfvV3SjacYctnfPppHhi",
+  "title": "101: Introductory Guides",
+  "channel": "Online PM Courses - Mike Clayton",
+  "channelId": "UCMZfp1_wquyegVY9SoER0Nw",
+  "itemCount": 22,
+  "usable": 22,
+  "totalHours": 5.1,
+  "medianMin": 14.3,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "Project Management 101: Beginner's Guide to Project Management",
+   "Program Management 101: Introductory Guide to Program Management",
+   "Project Management Office - PMO  101",
+   "RISK MANAGEMENT 101: An Introduction to Project Risk Management"
+  ],
+  "cat": "lanh-dao-quan-ly"
+ },
+ {
+  "id": "PLg7AmcL1rqcKM2fzoeFG1LUh9GQ61MfnA",
+  "title": "Personal effectiveness",
+  "channel": "Mike Clayton",
+  "channelId": "UCnA5gzUSpzVjJywa4JAPfmA",
+  "itemCount": 8,
+  "usable": 8,
+  "totalHours": 0.6,
+  "medianMin": 4,
+  "score": 87,
+  "flags": [
+   "1 video dưới 1 phút",
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "Four Things People Are Drawn To",
+   "Five Ways To Stay Calm Under Pressure",
+   "Five Ways To Find Motivation At Work",
+   "How to Delegate Effectively"
+  ],
+  "cat": "lanh-dao-quan-ly"
+ },
+ {
+  "id": "PLEWFSKHjyrwyuhLAiIY-9KPaQO52tx3Og",
+  "title": "PMP Drag & Drop Questions",
+  "channel": "David McLachlan",
+  "channelId": "UC8uqqZwyoW303ZeWyUiNdMg",
+  "itemCount": 12,
+  "usable": 12,
+  "totalHours": 5.2,
+  "medianMin": 15,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "10 PMP Drag & Drop Questions (1 to 10)",
+   "10 More PMP Drag & Drop Questions (11 to 20)",
+   "10 More Drag and Drop Questions for your PMP Exam (21 to 30)",
+   "10 Drag & Drop Questions (31 to 40)"
+  ],
+  "cat": "lanh-dao-quan-ly"
+ },
+ {
+  "id": "PLsz8d8r2a996L6CCaSojySg5JcFxHjcWG",
+  "title": "What's the Difference?",
+  "channel": "Online PM Courses - Mike Clayton",
+  "channelId": "UCMZfp1_wquyegVY9SoER0Nw",
+  "itemCount": 21,
+  "usable": 21,
+  "totalHours": 2.4,
+  "medianMin": 7,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "What's the Difference between Projects and Programs? - or Project Management and Program Management?",
+   "What are Intrinsic and Extrinsic Motivation? What's the difference?",
+   "What's the Difference between PMP & PRINCE2? Which should I take?",
+   "What's the Difference between PMP & CAPM? PMP vs CAPM: PMI's two leading certifications."
+  ],
+  "cat": "lanh-dao-quan-ly"
+ },
+ {
+  "id": "PLEWFSKHjyrwwgkuzVjj7a9dPeJ1qKb7lO",
+  "title": "Agile Certified Practitioner Videos",
+  "channel": "David McLachlan",
+  "channelId": "UC8uqqZwyoW303ZeWyUiNdMg",
+  "itemCount": 10,
+  "usable": 10,
+  "totalHours": 1,
+  "medianMin": 6.1,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "The Seven Scrum Ceremonies - Working in an Agile Team",
+   "The Five Core Values of Extreme Programming (XP) - Compared to Scrum!",
+   "The Four Agile Value-Driven Delivery Principles",
+   "Six Ways to Prioritize Requirements | Agile Certified Practitioner"
+  ],
+  "cat": "lanh-dao-quan-ly"
+ },
+ {
+  "id": "PLsz8d8r2a997KBH-m48UAp8ZsCpFxtBXT",
+  "title": "What Goes Into...",
+  "channel": "Online PM Courses - Mike Clayton",
+  "channelId": "UCMZfp1_wquyegVY9SoER0Nw",
+  "itemCount": 11,
+  "usable": 11,
+  "totalHours": 2.3,
+  "medianMin": 7.6,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "Work-Life Balance: How to Get Balance in Your Work-Life",
+   "How to Make the Project Coordinator Role EFFECTIVE",
+   "What Goes into Being a Project Manager?",
+   "What goes into a Project Progress Report? (Step-by-Step Guide)"
+  ],
+  "cat": "lanh-dao-quan-ly"
+ },
+ {
+  "id": "PLEWFSKHjyrwxBGJ8PgZRGHh7qTh3n-3iQ",
+  "title": "PMBOK 6th Edition Questions and Answers (PMP) (now the Process Groups Practice Guide)",
+  "channel": "David McLachlan",
+  "channelId": "UC8uqqZwyoW303ZeWyUiNdMg",
+  "itemCount": 11,
+  "usable": 11,
+  "totalHours": 9,
+  "medianMin": 27.9,
+  "score": 75,
+  "flags": [
+   "1 video dài hơn 180 phút",
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "10 PMBOK 6th Edition PMP Questions and Answers to pass your exam!",
+   "10 More PMBOK 6 PMP Questions and Answers (11 to 20)",
+   "It's Time for 10 More PMBOK 6 Questions and Answers (21 to 30)",
+   "10 more PMBOK 6th Ed. Questions and Answers (Now the Process Groups Practice Guide) (31 to 40)"
+  ],
+  "cat": "lanh-dao-quan-ly"
+ },
+ {
+  "id": "PLefV978fp07fd4nkr1Wwfvjgz3rgtCQ8W",
+  "title": "How To Be Confident",
+  "channel": "Charisma on Command",
+  "channelId": "UCU_W0oE_ock8bWKjALiGs8Q",
+  "itemCount": 34,
+  "usable": 34,
+  "totalHours": 5.8,
+  "medianMin": 10.3,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "5 Secrets To Become A Powerful Leader",
+   "The Subtle Habits That Make People Effortlessly Charming",
+   "Stop Defending Yourself: Use This Power Move Instead",
+   "5 Harmful Psychological Tricks Your Mind Plays On You"
+  ],
+  "cat": "giao-tiep-thuyet-trinh"
+ },
+ {
+  "id": "PLefV978fp07e9AYdW47MLssJii8vdTv-7",
+  "title": "How To Become A Better Leader",
+  "channel": "Charisma on Command",
+  "channelId": "UCU_W0oE_ock8bWKjALiGs8Q",
+  "itemCount": 14,
+  "usable": 14,
+  "totalHours": 2.5,
+  "medianMin": 11.6,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "Ask This Question To Make Someone Feel Truly Special",
+   "How Trump Manipulates The Media",
+   "7 Psychological Tricks To Get Respect FAST",
+   "Jordan Peterson: 3 Habits You Should Avoid At All Costs"
+  ],
+  "cat": "giao-tiep-thuyet-trinh"
+ },
+ {
+  "id": "PLefV978fp07dLgZhVLE8J5dSlQX7z-iKH",
+  "title": "Flirting",
+  "channel": "Charisma on Command",
+  "channelId": "UCU_W0oE_ock8bWKjALiGs8Q",
+  "itemCount": 9,
+  "usable": 9,
+  "totalHours": 1.3,
+  "medianMin": 8.8,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "How To Flirt With A Girl Without Being Creepy",
+   "How To Flirt If You're Quiet",
+   "It's actually pretty easy to flirt with women",
+   "Common Mistakes That Will Ruin Your Relationships"
+  ],
+  "cat": "giao-tiep-thuyet-trinh"
+ },
+ {
+  "id": "PLefV978fp07dd7xnKkPyl_0eWeDFSIeEf",
+  "title": "Best Charisma on Command Videos — August",
+  "channel": "Charisma on Command",
+  "channelId": "UCU_W0oE_ock8bWKjALiGs8Q",
+  "itemCount": 16,
+  "usable": 16,
+  "totalHours": 2.9,
+  "medianMin": 11.3,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "How Meditation Changes Your Brain",
+   "How To Be Calm And Precise In An Argument",
+   "5 Common Phrases That Make People Think You're Insecure",
+   "How To Make Small Talk Fun"
+  ],
+  "cat": "giao-tiep-thuyet-trinh"
+ },
+ {
+  "id": "PLefV978fp07djMjgDdneTaa9_KCwmAast",
+  "title": "Top Charisma on Command Videos",
+  "channel": "Charisma on Command",
+  "channelId": "UCU_W0oE_ock8bWKjALiGs8Q",
+  "itemCount": 27,
+  "usable": 27,
+  "totalHours": 5,
+  "medianMin": 11.3,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "How To Win (Almost) Every Argument",
+   "3 Habits That INSTANTLY Make You More Attractive",
+   "How To Stay Calm Under Pressure",
+   "How To Command Respect Without Being A Jerk"
+  ],
+  "cat": "giao-tiep-thuyet-trinh"
+ },
+ {
+  "id": "PLefV978fp07exGUoyfxqXbNnjbFlhAu1n",
+  "title": "Game of Thrones Breakdowns",
+  "channel": "Charisma on Command",
+  "channelId": "UCU_W0oE_ock8bWKjALiGs8Q",
+  "itemCount": 12,
+  "usable": 12,
+  "totalHours": 2.6,
+  "medianMin": 13.4,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "Ranking The Most Charismatic Players In Game Of Thrones",
+   "4 Habits That Make People Love You",
+   "The Hidden Psychology Behind Game of Thrones",
+   "How Your Name Can Dictate Your Future"
+  ],
+  "cat": "giao-tiep-thuyet-trinh"
+ },
+ {
+  "id": "PLefV978fp07dn4KMmxOsafsoN2y0isJ9j",
+  "title": "Animated Charisma Boosters",
+  "channel": "Charisma on Command",
+  "channelId": "UCU_W0oE_ock8bWKjALiGs8Q",
+  "itemCount": 9,
+  "usable": 9,
+  "totalHours": 0.8,
+  "medianMin": 4.7,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "How To Reignite Your Joy",
+   "6 Mindsets That Make People Attracted To You Immediately",
+   "5 Habits That Make You Instantly Interesting",
+   "5 Psychological Tricks That Will BOOST Your Motivation Today"
+  ],
+  "cat": "giao-tiep-thuyet-trinh"
+ },
+ {
+  "id": "PL8dPuuaLjXtMuxfQl-TBfSHokgpbLvKX9",
+  "title": "Crash Course Geology",
+  "channel": "CrashCourse",
+  "channelId": "UCX6b17PVsYBQ0ip5gyeme-Q",
+  "itemCount": 24,
+  "usable": 24,
+  "totalHours": 4,
+  "medianMin": 10.3,
+  "score": 100,
+  "flags": [],
+  "firstTitles": [
+   "Crash Course Geology Preview",
+   "Intro to Geology: Crash Course Geology #1",
+   "How did Earth form?: Crash Course Geology #2",
+   "Earth's Crust and Mantle Explained: Crash Course Geology #3"
+  ],
+  "cat": "phat-trien-ban-than"
+ },
+ {
+  "id": "PLID58IQe16nE_tF2tM_DFJNotgbbG1obu",
+  "title": "Real World Statistics: College Foundations",
+  "channel": "Study Hall ",
+  "channelId": "UCSc8lYlSyXiKeYhlIop8Ykg",
+  "itemCount": 31,
+  "usable": 31,
+  "totalHours": 5.9,
+  "medianMin": 11.8,
+  "score": 100,
+  "flags": [],
+  "firstTitles": [
+   "Monty Hall Problem Explained | Statistics Ep. 1",
+   "Introduction to Statistics | Statistics Ep. 2",
+   "Why Are There So Many Data Types? | Statistics Ep. 3",
+   "How to Identify Dependent & Independent Variables | Statistics Ep 4"
+  ],
+  "cat": "phat-trien-ban-than"
+ },
+ {
+  "id": "PLx65qkgCWNJKHcoJzgJ8xd97JbS64e4xE",
+  "title": "Crash Course Study Skills",
+  "channel": "Thomas Frank",
+  "channelId": "UCG-KntY7aVnIGXYEBQvmBAQ",
+  "itemCount": 10,
+  "usable": 10,
+  "totalHours": 1.6,
+  "medianMin": 9.9,
+  "score": 90,
+  "flags": [
+   "playlist của kênh khác với kênh video"
+  ],
+  "firstTitles": [
+   "Taking Notes: Crash Course Study Skills #1",
+   "Reading Assignments: Crash Course Study Skills #2",
+   "Memory: Crash Course Study Skills #3",
+   "Planning & Organization: Crash Course Study Skills #4"
+  ],
+  "cat": "phat-trien-ban-than"
+ },
+ {
+  "id": "PL8dPuuaLjXtMK1IYcpCXJ7Eo_FVSKhpey",
+  "title": "Crash Course Latin American Literature",
+  "channel": "CrashCourse",
+  "channelId": "UCX6b17PVsYBQ0ip5gyeme-Q",
+  "itemCount": 14,
+  "usable": 14,
+  "totalHours": 2.4,
+  "medianMin": 10.4,
+  "score": 100,
+  "flags": [],
+  "firstTitles": [
+   "Crash Course Latin American Literature Preview",
+   "Introduction to Latin American Literature: Crash Course Latin American Literature #1",
+   "Magical Realism & The Latin American Boom: Crash Course Latin American Literature #2",
+   "Nature in Latin American Literature: Crash Course Latin American Literature #3"
+  ],
+  "cat": "phat-trien-ban-than"
+ },
+ {
+  "id": "PLID58IQe16nFSeHnHPCpzr3FbsgeHptnV",
+  "title": "How to Become",
+  "channel": "Study Hall ",
+  "channelId": "UCSc8lYlSyXiKeYhlIop8Ykg",
+  "itemCount": 19,
+  "usable": 19,
+  "totalHours": 4.5,
+  "medianMin": 15,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "How to Become a Project Manager",
+   "How to Become a Politician",
+   "How to Become a Dancer",
+   "How to Become a Video Game Designer"
+  ],
+  "cat": "phat-trien-ban-than"
+ },
+ {
+  "id": "PLx65qkgCWNJJ3HxwrSgQlPNU4MKZjmLFi",
+  "title": "Start With These",
+  "channel": "Thomas Frank",
+  "channelId": "UCG-KntY7aVnIGXYEBQvmBAQ",
+  "itemCount": 19,
+  "usable": 19,
+  "totalHours": 2.9,
+  "medianMin": 8.6,
+  "score": 90,
+  "flags": [
+   "chỉ 5% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "The Skill You're Slowly Losing",
+   "Working from Home: How to Set Up Your Workspace",
+   "The 5 Hour Rule",
+   "The Most Powerful Way to Remember What You Study"
+  ],
+  "cat": "phat-trien-ban-than"
+ },
+ {
+  "id": "PL8dPuuaLjXtMJ-AfB_7J1538YKWkZAnGA",
+  "title": "Crash Course Sociology",
+  "channel": "CrashCourse",
+  "channelId": "UCX6b17PVsYBQ0ip5gyeme-Q",
+  "itemCount": 45,
+  "usable": 45,
+  "totalHours": 7.6,
+  "medianMin": 10.3,
+  "score": 100,
+  "flags": [],
+  "firstTitles": [
+   "Crash Course Sociology Preview",
+   "What Is Sociology?: Crash Course Sociology #1",
+   "Major Sociological Paradigms: Crash Course Sociology #2",
+   "Sociology & the Scientific Method: Crash Course Sociology #3"
+  ],
+  "cat": "phat-trien-ban-than"
+ },
+ {
+  "id": "PLID58IQe16nF0d4qQuf-qGbhuqcRpiQi4",
+  "title": "Intro to Psychology: College Foundations",
+  "channel": "Study Hall ",
+  "channelId": "UCSc8lYlSyXiKeYhlIop8Ykg",
+  "itemCount": 31,
+  "usable": 31,
+  "totalHours": 6,
+  "medianMin": 11.9,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "Preview: Introduction to Psychology | Study Hall",
+   "How do we study our minds? | Introduction to Psychology 1 of 30 | Study Hall",
+   "The Roots of Psychology | Introduction to Psychology 2 of 30 | Study Hall",
+   "How Psychologists Research People | Introduction to Psychology 3 of 30 | Study Hall"
+  ],
+  "cat": "phat-trien-ban-than"
+ },
+ {
+  "id": "PLPV2KyIb3jR5xTUU7fitudKE6hCDA4Hso",
+  "title": "Unity 2D Tutorials",
+  "channel": "Brackeys",
+  "channelId": "UCYbK_tjZ2OrIZFBvU6CCMiA",
+  "itemCount": 27,
+  "usable": 27,
+  "totalHours": 17.1,
+  "medianMin": 17.7,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "How to make a COLOR SWITCH Replica in Unity (Livestream Tutorial)",
+   "How to make a LOADING BAR in Unity",
+   "How to make a Dialogue System in Unity",
+   "How to make a LEVEL EDITOR in Unity"
+  ],
+  "cat": "phat-trien-game"
+ },
+ {
+  "id": "PLzDRvYVwl53v8c8YAZI3cQ7HmFAWRJYgs",
+  "title": "Systems from Popular Games (Unity Tutorials)",
+  "channel": "Code Monkey",
+  "channelId": "UCFK6NCbuCIVzA6Yj1G_ZqCg",
+  "itemCount": 10,
+  "usable": 10,
+  "totalHours": 4.2,
+  "medianMin": 26.4,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "Apex Legends Health System built in Unity (Unity Tutorial)",
+   "How To Make Dead Eye from Red Dead Redemption 2 (Unity Tutorial)",
+   "Sekiro's Vitality Posture System built in Unity (Unity Tutorial)",
+   "Battle Royale Damage Circle Shrink (Unity Tutorial)"
+  ],
+  "cat": "phat-trien-game"
+ },
+ {
+  "id": "PLcRSafycjWFesScBq3JgHMNd9Tidvk9hE",
+  "title": "Minecraft in Unity Section 2 Procedural Generation",
+  "channel": "Sunny Valley Studio",
+  "channelId": "UC0UD2KSZESc5PCPzTBZC_dw",
+  "itemCount": 17,
+  "usable": 17,
+  "totalHours": 3.9,
+  "medianMin": 14,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "Create MINECRAFT in Unity - S2 - P1 Intro",
+   "Create MINECRAFT in Unity - S2 - P2 Theory",
+   "Create MINECRAFT in Unity - S2 - P3 Refactoring",
+   "Create MINECRAFT in Unity - S2 - P4 Multi Octave Perlin noise"
+  ],
+  "cat": "phat-trien-game"
+ },
+ {
+  "id": "PLPV2KyIb3jR4u5jX8za5iU1cqnQPmbzG0",
+  "title": "How to make a Tower Defense Game",
+  "channel": "Brackeys",
+  "channelId": "UCYbK_tjZ2OrIZFBvU6CCMiA",
+  "itemCount": 28,
+  "usable": 28,
+  "totalHours": 10.6,
+  "medianMin": 23.5,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "How to make a Tower Defense Game (E01) - Unity Tutorial",
+   "How to make a Tower Defense Game (E02 Enemy AI) - Unity Tutorial",
+   "How to make a Tower Defense Game (E03 Wave Spawner) - Unity Tutorial",
+   "How to make a Tower Defense Game (E04 TURRETS) - Unity Tutorial"
+  ],
+  "cat": "phat-trien-game"
+ },
+ {
+  "id": "PLPV2KyIb3jR53Jce9hP7G5xC4O9AgnOuL",
+  "title": "How to make a Video Game in Unity",
+  "channel": "Brackeys",
+  "channelId": "UCYbK_tjZ2OrIZFBvU6CCMiA",
+  "itemCount": 11,
+  "usable": 11,
+  "totalHours": 1.7,
+  "medianMin": 9.1,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "How to make a Video Game - Getting Started (Unity)",
+   "How to make a Video Game in Unity - BASICS (E01)",
+   "How to make a Video Game in Unity - PROGRAMMING (E02)",
+   "How to make a Video Game in Unity - MOVEMENT (E03)"
+  ],
+  "cat": "phat-trien-game"
+ },
+ {
+  "id": "PLzDRvYVwl53tpvp6CP6e-Mrl6dmxs9uhx",
+  "title": "Unity Shader Graph Tutorials",
+  "channel": "Code Monkey",
+  "channelId": "UCFK6NCbuCIVzA6Yj1G_ZqCg",
+  "itemCount": 12,
+  "usable": 12,
+  "totalHours": 2.5,
+  "medianMin": 12.7,
+  "score": 87,
+  "flags": [
+   "1 video dưới 1 phút",
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "Make Awesome Effects with Shader Graph in Unity!",
+   "Hades: Transition Effect (Quick How It's Made | Unity Tutorial)",
+   "Shader Graph in Unity 2021! (changes from 2020 | URP 10)",
+   "Simple Wind Shader Effect in Unity!"
+  ],
+  "cat": "phat-trien-game"
+ },
+ {
+  "id": "PLcRSafycjWFdYej0h_9sMD6rEUCpa7hDH",
+  "title": "Minecraft in Unity Section 1 Voxel Terrain Engine",
+  "channel": "Sunny Valley Studio",
+  "channelId": "UC0UD2KSZESc5PCPzTBZC_dw",
+  "itemCount": 11,
+  "usable": 11,
+  "totalHours": 1.8,
+  "medianMin": 8.9,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "Create MINECRAFT in Unity - Introduction",
+   "Create MINECRAFT in Unity - S1 - P2 Theory",
+   "Create MINECRAFT in Unity - S1 - P3 Project Setup",
+   "Create MINECRAFT in Unity - S1 - P4 Block Type"
+  ],
+  "cat": "phat-trien-game"
+ },
+ {
+  "id": "PLJOFJ3Ok_idv1fnknvyuf3DfP55lc9ENn",
+  "title": "User Interface Design",
+  "channel": "NNgroup",
+  "channelId": "UC2oCugzU6W8-h95W7eBTUEg",
+  "itemCount": 15,
+  "usable": 14,
+  "totalHours": 0.9,
+  "medianMin": 3.9,
+  "score": 86,
+  "flags": [
+   "1 video riêng tư/đã xóa",
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "6 Tips for Better Tabs",
+   "Tabs: Humble, Yet Powerful",
+   "Analyzing Good Designs: Ritual.com",
+   "Status Trackers: 6 Guidelines for Discoverability and Clarity"
+  ],
+  "cat": "thiet-ke-ui-ux"
+ },
+ {
+  "id": "PLJOFJ3Ok_idsgYzvnx7hbk5J7BkHncWLf",
+  "title": "Qualitative UX Research Methods",
+  "channel": "NNgroup",
+  "channelId": "UC2oCugzU6W8-h95W7eBTUEg",
+  "itemCount": 40,
+  "usable": 40,
+  "totalHours": 2.3,
+  "medianMin": 3.4,
+  "score": 85,
+  "flags": [
+   "chỉ 8% tiêu đề có số thứ tự",
+   "1 tiêu đề giống video rác/tổng hợp"
+  ],
+  "firstTitles": [
+   "Semantic Differential Scales: Measure User Attitudes with Nuance",
+   "What is Mixed-Methods Research?",
+   "Sample Sizes for Qualitative Studies",
+   "Frequency ≠ Importance in Qualitative Data"
+  ],
+  "cat": "thiet-ke-ui-ux"
+ },
+ {
+  "id": "PLrJQSKQvgHS796pRhXEKFQxwvoyAx06bK",
+  "title": "Designing with Figma",
+  "channel": "CharliMarieTV",
+  "channelId": "UCScRSwdX0t31gjk3MYXIuYQ",
+  "itemCount": 9,
+  "usable": 9,
+  "totalHours": 2.2,
+  "medianMin": 15.9,
+  "score": 75,
+  "flags": [
+   "chỉ 11% tiêu đề có số thứ tự",
+   "tiêu đề không đồng nhất ngôn ngữ (89% tiếng Anh)"
+  ],
+  "firstTitles": [
+   "Trying Figma variables for the first time 🤔 *breaking my brain*",
+   "halp. I'm overdue a design system update",
+   "Website design decisions walkthrough!",
+   "Figma 101: An introduction tutorial"
+  ],
+  "cat": "thiet-ke-ui-ux"
+ },
+ {
+  "id": "PL5zKSeS09l33BOOa0hSekdMoEFi__NB_n",
+  "title": "QuickBooks Online: Full Tutorial Series (2026)",
+  "channel": "Accounting Stuff",
+  "channelId": "UCYJLdSmyKoXCbnd-pklMn5Q",
+  "itemCount": 18,
+  "usable": 18,
+  "totalHours": 3.7,
+  "medianMin": 12.2,
+  "score": 90,
+  "flags": [
+   "chỉ 22% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "Bookkeeping in QuickBooks Online: Complete Guide",
+   "How to use QUICKBOOKS ONLINE (2026)",
+   "Which QuickBooks Online Plan Should You Buy in 2026?",
+   "How to Set Up Payroll in QuickBooks Online (2026)"
+  ],
+  "cat": "kinh-doanh-tai-chinh"
+ },
+ {
+  "id": "PLSQl0a2vh4HDERCw_ddanXbsDpFWcpL-S",
+  "title": "Intro to Economics",
+  "channel": "Khan Academy",
+  "channelId": "UC4a-Gbdw7vOaccHmFo40b9g",
+  "itemCount": 31,
+  "usable": 31,
+  "totalHours": 3.8,
+  "medianMin": 6.8,
+  "score": 85,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự",
+   "1 tiêu đề giống video rác/tổng hợp"
+  ],
+  "firstTitles": [
+   "Intro to Economics - Course Trailer",
+   "Introduction to economics | Supply, demand, and market equilibrium | Economics | Khan Academy",
+   "Scarcity | Basic economics concepts | Economics | Khan Academy",
+   "Four factors of production | AP Microeconomics | Khan Academy"
+  ],
+  "cat": "kinh-doanh-tai-chinh"
+ },
+ {
+  "id": "PL6A08EB4EEFF3E91F",
+  "title": "Introduction to Psychology with Paul Bloom",
+  "channel": "YaleCourses",
+  "channelId": "UC4EY_qnSeAP1xGsh61eOoJA",
+  "itemCount": 20,
+  "usable": 20,
+  "totalHours": 18.7,
+  "medianMin": 56.8,
+  "score": 90,
+  "flags": [
+   "thời lượng trung vị 57 phút"
+  ],
+  "firstTitles": [
+   "1. Introduction",
+   "2. Foundations: This Is Your Brain",
+   "3. Foundations: Freud",
+   "4. Foundations: Skinner"
+  ],
+  "cat": "kinh-doanh-tai-chinh"
+ },
+ {
+  "id": "PL8D95DEA9B7DFE825",
+  "title": "Introduction to Political Philosophy with Steven B. Smith",
+  "channel": "YaleCourses",
+  "channelId": "UC4EY_qnSeAP1xGsh61eOoJA",
+  "itemCount": 24,
+  "usable": 24,
+  "totalHours": 17.6,
+  "medianMin": 45.1,
+  "score": 90,
+  "flags": [
+   "thời lượng trung vị 45 phút"
+  ],
+  "firstTitles": [
+   "1.  Introduction: What is Political Philosophy?",
+   "2. Socratic Citizenship: Plato's Apology",
+   "3. Socratic Citizenship: Plato's Crito",
+   "4. Philosophers and Kings: Plato's Republic, I-II"
+  ],
+  "cat": "kinh-doanh-tai-chinh"
+ },
+ {
+  "id": "PLlw9qxNtFom3AgHrhd-0uly8WdmvMU8vS",
+  "title": "Paid Advertising Secrets To Improve Your ROI",
+  "channel": "HubSpot Marketing",
+  "channelId": "UCVeuau7DLrg7zlAjxxDbdww",
+  "itemCount": 19,
+  "usable": 19,
+  "totalHours": 2.7,
+  "medianMin": 7.8,
+  "score": 90,
+  "flags": [
+   "chỉ 11% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "How to Set Up Google Ads AI Max for Business (Full Walkthrough)",
+   "How to Run ChatGPT Ads: The Complete Tutorial",
+   "Facebook Ads Tutorial: Meta Just Changed EVERYTHING (New Campaign Structure Revealed)",
+   "Fastest Way to Fix Your Facebook Ads Learning Phase (Copy this)"
+  ],
+  "cat": "kinh-doanh-tai-chinh"
+ },
+ {
+  "id": "PLlw9qxNtFom04TNZ8zEeHIHIQt_ymr8Lh",
+  "title": "SEO Success Strategies",
+  "channel": "HubSpot Marketing",
+  "channelId": "UCVeuau7DLrg7zlAjxxDbdww",
+  "itemCount": 30,
+  "usable": 30,
+  "totalHours": 4,
+  "medianMin": 8,
+  "score": 90,
+  "flags": [
+   "chỉ 7% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "How To Write Great Image Alt Text And Get More SEO Traffic",
+   "How To Write An SEO Optimized Blog Post To Drives Traffic To Your Site",
+   "How to Use SEO to Grow Your Business (ft.Ahref)",
+   "How To Research SEO Keywords To Increase Your Website Ranking (Tutorial)"
+  ],
+  "cat": "kinh-doanh-tai-chinh"
+ },
+ {
+  "id": "PL1H1sBF1VAKXh0GR1O94UUguIxkCP3dHM",
+  "title": "Python pygame Module Tutorials",
+  "channel": "John Hammond",
+  "channelId": "UCVeW9qkBjo3zosnqUbG7CFw",
+  "itemCount": 21,
+  "usable": 21,
+  "totalHours": 3.7,
+  "medianMin": 10,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "Python [pygame] 00 Installing pygame",
+   "Python [pygame] 01 Basic Window",
+   "Python [pygame] 02 Window Functions",
+   "Python [pygame] 03 Changing the Color"
+  ],
+  "cat": "an-toan-thong-tin"
+ },
+ {
+  "id": "PLhixgUqwRTjy0gMuT4C3bmjeZjuNQyqdx",
+  "title": "Sudo Vulnerability Walkthrough",
+  "channel": "LiveOverflow",
+  "channelId": "UClcE-kVhqyiHCcjYwcpfj9w",
+  "itemCount": 18,
+  "usable": 18,
+  "totalHours": 3.4,
+  "medianMin": 10.8,
+  "score": 85,
+  "flags": [
+   "2 bài không thuộc mạch đánh số (lẫn video ngoài series)"
+  ],
+  "firstTitles": [
+   "How SUDO on Linux was HACKED! // CVE-2021-3156",
+   "Why Pick sudo as Research Target? | Ep. 01",
+   "How Fuzzing with AFL works! | Ep. 02",
+   "Troubleshooting AFL Fuzzing Problems | Ep. 03"
+  ],
+  "cat": "an-toan-thong-tin"
+ },
+ {
+  "id": "PLlxmoA0rQ-LzEmWs4T99j2w6VnaQVGEtR",
+  "title": "Retrofit Android Tutorial using Kotlin with RESTful Web Services: Complete Course",
+  "channel": "Smartherd",
+  "channelId": "UC0FPjuZLQ16UpvLtbs6LYpg",
+  "itemCount": 30,
+  "usable": 30,
+  "totalHours": 2.2,
+  "medianMin": 5.3,
+  "score": 91,
+  "flags": [
+   "3 video dưới 1 phút"
+  ],
+  "firstTitles": [
+   "Android Retrofit Tutorials using Kotlin: Let app consume RESTful web services [ FREE COURSE ]",
+   "Getting Started with HTTP on Android: Retrofit Android Tutorial using Kotlin #1.1",
+   "Introduction to Retrofit and other HTTP clients: Android Retrofit tutorial in Kotlin #1.2",
+   "Understanding HTTP and RESTful Web Services. Retrofit Android Tutorial in Kotlin #2.1"
+  ],
+  "cat": "lap-trinh-di-dong"
+ },
+ {
+  "id": "PLQkwcJG4YTCS55alEYv3J8CD4BXhqLUuk",
+  "title": "KMP Playlist",
+  "channel": "Philipp Lackner",
+  "channelId": "UCKNTZMRHPLXfqlbdOI7mCkg",
+  "itemCount": 13,
+  "usable": 13,
+  "totalHours": 4.4,
+  "medianMin": 19,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "What Is Kotlin Multiplatform And How Does It Work? - KMP for Beginners",
+   "Building Your First Compose Multiplatform Hello World App - KMP for Beginners",
+   "Expect/Actual in Kotlin Multiplatform - KMP for Beginners",
+   "How to Share Resources in Compose Multiplatform - KMP for Beginners"
+  ],
+  "cat": "lap-trinh-di-dong"
+ },
+ {
+  "id": "PLQkwcJG4YTCSpJ2NLhDTHhi6XBNfk9WiC",
+  "title": "Jetpack Compose",
+  "channel": "Philipp Lackner",
+  "channelId": "UCKNTZMRHPLXfqlbdOI7mCkg",
+  "itemCount": 35,
+  "usable": 35,
+  "totalHours": 11,
+  "medianMin": 14.3,
+  "score": 85,
+  "flags": [
+   "chỉ 29% tiêu đề có số thứ tự",
+   "1 tiêu đề giống video rác/tổng hợp"
+  ],
+  "firstTitles": [
+   "Creating Your First Jetpack Compose App - Android Jetpack Compose - Part 1",
+   "Rows, Columns & Basic Sizing - Android Jetpack Compose - Part 2",
+   "Modifiers - Android Jetpack Compose - Part 3",
+   "Creating an Image Card Composable - Android Jetpack Compose - Part 4"
+  ],
+  "cat": "lap-trinh-di-dong"
+ },
+ {
+  "id": "PLMRqhzcHGw1bXAOgzO8HokHyq9vmSeq1L",
+  "title": "How To Build a YouTube API Video Player App",
+  "channel": "CodeWithChris",
+  "channelId": "UC2D6eRvCeMtcF5OGHf1-trw",
+  "itemCount": 9,
+  "usable": 9,
+  "totalHours": 4.5,
+  "medianMin": 19,
+  "score": 85,
+  "flags": [
+   "2 bài không thuộc mạch đánh số (lẫn video ngoài series)"
+  ],
+  "firstTitles": [
+   "Build Your Own YouTube API Video Player App 2024 - Full Build",
+   "How To Build a YouTube API Video Player App - Lesson 1",
+   "How To Build a YouTube API Video Player App - Lesson 2",
+   "How To Build a YouTube API Video Player App - Lesson 3"
+  ],
+  "cat": "lap-trinh-di-dong"
+ },
+ {
+  "id": "PLZbbT5o_s2xrfNyHZsM6ufI0iZENK9xgG",
+  "title": "PyTorch - Python Deep Learning Neural Network API",
+  "channel": "deeplizard",
+  "channelId": "UC4UJ26WkceqONNF5S26OiVw",
+  "itemCount": 20,
+  "usable": 20,
+  "totalHours": 4,
+  "medianMin": 11.1,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "PyTorch Prerequisites - Syllabus for Neural Network Programming Course",
+   "PyTorch Explained - Python Deep Learning Neural Network API",
+   "PyTorch Install - Quick and Easy",
+   "CUDA Explained - Why Deep Learning uses GPUs"
+  ],
+  "cat": "tri-tue-nhan-tao"
+ },
+ {
+  "id": "PLZbbT5o_s2xoWNVdDudn51XM8lOuZ_Njv",
+  "title": "Reinforcement Learning - Developing Intelligent Agents",
+  "channel": "deeplizard",
+  "channelId": "UC4UJ26WkceqONNF5S26OiVw",
+  "itemCount": 15,
+  "usable": 15,
+  "totalHours": 1.8,
+  "medianMin": 7.4,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "Reinforcement Learning Series Intro - Syllabus Overview",
+   "Markov Decision Processes (MDPs) - Structuring a Reinforcement Learning Problem",
+   "Expected Return - What Drives a Reinforcement Learning Agent in an MDP",
+   "Policies and Value Functions - Good Actions for a Reinforcement Learning Agent"
+  ],
+  "cat": "tri-tue-nhan-tao"
+ },
+ {
+  "id": "PLqnslRFeH2UqLwzS0AwKDKLrpYBKzLBy2",
+  "title": "Advanced Python - Complete Course",
+  "channel": "Patrick Loeber",
+  "channelId": "UCbXgNpp0jedKWcQiULLbDTA",
+  "itemCount": 21,
+  "usable": 21,
+  "totalHours": 6,
+  "medianMin": 15.8,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "Lists in Python - Advanced Python 01 - Programming Tutorial",
+   "Tuples in Python - Advanced Python 02 - Programming Tutorial",
+   "Dictionaries in Python - Advanced Python 03 - Programming Tutorial",
+   "Sets in Python - Advanced Python 04 - Programming Tutorial"
+  ],
+  "cat": "tri-tue-nhan-tao"
+ },
+ {
+  "id": "PLZHQObOWTQDNPOjrT6KVlfJuKtYTftqH6",
+  "title": "Differential equations",
+  "channel": "3Blue1Brown",
+  "channelId": "UCYO_jab_esuFRV4b17AJtAw",
+  "itemCount": 8,
+  "usable": 8,
+  "totalHours": 3.3,
+  "medianMin": 27.1,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "Differential equations, a tourist's guide | DE1",
+   "But what is a partial differential equation?  | DE2",
+   "Solving the heat equation | DE3",
+   "But what is a Fourier series?  From heat flow to drawing with circles | DE4"
+  ],
+  "cat": "tri-tue-nhan-tao"
+ },
+ {
+  "id": "PLkDaE6sCZn6E7jZ9sN_xHwSHOdjUxUW_b",
+  "title": "Structuring Machine Learning Projects (Course 3 of the Deep Learning Specialization)",
+  "channel": "DeepLearningAI",
+  "channelId": "UCcIXc5mJsHVYTZR1maL5l9w",
+  "itemCount": 22,
+  "usable": 22,
+  "totalHours": 3.4,
+  "medianMin": 10.3,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "Improving Model Performance (C3W1L01)",
+   "Orthogonalization (C3W1L02 )",
+   "Single Number Evaluation Metric (C3W1L03)",
+   "Satisficing and Optimizing Metrics (C3W1L04)"
+  ],
+  "cat": "tri-tue-nhan-tao"
+ },
+ {
+  "id": "PLsz8d8r2a9951ShDrMr55hPeScTQklrLQ",
+  "title": "Scope Management",
+  "channel": "Online PM Courses - Mike Clayton",
+  "channelId": "UCMZfp1_wquyegVY9SoER0Nw",
+  "itemCount": 14,
+  "usable": 14,
+  "totalHours": 3,
+  "medianMin": 7.6,
+  "score": 85,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự",
+   "1 tiêu đề giống video rác/tổng hợp"
+  ],
+  "firstTitles": [
+   "How to Make the Perfect Change Log for Project Managers",
+   "Project Scope Management Domain: Briefing [Compilation]",
+   "What's the Difference? Variations, Scope Creep, and Gold-plating",
+   "Change Control 101 - Your Guide to Project Change Control"
+  ],
+  "cat": "lanh-dao-quan-ly"
+ },
+ {
+  "id": "PLsz8d8r2a996nOgtj36nEBwxD2YEqC1hT",
+  "title": "Project Procurement",
+  "channel": "Online PM Courses - Mike Clayton",
+  "channelId": "UCMZfp1_wquyegVY9SoER0Nw",
+  "itemCount": 11,
+  "usable": 11,
+  "totalHours": 2.7,
+  "medianMin": 9.2,
+  "score": 85,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự",
+   "1 tiêu đề giống video rác/tổng hợp"
+  ],
+  "firstTitles": [
+   "Should a Project Manager Get Involved in Contract Negotiations?",
+   "A Fixed Price Contract for Your Project: Pros and Cons",
+   "Competitive Procurement: How to Run a Tender Process",
+   "How to Work with Consultants"
+  ],
+  "cat": "lanh-dao-quan-ly"
+ },
+ {
+  "id": "PLUaB-1hjhk8FcP4PSiBhm0tVGh9-V5F3U",
+  "title": "R for Data Analysts",
+  "channel": "Alex The Analyst",
+  "channelId": "UC7cs8q-gJRlGwj4A8OmCmXg",
+  "itemCount": 10,
+  "usable": 10,
+  "totalHours": 1.9,
+  "medianMin": 11.5,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "Data Visualization and Presentation in R | R for Data Analytics Series",
+   "How to Remove Duplicates in an R Dataframe | R for Data Analytics Series",
+   "Standardizing and Parsing Dates in R  using Lubridate | R for Data Analytics Series",
+   "Handling Missing Data in R | R for Data Analytics Series"
+  ],
+  "cat": "khoa-hoc-du-lieu"
+ },
+ {
+  "id": "PLblh5JKOoLUIzaEkCLIUxQFjPIlapw8nU",
+  "title": "Linear Regression and Linear Models",
+  "channel": "StatQuest with Josh Starmer",
+  "channelId": "UCtYLUTtgS3k1Fg4y5tAhLbw",
+  "itemCount": 9,
+  "usable": 9,
+  "totalHours": 2.1,
+  "medianMin": 11,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "The Essence of Linear Regression!!!",
+   "R-squared, Clearly Explained!!!",
+   "The Main Ideas of Fitting a Line to Data (The Main Ideas of Least Squares and Linear Regression.)",
+   "Linear Regression, Clearly Explained!!!"
+  ],
+  "cat": "khoa-hoc-du-lieu"
+ },
+ {
+  "id": "PL-osiE80TeTvGhHkpvfmKWOiIPF8UVy6c",
+  "title": "Linux/Mac Tutorials",
+  "channel": "Corey Schafer",
+  "channelId": "UCCezIgC97PvUuR4_gbFUs5g",
+  "itemCount": 19,
+  "usable": 19,
+  "totalHours": 5,
+  "medianMin": 15.8,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "Linux/Mac Terminal Tutorial: Navigating your Filesystem",
+   "Linux/Mac Terminal Tutorial: Create, Copy, Move, Rename and Delete Files and Directories",
+   "Linux/Mac Terminal Tutorial: How To Use The find Command",
+   "Linux/Mac Terminal Tutorial: The Grep Command - Search Files and Directories for Patterns of Text"
+  ],
+  "cat": "khoa-hoc-du-lieu"
+ },
+ {
+  "id": "PL2We04F3Y_42mOz2jsBqB_TOGIgaB8KkL",
+  "title": "Docker for The Absolute Beginners",
+  "channel": "KodeKloud",
+  "channelId": "UCSWj8mqQCcrcBlXPi4ThRDQ",
+  "itemCount": 15,
+  "usable": 15,
+  "totalHours": 6.2,
+  "medianMin": 14.9,
+  "score": 90,
+  "flags": [
+   "chỉ 7% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "Docker Explained for Absolute Beginners [2026]",
+   "Learn Docker in 2 Hours - A Full Tutorial (2025)",
+   "What are Containers? | Containerization Explained | Docker Tutorial | KodeKloud",
+   "Docker vs Containerd: Understanding the Differences and Choosing the Right Containerization Tool"
+  ],
+  "cat": "devops-dam-may"
+ },
+ {
+  "id": "PLsyeobzWxl7oFw34F4EtVsJxhWWu275Pu",
+  "title": "Git Tutorial For beginners",
+  "channel": "Telusko",
+  "channelId": "UC59K-uG2A5ogwIrHw4bmlEg",
+  "itemCount": 17,
+  "usable": 17,
+  "totalHours": 2,
+  "medianMin": 5.9,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "Git Version Control",
+   "Git Setup",
+   "Git Init",
+   "Git Commit"
+  ],
+  "cat": "devops-dam-may"
+ },
+ {
+  "id": "PLlrxD0HtieHh9ZhrnEbZKhzk0cetzuX7l",
+  "title": "Bash for Beginners",
+  "channel": "Microsoft Developer",
+  "channelId": "UCsMica-v34Irf9KVTh6xx-g",
+  "itemCount": 20,
+  "usable": 20,
+  "totalHours": 2.2,
+  "medianMin": 6.9,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "Welcome to Bash for Beginners [1 of 20] | Bash for Beginners",
+   "What is the Difference Between a Terminal and a Shell? [2 of 20] | Bash for Beginners",
+   "Setting up our Bash Environment [3 of 20] | Bash for Beginners",
+   "How to Get Help in Bash [4 of 20] | Bash for Beginners"
+  ],
+  "cat": "devops-dam-may"
+ },
+ {
+  "id": "PL4cUxeGkcC9iyuClsf48SSgsJPBStHo7F",
+  "title": "Unit Testing Crash Course",
+  "channel": "Net Ninja",
+  "channelId": "UCW5YeuERMmlnqo4oq8vwUpg",
+  "itemCount": 14,
+  "usable": 14,
+  "totalHours": 2.6,
+  "medianMin": 11.3,
+  "score": 100,
+  "flags": [],
+  "firstTitles": [
+   "Unit Testing (Vitest) Tutorial #1 - What is Unit Testing?",
+   "Unit Testing (Vitest) Tutorial #2 - Writing Your First Test",
+   "Unit Testing (Vitest) Tutorial #3 - Using Different Matchers",
+   "Unit Testing (Vitest) Tutorial #4 - Writing Better Tests"
+  ],
+  "cat": "lap-trinh-web"
+ },
+ {
+  "id": "PLC3y8-rFHvwiYZOsc2D8AO1MYwLjZQrKx",
+  "title": "Svelte Tutorial for Beginners",
+  "channel": "Codevolution",
+  "channelId": "UC80PWRj_ZU8Zu0HSMNVwKWw",
+  "itemCount": 34,
+  "usable": 34,
+  "totalHours": 3.7,
+  "medianMin": 6.6,
+  "score": 100,
+  "flags": [],
+  "firstTitles": [
+   "Svelte Tutorial - 1 - Introduction",
+   "Svelte Tutorial - 2 - Hello World",
+   "Svelte Tutorial - 3 - Project Structure",
+   "Svelte Tutorial - 4 - Svelte Files"
+  ],
+  "cat": "lap-trinh-web"
+ },
+ {
+  "id": "PL3VM-unCzF8jeu0m8pSz6-Q9TwV74AbvW",
+  "title": "Build Modern Laravel Apps Using Inertia.js",
+  "channel": "Laracasts",
+  "channelId": "UC3s5g0_lyZYOu8Jjo27udAQ",
+  "itemCount": 24,
+  "usable": 24,
+  "totalHours": 2.9,
+  "medianMin": 6.8,
+  "score": 100,
+  "flags": [],
+  "firstTitles": [
+   "Build Modern Laravel Apps Using Inertia.js - Ep 1, What is Inertia.js",
+   "Build Modern Laravel Apps Using Inertia.js - Ep 2, Install and Configure Inertia",
+   "Build Modern Laravel Apps Using Inertia.js - Ep 3, Pages",
+   "Build Modern Laravel Apps Using Inertia.js - Ep 4, Inertia Links"
+  ],
+  "cat": "lap-trinh-web"
+ },
+ {
+  "id": "PLZlA0Gpn_vH9D0J0Mtp6lIiD_8046k3si",
+  "title": "Introduction to CSS",
+  "channel": "Web Dev Simplified",
+  "channelId": "UCFbNIlppjAuEX4znoulh0Cw",
+  "itemCount": 20,
+  "usable": 20,
+  "totalHours": 4.7,
+  "medianMin": 10.9,
+  "score": 90,
+  "flags": [
+   "chỉ 0% tiêu đề có số thứ tự"
+  ],
+  "firstTitles": [
+   "Learn CSS in 20 Minutes",
+   "Learn Every CSS Selector In 20 Minutes",
+   "Learn CSS Specificity In 11 Minutes",
+   "How to Style a Modern Website (Part One)"
+  ],
+  "cat": "lap-trinh-web"
+ }
+]
