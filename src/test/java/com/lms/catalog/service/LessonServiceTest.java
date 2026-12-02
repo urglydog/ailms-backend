@@ -166,6 +166,17 @@ class LessonServiceTest {
     }
 
     @Test
+    void setYoutubeVideo_storesCanonicalUrlNotRawInput() {
+        SetYoutubeReq req = new SetYoutubeReq("http://internal.invalid:6379/x?u=youtu.be/abc12345678");
+        when(youtubeMetadataService.extractVideoId(req.url())).thenReturn("abc12345678");
+        when(youtubeMetadataService.fetchDurationSec("abc12345678")).thenReturn(600);
+
+        lessonService.setYoutubeVideo(OWNER_EMAIL, 30L, req);
+
+        assertThat(lesson.getVideoUrl()).isEqualTo("https://www.youtube.com/watch?v=abc12345678");
+    }
+
+    @Test
     void setYoutubeVideo_throwsWhenVideoNotPublic() {
         SetYoutubeReq req = new SetYoutubeReq("https://www.youtube.com/watch?v=abc12345678");
         when(youtubeMetadataService.extractVideoId(req.url())).thenReturn("abc12345678");

@@ -2,6 +2,7 @@ package com.lms.dubbing.service;
 
 import com.lms.common.enums.Role;
 import com.lms.common.exception.QuotaExceededException;
+import com.lms.common.service.SystemConfigService;
 import java.time.Duration;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -22,6 +23,7 @@ public class DubbingQuotaService {
     private static final String QUOTA_PREFIX = "dub_quota:";
 
     private final StringRedisTemplate redisTemplate;
+    private final SystemConfigService systemConfigService;
 
     @Value("${lms.quota.dub-student-per-day}")
     private long studentPerDay;
@@ -34,7 +36,10 @@ public class DubbingQuotaService {
      * {@code AiJob} — lần bấm bị dedupe bởi BR-DUB-04/05 KHÔNG được gọi hàm này (không tính hạn ngạch).
      */
     public void consume(Long userId, Role role) {
-        long limit = role == Role.INSTRUCTOR ? instructorPerDay : studentPerDay;
+        // Giá trị ở trang Cài đặt (system_configs) được ưu tiên; biến môi trường chỉ là mặc định khi thiếu.
+        long limit = role == Role.INSTRUCTOR
+                ? systemConfigService.getInt("QUOTA_DUB_INSTRUCTOR", (int) instructorPerDay)
+                : systemConfigService.getInt("QUOTA_DUB_STUDENT", (int) studentPerDay);
         String key = QUOTA_PREFIX + LocalDate.now() + ":" + userId;
 
         Long current = redisTemplate.opsForValue().increment(key);

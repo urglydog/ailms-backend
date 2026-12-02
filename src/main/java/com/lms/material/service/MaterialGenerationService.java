@@ -63,9 +63,16 @@ public class MaterialGenerationService {
     @Value("${lms.redis-keys.material-queue:lms:material:jobs}")
     private String queueKey;
 
-    // BR-MAT-08 — Task 11A: dùng chung 1 hằng số cho cả chỗ kiểm tra hạn ngạch và chỗ trả
-    // header X-RateLimit-*, tránh lệch số nếu sau này đổi hạn mức.
-    private static final int MATERIAL_QUOTA_PER_DAY = 6;
+    private final com.lms.common.service.SystemConfigService systemConfigService;
+
+    @Value("${lms.quota.material-per-day:6}")
+    private int defaultMaterialPerDay;
+
+    // BR-MAT-08 — Task 11A: dùng chung 1 chỗ đọc cho cả kiểm tra hạn ngạch và header X-RateLimit-*,
+    // tránh lệch số. Giá trị ở trang Cài đặt được ưu tiên.
+    private int materialQuotaPerDay() {
+        return systemConfigService.getInt("QUOTA_MATERIALS", defaultMaterialPerDay);
+    }
 
     private long hoursUntilReset() {
         return java.time.Duration.between(LocalDateTime.now(), LocalDate.now().plusDays(1).atStartOfDay()).toHours() + 1;
@@ -90,8 +97,9 @@ public class MaterialGenerationService {
 
         LocalDateTime startOfDay = LocalDate.now().atStartOfDay();
         long todayCount = materialGenerationRepository.countByUser_IdAndCreatedAtGreaterThanEqual(user.getId(), startOfDay);
-        int remaining = (int) Math.max(0, MATERIAL_QUOTA_PER_DAY - todayCount);
-        return new MaterialQuotaRes(false, MATERIAL_QUOTA_PER_DAY, (int) todayCount, remaining, resetEpochSeconds);
+        int limit = materialQuotaPerDay();
+        int remaining = (int) Math.max(0, limit - todayCount);
+        return new MaterialQuotaRes(false, limit, (int) todayCount, remaining, resetEpochSeconds);
     }
 
     @Transactional
@@ -107,13 +115,14 @@ public class MaterialGenerationService {
 
         boolean isInstructor = course.getInstructor().getId().equals(user.getId());
         if (!isInstructor) {
-            // BR-MAT-08: Hạn ngạch 6 lần/ngày (Chỉ áp dụng cho Học viên)
+            // BR-MAT-08: Hạn ngạch sinh học liệu mỗi ngày (Chỉ áp dụng cho Học viên)
             LocalDateTime startOfDay = LocalDate.now().atStartOfDay();
             long todayCount = materialGenerationRepository.countByUser_IdAndCreatedAtGreaterThanEqual(user.getId(), startOfDay);
-            if (todayCount >= MATERIAL_QUOTA_PER_DAY) {
+            int limit = materialQuotaPerDay();
+            if (todayCount >= limit) {
                 throw new BusinessRuleViolationException(
                         "MATERIAL_QUOTA_EXCEEDED",
-                        "Bạn đã dùng hết " + MATERIAL_QUOTA_PER_DAY + " lượt sinh học liệu hôm nay. "
+                        "Bạn đã dùng hết " + limit + " lượt sinh học liệu hôm nay. "
                                 + "Hạn mức làm mới sau " + hoursUntilReset() + " giờ (0h00 ngày mai) - BR-MAT-08");
             }
 

@@ -354,6 +354,9 @@ public class AuthService {
         redisTemplate.delete(redisKey);
         redisTemplate.delete("otp:forgot:wrong:" + email);
 
+        // Đặt lại mật khẩu thì mọi phiên cũ phải hết hiệu lực (gọi TRƯỚC khi cấp token mới bên dưới).
+        logoutAllDevices(email);
+
         // Auto-login user and return tokens
         Authentication authentication = new UsernamePasswordAuthenticationToken(
                 new CustomUserDetails(user), null, new CustomUserDetails(user).getAuthorities());
@@ -410,6 +413,7 @@ public class AuthService {
         user.setAuthProvider("LOCAL");
         userRepository.save(user);
         redisTemplate.delete(redisKey);
+        logoutAllDevices(email);
     }
 
     /**

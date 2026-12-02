@@ -65,6 +65,9 @@ public class AiLockScanService {
 
         int proposalsCreated = 0;
         for (Long userId : activeUserIds) {
+            if (userId == null) {
+                continue; // Lời gọi AI không gắn người dùng (lồng tiếng, giám sát...) — findById(null) sẽ làm hỏng cả lượt quét.
+            }
             User user = userRepository.findById(userId).orElse(null);
             if (user == null || Boolean.TRUE.equals(user.getIsAiLocked()) || user.getAiLockProposedAt() != null) {
                 continue; // Đã khoá hoặc đã có đề xuất đang chờ Admin xử lý — không ghi đè.

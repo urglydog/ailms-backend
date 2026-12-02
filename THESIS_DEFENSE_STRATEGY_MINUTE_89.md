@@ -25,7 +25,7 @@ Chốt lại vấn đề Hot-Reload: "Chính vì Frontend nằm trên Cloud (Ver
 "Mặc dù code trực tiếp, nhưng hệ thống không hề mỏng manh, vì em đã cấu hình:
 
 Backend & Database cô lập hoàn toàn bằng Docker Compose: Mọi thứ chạy trong container, nếu lỗi code, container báo lỗi nội bộ chứ không làm chết hệ điều hành VPS.
-Fail2ban & Mật khẩu nghiêm ngặt: DB (MYSQL_PASSWORD=lms_pass) và Redis (REDIS_PASSWORD=Lms@Redis2026!Secure) đều được khóa cứng. Kẻ tấn công không thể quét port và phá DB của em dù nó nằm trên Public Server.
+Fail2ban & Mật khẩu nghiêm ngặt: DB (MYSQL_PASSWORD=<mật khẩu> và Redis (REDIS_PASSWORD=<mật khẩu> đều được khóa cứng. Kẻ tấn công không thể quét port và phá DB của em dù nó nằm trên Public Server.
 File Storage ngoài: Em không lưu file trên VPS mà tích hợp Backblaze B2 (B2_BUCKET_NAME=lms-lingualearn-media). Dù VPS có sập hay em code lỗi làm restart hệ thống, toàn bộ video/ảnh của khóa học vẫn an toàn trên Backblaze."
 
 
