@@ -1,6 +1,7 @@
 package com.lms.chat.service;
 
 import com.lms.common.exception.QuotaExceededException;
+import com.lms.common.service.SystemConfigService;
 import java.time.Duration;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -22,6 +23,7 @@ public class DiscoveryQuotaService {
     private static final String STUDENT_PREFIX = "discovery_quota:user:";
 
     private final StringRedisTemplate redisTemplate;
+    private final SystemConfigService systemConfigService;
 
     @Value("${lms.quota.discovery-guest-per-hour}")
     private long guestPerHour;
@@ -32,8 +34,9 @@ public class DiscoveryQuotaService {
     /** Khách (không đăng nhập) — đếm theo IP. */
     public void consumeGuest(String ip) {
         String key = GUEST_PREFIX + (ip == null || ip.isBlank() ? "unknown" : ip);
-        if (increment(key, Duration.ofHours(1)) > guestPerHour) {
-            throw new QuotaExceededException("Bạn đã dùng hết " + guestPerHour
+        long limit = systemConfigService.getInt("QUOTA_GUEST_SEARCH", (int) guestPerHour);
+        if (increment(key, Duration.ofHours(1)) > limit) {
+            throw new QuotaExceededException("Bạn đã dùng hết " + limit
                     + " lượt hỏi trong 1 giờ. Vui lòng thử lại sau hoặc đăng nhập để hỏi thêm.");
         }
     }

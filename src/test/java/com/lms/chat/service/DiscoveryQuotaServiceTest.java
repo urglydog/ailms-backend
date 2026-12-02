@@ -25,6 +25,7 @@ class DiscoveryQuotaServiceTest {
 
     @Mock private StringRedisTemplate redisTemplate;
     @Mock private ValueOperations<String, String> valueOps;
+    @Mock private com.lms.common.service.SystemConfigService systemConfigService;
     @InjectMocks private DiscoveryQuotaService service;
 
     @BeforeEach
@@ -32,6 +33,18 @@ class DiscoveryQuotaServiceTest {
         ReflectionTestUtils.setField(service, "guestPerHour", 15L);
         ReflectionTestUtils.setField(service, "studentPerDay", 30L);
         when(redisTemplate.opsForValue()).thenReturn(valueOps);
+        // Mặc định: chưa có cấu hình riêng -> trả về giá trị mặc định người gọi truyền vào.
+        org.mockito.Mockito.lenient().when(systemConfigService.getInt(anyString(), org.mockito.ArgumentMatchers.anyInt()))
+                .thenAnswer(inv -> inv.getArgument(1));
+    }
+
+    @Test
+    void guest_limitFromAdminSettings_overridesDefault() {
+        when(systemConfigService.getInt("QUOTA_GUEST_SEARCH", 15)).thenReturn(2);
+        when(valueOps.increment(anyString())).thenReturn(3L);
+        assertThatThrownBy(() -> service.consumeGuest("1.2.3.4"))
+                .isInstanceOf(QuotaExceededException.class)
+                .hasMessageContaining("2 lượt");
     }
 
     @Test

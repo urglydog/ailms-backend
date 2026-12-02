@@ -235,6 +235,8 @@ class AuthServiceTest {
         // Verify password was encoded and user was saved
         verify(passwordEncoder, times(1)).encode(newPassword);
         verify(userRepository, times(1)).save(any(User.class));
+        // Phiên cũ bị thu hồi trước khi cấp phiên mới
+        verify(redisTemplate).delete("user_sessions:" + email);
     }
 
     @Test

@@ -48,6 +48,7 @@ public class UserService {
     private final CertificateRepository certificateRepository;
     private final CertificateService certificateService;
     private final AccountLockRegistry accountLockRegistry;
+    private final AuthService authService;
     private final Tika tika = new Tika();
 
     private static final java.util.Set<String> ADMIN_SORTABLE = java.util.Set.of("id", "fullName", "email", "role", "createdAt");
@@ -180,6 +181,8 @@ public class UserService {
 
         user.setPasswordHash(passwordEncoder.encode(newPassword));
         userRepository.save(user);
+        // Đổi mật khẩu thì thu hồi mọi phiên, kể cả thiết bị đang dùng (đăng nhập lại khi mã truy cập hết hạn).
+        authService.logoutAllDevices(email);
     }
 
     /**

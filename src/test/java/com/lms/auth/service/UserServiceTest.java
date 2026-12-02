@@ -68,6 +68,9 @@ class UserServiceTest {
     @Mock
     private AccountLockRegistry accountLockRegistry;
 
+    @Mock
+    private AuthService authService;
+
     @InjectMocks
     private UserService userService;
 
@@ -99,6 +102,7 @@ class UserServiceTest {
         verify(passwordEncoder, times(1)).encode(newPassword);
         verify(userRepository, times(1)).save(user);
         assertEquals(hashedNewPassword, user.getPasswordHash());
+        verify(authService).logoutAllDevices(email);
     }
 
     @Test

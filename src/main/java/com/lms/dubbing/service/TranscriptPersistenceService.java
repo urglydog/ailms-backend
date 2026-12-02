@@ -9,6 +9,9 @@ import com.lms.dubbing.entity.TranscriptSegment;
 import com.lms.dubbing.repository.TranscriptRepository;
 import com.lms.dubbing.repository.TranscriptSegmentRepository;
 import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
+import java.util.stream.Collectors;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -69,11 +72,19 @@ public class TranscriptPersistenceService {
         appendSegments(transcript, segments);
     }
 
+    /**
+     * Ghi theo khoá (transcript, seq): câu đã có thì cập nhật, chưa có thì thêm. Bản ghi của một ngôn ngữ có
+     * thể đã tồn tại (sinh học liệu dịch trước, hoặc đoạn được chạy lại) — chèn mới sẽ vi phạm
+     * {@code uk_segment_transcript_seq} và làm hỏng job lồng tiếng sau khi đã tốn phí giọng đọc.
+     */
     private void appendSegments(Transcript transcript, List<SegmentDto> segments) {
         Transcript saved = transcriptRepository.save(transcript);
-        StringBuilder appendedText = new StringBuilder();
+        Map<Integer, TranscriptSegment> bySeq = new TreeMap<>();
+        transcriptSegmentRepository.findByTranscript_IdOrderBySeqAsc(saved.getId())
+                .forEach(existing -> bySeq.put(existing.getSeq(), existing));
+
         for (SegmentDto dto : segments) {
-            TranscriptSegment segment = new TranscriptSegment();
+            TranscriptSegment segment = bySeq.computeIfAbsent(dto.seq(), seq -> new TranscriptSegment());
             segment.setTranscript(saved);
             segment.setSeq(dto.seq());
             segment.setStartSec(dto.startSec());
@@ -84,9 +95,8 @@ public class TranscriptPersistenceService {
                 segment.setWasSummarized(dto.wasSummarized());
             }
             transcriptSegmentRepository.save(segment);
-            appendedText.append(dto.text()).append(' ');
         }
-        saved.setFullText((saved.getFullText() == null ? "" : saved.getFullText() + " ") + appendedText.toString().trim());
+        saved.setFullText(bySeq.values().stream().map(TranscriptSegment::getText).collect(Collectors.joining(" ")).trim());
         transcriptRepository.save(saved);
     }
 }

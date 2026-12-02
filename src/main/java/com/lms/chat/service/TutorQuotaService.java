@@ -1,6 +1,7 @@
 package com.lms.chat.service;
 
 import com.lms.common.exception.QuotaExceededException;
+import com.lms.common.service.SystemConfigService;
 import java.time.Duration;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -20,6 +21,7 @@ public class TutorQuotaService {
     private static final String QUOTA_PREFIX = "tutor_quota:";
 
     private final StringRedisTemplate redisTemplate;
+    private final SystemConfigService systemConfigService;
 
     @Value("${lms.quota.tutor-msg-per-day}")
     private long msgPerDay;
@@ -32,8 +34,9 @@ public class TutorQuotaService {
         if (current != null && current == 1L) {
             redisTemplate.expire(key, secondsUntilMidnight());
         }
-        if (current != null && current > msgPerDay) {
-            throw new QuotaExceededException("tin nhắn hỏi Gia sư AI/ngày", msgPerDay);
+        long limit = systemConfigService.getInt("QUOTA_TUTOR", (int) msgPerDay);
+        if (current != null && current > limit) {
+            throw new QuotaExceededException("tin nhắn hỏi Gia sư AI/ngày", limit);
         }
     }
 

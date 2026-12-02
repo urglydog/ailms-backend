@@ -90,7 +90,7 @@ public interface AiUsageLogRepository extends JpaRepository<AiUsageLog, Long> {
 
     /** Danh sách user duy nhất có hoạt động AI trong N ngày gần nhất — chỉ những user này mới
      * cần quét tín hiệu, tránh duyệt toàn bộ bảng `users`. */
-    @Query("SELECT DISTINCT l.userId FROM AiUsageLog l WHERE l.createdAt >= :since")
+    @Query("SELECT DISTINCT l.userId FROM AiUsageLog l WHERE l.createdAt >= :since AND l.userId IS NOT NULL")
     List<Long> findDistinctActiveUserIdsSince(java.time.LocalDateTime since);
 
     /** Auto-ban tín hiệu 3 (27/09/2026) — tổng token tiêu thụ của 1 user trong khoảng thời gian

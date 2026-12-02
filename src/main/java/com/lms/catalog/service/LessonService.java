@@ -201,7 +201,9 @@ public class LessonService {
         }
 
         lesson.setVideoSource("YOUTUBE");
-        lesson.setVideoUrl(req.url());
+        // Không lưu chuỗi người nhập: AI worker tải video theo đúng videoUrl, nên chỉ lưu địa chỉ chuẩn
+        // dựng từ mã video để chuỗi nhập vào không thể trỏ worker tới máy chủ khác (SSRF).
+        lesson.setVideoUrl("https://www.youtube.com/watch?v=" + videoId);
         lesson.setYoutubeId(videoId);
         lesson.setDurationSec(durationSec);
         lesson.setStatus("READY");
