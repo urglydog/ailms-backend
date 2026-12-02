@@ -29,7 +29,9 @@ public class QuizAttemptDto {
             Integer durationMinutes,
             LocalDateTime startedAt,
             /** Số vi phạm đã ghi nhận của lượt thi này — để FE hiển thị đúng khi học viên thoát ra rồi vào làm tiếp (trước đây luôn hiện 0 cho tới vi phạm kế tiếp). */
-            Integer violationCount
+            Integer violationCount,
+            /** Số giây còn lại theo đồng hồ máy chủ (null = không giới hạn giờ). Client đếm ngược theo số này để không phụ thuộc giờ hay múi giờ của máy thí sinh. */
+            Integer remainingSeconds
     ) {}
 
 
@@ -58,7 +60,9 @@ public class QuizAttemptDto {
             List<AnswerDetailDto> details,
             Boolean isArchived,
             String aiRiskLevel,
-            String aiRiskExplanation
+            String aiRiskExplanation,
+            /** true khi bài nộp sau hạn làm bài: lượt thi được đóng và không tính điểm. */
+            Boolean timedOut
     ) {}
 
     /** UC-ANTICHEAT — request FE gửi khi bắt được 1 vi phạm (tab-switch, copy/paste, DevTools,

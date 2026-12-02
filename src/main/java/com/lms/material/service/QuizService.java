@@ -22,6 +22,7 @@ import org.springframework.web.multipart.MultipartFile;
 import java.io.IOException;
 import java.io.InputStream;
 import java.math.BigDecimal;
+import java.time.Duration;
 import java.time.LocalDateTime;
 import java.util.*;
 import java.util.stream.Collectors;
@@ -535,7 +536,8 @@ public class QuizService {
                     quiz.getMaxViolations(),
                     quiz.getDurationMinutes(),
                     ongoingAttempt.getCreatedAt(),
-                    ongoingAttempt.getViolationCount()
+                    ongoingAttempt.getViolationCount(),
+                    remainingSeconds(quiz, ongoingAttempt)
             );
         }
 
@@ -595,8 +597,27 @@ public class QuizService {
                 quiz.getMaxViolations(),
                 quiz.getDurationMinutes(),
                 attempt.getCreatedAt(),
-                attempt.getViolationCount()
+                attempt.getViolationCount(),
+                remainingSeconds(quiz, attempt)
         );
+    }
+
+    /** Khoảng nới sau khi hết giờ: bù thời gian truyền mạng cho lượt tự nộp ở giây cuối. */
+    private static final Duration SUBMIT_GRACE = Duration.ofMinutes(2);
+
+    /** Số giây còn lại của lượt thi theo đồng hồ máy chủ; null nếu bài không giới hạn giờ. */
+    private static Integer remainingSeconds(Quiz quiz, QuizAttempt attempt) {
+        Integer minutes = quiz.getDurationMinutes();
+        if (minutes == null) return null;
+        if (attempt.getCreatedAt() == null) return minutes * 60; // lượt vừa tạo, chưa có mốc
+        long left = Duration.between(LocalDateTime.now(), attempt.getCreatedAt().plusMinutes(minutes)).getSeconds();
+        return (int) Math.max(0, left);
+    }
+
+    private static boolean isPastDeadline(QuizAttempt attempt) {
+        Integer minutes = attempt.getQuiz().getDurationMinutes();
+        return minutes != null && minutes > 0 && attempt.getCreatedAt() != null
+                && LocalDateTime.now().isAfter(attempt.getCreatedAt().plusMinutes(minutes).plus(SUBMIT_GRACE));
     }
 
 
@@ -628,6 +649,19 @@ public class QuizService {
             }
         }
         
+        // Máy chủ tự kiểm hạn giờ, không tin đồng hồ trình duyệt. Nộp muộn: đóng lượt thi với 0 điểm
+        // (cùng cách startAttempt xử lý lượt dở dang đã hết giờ), không chấm các đáp án gửi kèm.
+        if (isPastDeadline(attempt)) {
+            attempt.setStatus("COMPLETED");
+            attempt.setSubmittedAt(LocalDateTime.now());
+            attempt.setScore(BigDecimal.ZERO);
+            attempt.setCorrectCount(0);
+            quizAttemptRepository.save(attempt);
+            log.info("Bài thi nộp quá hạn, không tính điểm: attemptId={}", attemptId);
+            return new QuizAttemptDto.SubmitRes(attemptId, BigDecimal.ZERO, 0, attempt.getTotalQuestions(), List.of(),
+                    isArchived, null, null, true);
+        }
+
         List<QuizAnswer> answers = quizAnswerRepository.findByQuizAttempt_Id(attemptId);
         int correctCount = 0;
         
@@ -730,7 +764,7 @@ public class QuizService {
         }
 
         return new QuizAttemptDto.SubmitRes(attemptId, score, correctCount, attempt.getTotalQuestions(), details, isArchived,
-                attempt.getAiRiskLevel(), attempt.getAiRiskExplanation());
+                attempt.getAiRiskLevel(), attempt.getAiRiskExplanation(), false);
     }
 
     /** Nhãn tiếng Việt cho từng loại vi phạm — CHỈ dùng để build prompt gửi Gemini ở
@@ -1005,7 +1039,7 @@ public class QuizService {
         }
         
         return new QuizAttemptDto.SubmitRes(attemptId, attempt.getScore(), attempt.getCorrectCount(), attempt.getTotalQuestions(), details,
-                Boolean.TRUE.equals(attempt.getQuiz().getIsDeleted()), attempt.getAiRiskLevel(), attempt.getAiRiskExplanation());
+                Boolean.TRUE.equals(attempt.getQuiz().getIsDeleted()), attempt.getAiRiskLevel(), attempt.getAiRiskExplanation(), false);
     }
 
 
