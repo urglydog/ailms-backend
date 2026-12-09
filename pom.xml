@@ -7,7 +7,7 @@
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>3.4.1</version>
+        <version>3.5.16</version>
         <relativePath/>
     </parent>
 
@@ -21,6 +21,13 @@
         <!-- Java 17 theo đặc tả dự án: record DTO, pattern matching -->
         <java.version>17</java.version>
         <shedlock.version>6.3.1</shedlock.version>
+        <!-- Vá lỗ hổng (09/12/2026): nâng PATCH trong cùng nhánh so với bản Spring Boot 3.5.16 quản lý. Có thể gỡ từng dòng
+             khi Boot tự cập nhật lên bản ≥ các số này. -->
+        <tomcat.version>10.1.59</tomcat.version>
+        <netty.version>4.1.137.Final</netty.version>
+        <jackson-bom.version>2.21.7</jackson-bom.version>
+        <commons-lang3.version>3.18.0</commons-lang3.version>
+        <log4j2.version>2.25.5</log4j2.version>
     </properties>
 
     <dependencies>
@@ -137,7 +144,7 @@
         <dependency>
             <groupId>org.apache.tika</groupId>
             <artifactId>tika-core</artifactId>
-            <version>2.9.2</version>
+            <version>3.2.3</version>
         </dependency>
 
         <!-- ── Task 4: Import CSV hàng loạt cho Quiz/Flashcard phía giảng viên ── -->
