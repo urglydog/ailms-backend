@@ -156,6 +156,15 @@ public class InternalMaterialService {
         MaterialGeneration generation = materialGenerationRepository.findById(generationId)
                 .orElseThrow(() -> new ResourceNotFoundException("MaterialGeneration", generationId));
 
+        // Lớp kiểm cuối ở BE (ai-worker đã lọc ở material_validation): chỉ nhận câu có nội dung, có ít nhất 2 lựa chọn và
+        // đáp án đúng KHỚP CHÍNH XÁC một lựa chọn. Trước đây câu không khớp vẫn được lưu thành câu "không có đáp án đúng"
+        // — học viên không thể trả lời đúng câu đó.
+        List<QuizDto> validQuizzes = req.quizzes() == null ? List.of() : req.quizzes().stream()
+                .filter(d -> d != null && d.content() != null && !d.content().isBlank()
+                        && d.options() != null && d.options().size() >= 2
+                        && d.correct_answer() != null && d.options().contains(d.correct_answer()))
+                .toList();
+
         if ("COMPLETED".equals(req.outcome())) {
             generation.setStatus(GenStatus.COMPLETED);
 
@@ -182,10 +191,13 @@ public class InternalMaterialService {
                     fc.setBackText(dto.back_text());
                     flashcardRepository.save(fc);
                 }
+            } else if (generation.getMaterialType() == MaterialType.QUIZ && req.quizzes() != null && validQuizzes.isEmpty()) {
+                generation.setStatus(GenStatus.FAILED);
+                generation.setErrorMessage("Hệ thống chưa tạo được bộ câu hỏi đạt yêu cầu từ nội dung này. Bạn vui lòng thử tạo lại sau ít phút.");
             } else if (generation.getMaterialType() == MaterialType.QUIZ && req.quizzes() != null) {
                 Quiz quiz = new Quiz();
                 quiz.setMaterialGeneration(generation);
-                quiz.setQuestionCount(req.quizzes().size());
+                quiz.setQuestionCount(validQuizzes.size());
                 // BUG THẬT (12/10/2026, user báo cáo) — trước đây CHỈ scope CUSTOM_LESSONS mới
                 // được gán LECTURE_QUIZ, còn lại (KHÓA HỌC/CHƯƠNG — trường hợp phổ biến nhất) mặc
                 // định OFFICIAL_EXAM, khiến quiz TỰ SINH của chính học viên hiện nhầm nhãn "Bài thi
@@ -203,7 +215,7 @@ public class InternalMaterialService {
                 quiz = quizRepository.save(quiz);
 
                 int order = 1;
-                for (QuizDto dto : req.quizzes()) {
+                for (QuizDto dto : validQuizzes) {
                     QuizQuestion q = new QuizQuestion();
                     q.setQuiz(quiz);
                     q.setContent(dto.content());
