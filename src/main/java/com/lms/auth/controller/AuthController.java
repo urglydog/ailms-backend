@@ -40,6 +40,13 @@ public class AuthController {
         return authService.login(req);
     }
 
+    /** Bước đăng nhập thứ hai cho tài khoản bật xác thực hai bước (TOTP) — xem {@code MfaService}. */
+    @PostMapping("/mfa/verify")
+    @ResponseStatus(HttpStatus.OK)
+    public TokenRes verifyMfa(@Valid @RequestBody MfaVerifyReq req) {
+        return authService.verifyMfaLogin(req);
+    }
+
     @PostMapping("/refresh")
     @ResponseStatus(HttpStatus.OK)
     public TokenRes refreshToken(@Valid @RequestBody RefreshTokenReq req) {

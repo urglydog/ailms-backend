@@ -28,6 +28,21 @@ public class AuthRequestDto {
             String password
     ) {}
 
+    public record MfaVerifyReq(
+            @NotBlank(message = "Phiên xác thực không được để trống")
+            String mfaToken,
+
+            @NotBlank(message = "Mã xác thực không được để trống")
+            @Size(max = 32, message = "Mã xác thực quá dài")
+            String code
+    ) {}
+
+    public record MfaCodeReq(
+            @NotBlank(message = "Mã xác thực không được để trống")
+            @Size(max = 32, message = "Mã xác thực quá dài")
+            String code
+    ) {}
+
     public record VerifyOtpReq(
             @NotBlank(message = "Email không được để trống")
             @Email(message = "Email không hợp lệ")

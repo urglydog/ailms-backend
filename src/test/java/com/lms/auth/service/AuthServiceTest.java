@@ -66,6 +66,12 @@ class AuthServiceTest {
     private LoginAuditService loginAuditService;
 
     @Mock
+    private MfaService mfaService;
+
+    @Mock
+    private jakarta.servlet.http.HttpServletRequest request;
+
+    @Mock
     @SuppressWarnings("rawtypes")
     private org.springframework.data.redis.core.HashOperations hashOperations;
 
@@ -522,5 +528,61 @@ class AuthServiceTest {
     void tokenId_isStableSha256Hex_andDiffersFromRawToken() {
         String id = AuthService.tokenId("abc");
         assertEquals("ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad", id);
+    }
+
+    @Test
+    void loginWithGoogle_mfaEnabled_returnsChallengeAndIssuesNoTokens() throws GeneralSecurityException, IOException {
+        GoogleIdToken.Payload payload = mock(GoogleIdToken.Payload.class);
+        when(payload.getEmail()).thenReturn("gv@x.com");
+        when(googleOAuthProvider.verifyToken("tok")).thenReturn(payload);
+        User existing = new User();
+        existing.setEmail("gv@x.com");
+        existing.setRole(Role.INSTRUCTOR);
+        existing.setAuthProvider("GOOGLE");
+        when(userRepository.findByEmail("gv@x.com")).thenReturn(Optional.of(existing));
+        when(mfaService.isEnabled("gv@x.com")).thenReturn(true);
+        when(mfaService.startLoginChallenge("gv@x.com")).thenReturn("challenge-123");
+
+        TokenRes res = authService.loginWithGoogle("tok");
+
+        assertEquals(Boolean.TRUE, res.mfaRequired());
+        assertEquals("challenge-123", res.mfaToken());
+        assertNull(res.accessToken());
+        assertNull(res.refreshToken());
+        verify(jwtTokenProvider, never()).generateAccessToken(any());
+    }
+
+    @Test
+    void verifyMfaLogin_validCode_issuesTokens() {
+        lenient().when(request.getRemoteAddr()).thenReturn("127.0.0.1");
+        User user = new User();
+        user.setEmail("gv@x.com");
+        user.setRole(Role.INSTRUCTOR);
+        user.setIsActive(true);
+        when(mfaService.completeLoginChallenge("c1", "123456")).thenReturn("gv@x.com");
+        when(userRepository.findByEmail("gv@x.com")).thenReturn(Optional.of(user));
+        when(redisTemplate.opsForValue()).thenReturn(valueOperations);
+        when(redisTemplate.opsForSet()).thenReturn(setOperations);
+        when(jwtTokenProvider.generateAccessToken(any())).thenReturn("access_token");
+        when(jwtTokenProvider.generateRefreshToken(any())).thenReturn("refresh_token");
+
+        TokenRes res = authService.verifyMfaLogin(new com.lms.auth.dto.AuthRequestDto.MfaVerifyReq("c1", "123456"));
+
+        assertEquals("access_token", res.accessToken());
+        assertNull(res.mfaRequired());
+        verify(loginAuditService).record(eq("gv@x.com"), eq(true), eq("MFA_OK"), any(), any());
+    }
+
+    @Test
+    void verifyMfaLogin_wrongCode_propagatesAndIssuesNothing() {
+        lenient().when(request.getRemoteAddr()).thenReturn("127.0.0.1");
+        when(mfaService.completeLoginChallenge("c1", "000000"))
+                .thenThrow(new BusinessRuleViolationException("Mã xác thực chưa đúng."));
+
+        assertThrows(BusinessRuleViolationException.class,
+                () -> authService.verifyMfaLogin(new com.lms.auth.dto.AuthRequestDto.MfaVerifyReq("c1", "000000")));
+
+        verify(jwtTokenProvider, never()).generateAccessToken(any());
+        verify(loginAuditService).record(eq("(mfa)"), eq(false), eq("MFA_BAD_CODE"), any(), any());
     }
 }

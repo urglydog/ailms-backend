@@ -54,6 +54,7 @@ public class AuthService {
     private final HttpServletRequest request;
     private final ObjectMapper objectMapper;
     private final LoginAuditService loginAuditService;
+    private final MfaService mfaService;
 
     @Value("${google.oauth.mobile-redirect-uri}")
     private String googleMobileRedirectUri;
@@ -172,7 +173,7 @@ public class AuthService {
             redisTemplate.delete(failKey);
             loginAuditService.record(emailKey, true, "OK", ip, ua);
 
-            return generateTokens(authentication);
+            return issueTokensOrMfaChallenge(authentication);
 
         } catch (BadCredentialsException ex) {
             // Tăng số lần fail
@@ -190,6 +191,39 @@ public class AuthService {
             }
             throw new BusinessRuleViolationException("Email hoặc mật khẩu không chính xác. Bạn còn " + (5 - currentFails) + " lần thử.");
         }
+    }
+
+    /**
+     * Cổng chung cho MỌI đường cấp token sau khi đã chứng minh danh tính bằng yếu tố thứ nhất (mật khẩu, Google, OTP đặt lại
+     * mật khẩu): tài khoản đã bật xác thực hai bước thì chưa cấp token mà trả mã tạm để người dùng nhập mã 6 số.
+     */
+    private TokenRes issueTokensOrMfaChallenge(Authentication authentication) {
+        CustomUserDetails details = (CustomUserDetails) authentication.getPrincipal();
+        if (mfaService.isEnabled(details.getEmail())) {
+            return TokenRes.mfaChallenge(mfaService.startLoginChallenge(details.getEmail()));
+        }
+        return generateTokens(authentication);
+    }
+
+    /** Bước đăng nhập thứ hai: mã tạm + mã 6 số (hoặc mã khôi phục) → token thật. */
+    public TokenRes verifyMfaLogin(com.lms.auth.dto.AuthRequestDto.MfaVerifyReq req) {
+        String ip = extractClientIp();
+        String ua = request.getHeader("User-Agent");
+        String email;
+        try {
+            email = mfaService.completeLoginChallenge(req.mfaToken(), req.code());
+        } catch (BusinessRuleViolationException | LockedException ex) {
+            loginAuditService.record("(mfa)", false, ex instanceof LockedException ? "MFA_LOCKED" : "MFA_BAD_CODE", ip, ua);
+            throw ex;
+        }
+        User user = userRepository.findByEmail(email).orElseThrow(() -> new ResourceNotFoundException("User", email));
+        if (Boolean.FALSE.equals(user.getIsActive())) {
+            throw new BusinessRuleViolationException("Tài khoản của bạn hiện đang bị khóa. Vui lòng liên hệ bộ phận hỗ trợ.");
+        }
+        loginAuditService.record(email.toLowerCase(java.util.Locale.ROOT), true, "MFA_OK", ip, ua);
+        Authentication authentication = new UsernamePasswordAuthenticationToken(
+                new CustomUserDetails(user), null, new CustomUserDetails(user).getAuthorities());
+        return generateTokens(authentication);
     }
 
     private TokenRes generateTokens(Authentication authentication) {
@@ -457,7 +491,7 @@ public class AuthService {
         Authentication authentication = new UsernamePasswordAuthenticationToken(
                 new CustomUserDetails(user), null, new CustomUserDetails(user).getAuthorities());
 
-        return generateTokens(authentication);
+        return issueTokensOrMfaChallenge(authentication);
     }
 
     /** Tài khoản Google không có mật khẩu (BR-AUTH-01) — mọi luồng đặt lại mật khẩu (OTP, link Admin)
@@ -560,7 +594,7 @@ public class AuthService {
         Authentication authentication = new UsernamePasswordAuthenticationToken(
                 new CustomUserDetails(user), null, new CustomUserDetails(user).getAuthorities());
 
-        return generateTokens(authentication);
+        return issueTokensOrMfaChallenge(authentication);
     }
 
     /**

@@ -101,4 +101,18 @@ public class User extends BaseEntity {
 
     @Column(name = "spam_flag_reason", length = 500)
     private String spamFlagReason;
+
+    /** Xác thực hai bước TOTP (V181) — chỉ Giảng viên/Quản trị được bật; khóa lưu dạng mã hóa, xem {@code TotpService}. */
+    @Column(name = "totp_enabled", nullable = false)
+    private Boolean totpEnabled = false;
+
+    @Column(name = "totp_secret_enc", length = 255)
+    private String totpSecretEnc;
+
+    /** Băm SHA-256 các mã khôi phục còn lại, ngăn cách bằng dấu phẩy. */
+    @Column(name = "totp_recovery_hashes", length = 1000)
+    private String totpRecoveryHashes;
+
+    @Column(name = "totp_enabled_at")
+    private java.time.LocalDateTime totpEnabledAt;
 }
