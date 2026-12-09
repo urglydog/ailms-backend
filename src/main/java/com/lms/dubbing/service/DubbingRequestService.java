@@ -1,5 +1,6 @@
 package com.lms.dubbing.service;
 
+import com.lms.common.util.SafeErrors;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.lms.auth.entity.User;
@@ -272,7 +273,7 @@ public class DubbingRequestService {
                     aiWorkerConfig.getBaseUrl() + "/admin/dubbing-jobs/" + jobId + "/cancel", entity, Void.class);
         } catch (RestClientException e) {
             log.warn("Khong bao duoc AI Worker dung task {} cho job {} (khong anh huong ket qua huy o DB): {}",
-                    celeryTaskId, jobId, e.getMessage());
+                    celeryTaskId, jobId, SafeErrors.scrub(e));
         }
     }
 

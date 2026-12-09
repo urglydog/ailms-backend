@@ -1,5 +1,6 @@
 package com.lms.chat.service;
 
+import com.lms.common.util.SafeErrors;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.lms.catalog.entity.Course;
@@ -161,7 +162,7 @@ public class TutorInsightService {
             row.setStatus(CourseTutorInsight.READY);
             row.setGeneratedAt(LocalDateTime.now());
         } catch (Exception exc) {
-            log.warn("Sinh tóm tắt Insight AI thất bại cho khoá {}: {}", row.getCourseId(), exc.getMessage());
+            log.warn("Sinh tóm tắt Insight AI thất bại cho khoá {}: {}", row.getCourseId(), SafeErrors.scrub(exc));
             row.setStatus(CourseTutorInsight.FAILED);
         }
         insightRepository.save(row);

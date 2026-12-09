@@ -1,5 +1,6 @@
 package com.lms.payment.service;
 
+import com.lms.common.util.SafeErrors;
 import net.javacrumbs.shedlock.spring.annotation.SchedulerLock;
 import com.lms.auth.repository.UserRepository;
 import com.lms.catalog.repository.CourseRepository;
@@ -44,7 +45,7 @@ public class RefundRateFlagJob {
                 log.info("Đã cảnh báo {} khóa có tỷ lệ hoàn tiền cao", flagged);
             }
         } catch (RuntimeException e) {
-            log.warn("Quét tỷ lệ hoàn tiền lỗi: {}", e.getMessage());
+            log.warn("Quét tỷ lệ hoàn tiền lỗi: {}", SafeErrors.scrub(e));
         }
     }
 

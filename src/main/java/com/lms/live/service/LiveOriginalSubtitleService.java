@@ -1,5 +1,6 @@
 package com.lms.live.service;
 
+import com.lms.common.util.SafeErrors;
 import com.lms.auth.entity.User;
 import com.lms.common.config.AiWorkerConfig;
 import com.lms.common.config.LiveKitConfig;
@@ -132,7 +133,7 @@ public class LiveOriginalSubtitleService {
                     entity, Void.class);
         } catch (RestClientException e) {
             throw new ExternalServiceException(
-                    "Không mở được luồng phụ đề gốc, thử lại sau ít phút: " + e.getMessage());
+                    "Không mở được luồng phụ đề gốc. " + SafeErrors.forClient(e));
         }
     }
 
@@ -147,7 +148,7 @@ public class LiveOriginalSubtitleService {
                     entity, Void.class);
         } catch (RestClientException e) {
             log.warn("Khong bao duoc AI Worker dung Transcription Agent cho session {} (khong anh huong trang thai DB): {}",
-                    sessionId, e.getMessage());
+                    sessionId, SafeErrors.scrub(e));
         }
     }
 

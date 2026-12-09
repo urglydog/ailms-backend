@@ -1,5 +1,6 @@
 package com.lms.communication.service;
 
+import com.lms.common.util.SafeErrors;
 import com.lms.auth.entity.User;
 import com.lms.auth.repository.UserRepository;
 import com.lms.catalog.entity.Lesson;
@@ -170,7 +171,7 @@ public class AssignmentService {
             try (InputStream in = file.getInputStream()) {
                 url = storageService.upload(key, in, file.getSize(), file.getContentType());
             } catch (IOException e) {
-                throw new InvalidRequestException("Không tải được file nộp bài: " + e.getMessage());
+                throw new InvalidRequestException("Không tải được file nộp bài. " + SafeErrors.forClient(e));
             }
             submission.setFileUrl(url);
             submission.setFileName(originalName);

@@ -1,5 +1,6 @@
 package com.lms.auth.service;
 
+import com.lms.common.util.SafeErrors;
 import com.google.api.client.googleapis.auth.oauth2.GoogleIdToken;
 import com.lms.auth.dto.AuthRequestDto.*;
 import com.lms.auth.dto.AuthResponseDto.*;
@@ -179,7 +180,7 @@ public class AuthService {
             redisTemplate.opsForHash().put(USER_SESSIONS_PREFIX + email, refreshToken, objectMapper.writeValueAsString(meta));
             redisTemplate.expire(USER_SESSIONS_PREFIX + email, Duration.ofDays(7));
         } catch (Exception e) {
-            log.warn("Không thể ghi session metadata cho {}: {}", email, e.getMessage());
+            log.warn("Không thể ghi session metadata cho {}: {}", email, SafeErrors.scrub(e));
         }
     }
 
@@ -271,7 +272,7 @@ public class AuthService {
                 java.util.Map<String, String> meta = objectMapper.readValue((String) value, java.util.Map.class);
                 result.add(meta);
             } catch (Exception e) {
-                log.warn("Bỏ qua session metadata hỏng cho {}: {}", email, e.getMessage());
+                log.warn("Bỏ qua session metadata hỏng cho {}: {}", email, SafeErrors.scrub(e));
             }
         }
         result.sort((a, b) -> b.getOrDefault("lastActiveAt", "").compareTo(a.getOrDefault("lastActiveAt", "")));

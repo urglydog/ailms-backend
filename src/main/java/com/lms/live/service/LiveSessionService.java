@@ -1,5 +1,6 @@
 package com.lms.live.service;
 
+import com.lms.common.util.SafeErrors;
 import com.lms.auth.entity.User;
 import com.lms.auth.repository.UserRepository;
 import com.lms.catalog.entity.Course;
@@ -178,7 +179,7 @@ public class LiveSessionService {
             roomServiceClient.deleteRoom(roomName).execute();
         } catch (Exception e) {
             log.warn("Khong dong duoc phong LiveKit {} (khong anh huong trang thai DB): {}",
-                    roomName, e.getMessage());
+                    roomName, SafeErrors.scrub(e));
         }
     }
 
@@ -207,7 +208,7 @@ public class LiveSessionService {
         try (InputStream sniff = file.getInputStream()) {
             detectedMime = tika.detect(sniff);
         } catch (IOException e) {
-            throw new InvalidRequestException("Không đọc được file ảnh: " + e.getMessage());
+            throw new InvalidRequestException("Không đọc được file ảnh. " + SafeErrors.forClient(e));
         }
         String extension = switch (detectedMime) {
             case "image/jpeg" -> "jpg";
@@ -221,7 +222,7 @@ public class LiveSessionService {
         try (InputStream in = file.getInputStream()) {
             url = storageService.upload(key, in, file.getSize(), detectedMime);
         } catch (IOException e) {
-            throw new InvalidRequestException("Không tải được ảnh lên kho lưu trữ: " + e.getMessage());
+            throw new InvalidRequestException("Không tải được ảnh lên kho lưu trữ. " + SafeErrors.forClient(e));
         }
 
         session.setThumbnailUrl(url);

@@ -1,5 +1,6 @@
 package com.lms.common.service;
 
+import com.lms.common.util.SafeErrors;
 import com.lms.common.entity.SystemConfig;
 import com.lms.common.repository.SystemConfigRepository;
 import com.lms.finance.FinanceConfigKeys;
@@ -106,7 +107,7 @@ public class SystemConfigService {
             return snapshot().get(key);
         } catch (RuntimeException e) {
             // DB lỗi tạm: dùng bản cache cũ (nếu có), không làm vỡ luồng gọi.
-            log.warn("Không đọc được system_configs ({}), dùng cache cũ/mặc định", e.getMessage());
+            log.warn("Không đọc được system_configs ({}), dùng cache cũ/mặc định", SafeErrors.scrub(e));
             return cache.get(key);
         }
     }

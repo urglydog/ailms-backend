@@ -1,5 +1,6 @@
 package com.lms.common.storage;
 
+import com.lms.common.util.SafeErrors;
 import java.io.InputStream;
 import lombok.RequiredArgsConstructor;
 import org.slf4j.Logger;
@@ -38,7 +39,7 @@ public class B2StorageService implements StorageService {
                     .key(key)
                     .build());
         } catch (Exception e) {
-            log.warn("Khong the xoa object '{}' tren B2: {}", key, e.getMessage());
+            log.warn("Khong the xoa object '{}' tren B2: {}", key, SafeErrors.scrub(e));
         }
     }
 }

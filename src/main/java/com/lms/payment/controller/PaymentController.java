@@ -1,5 +1,6 @@
 package com.lms.payment.controller;
 
+import com.lms.common.util.SafeErrors;
 import com.lms.payment.dto.PaymentDto;
 import com.lms.payment.service.PaymentService;
 import jakarta.validation.Valid;
@@ -89,14 +90,17 @@ public class PaymentController {
             String txnRef = String.valueOf(data.getOrderCode());
             String gatewayTxnNo = String.valueOf(data.getPaymentLinkId());
             
-            // Theo tài liệu PayOS, khi data hợp lệ thì giao dịch thường đã thanh toán thành công,
-            // nhưng ta cũng có thể check data.getCode() nếu có (tuỳ version SDK).
-            // Mặc định gọi true vì verifyPaymentWebhookData đã lọc hợp lệ.
-            paymentService.processIpn(txnRef, gatewayTxnNo, true);
+            // Chữ ký đã được verify ở trên, nhưng webhook còn mang cả giao dịch THẤT BẠI (code != "00") và số tiền thực thu:
+            // chỉ ghi nhận thanh toán khi code = "00" và số tiền khớp đơn (đối chiếu trong processIpn).
+            if (!"00".equals(data.getCode())) {
+                log.info("Webhook PayOS {} có code={} (không thành công) — không ghi nhận thanh toán", txnRef, data.getCode());
+                return ResponseEntity.ok(java.util.Map.of("success", true));
+            }
+            paymentService.processIpn(txnRef, gatewayTxnNo, true, data.getAmount());
             
             return ResponseEntity.ok(java.util.Map.of("success", true));
         } catch (com.lms.common.exception.ResourceNotFoundException e) {
-            log.warn("Webhook test từ PayOS hoặc giao dịch không tồn tại: {}", e.getMessage());
+            log.warn("Webhook test từ PayOS hoặc giao dịch không tồn tại: {}", SafeErrors.scrub(e));
             // Trả về 200 OK để PayOS lưu được Webhook URL (bỏ qua lỗi không tìm thấy đơn hàng test)
             return ResponseEntity.ok(java.util.Map.of("success", true, "message", "Test webhook OK"));
         } catch (Exception e) {

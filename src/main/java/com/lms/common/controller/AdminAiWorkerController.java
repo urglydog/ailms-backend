@@ -1,5 +1,6 @@
 package com.lms.common.controller;
 
+import com.lms.common.util.SafeErrors;
 import com.lms.common.config.AiWorkerConfig;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -39,7 +40,7 @@ public class AdminAiWorkerController {
                     aiWorkerConfig.getBaseUrl() + "/health", Object.class);
             return ResponseEntity.status(res.getStatusCode()).body(res.getBody());
         } catch (Exception e) {
-            log.error("AI Worker health check failed: {}", e.getMessage());
+            log.error("AI Worker health check failed: {}", SafeErrors.scrub(e));
             return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE)
                     .body(Map.of("error", "AI Worker hiện không kết nối được."));
         }
@@ -57,7 +58,7 @@ public class AdminAiWorkerController {
                     HttpMethod.GET, entity, Object.class);
             return ResponseEntity.status(res.getStatusCode()).body(res.getBody());
         } catch (Exception e) {
-            log.error("AI Worker queue-stats failed: {}", e.getMessage());
+            log.error("AI Worker queue-stats failed: {}", SafeErrors.scrub(e));
             return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE)
                     .body(Map.of("error", "AI Worker hiện không kết nối được."));
         }

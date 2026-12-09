@@ -1,5 +1,6 @@
 package com.lms.finance.service;
 
+import com.lms.common.util.SafeErrors;
 import net.javacrumbs.shedlock.spring.annotation.SchedulerLock;
 import com.lms.auth.repository.UserRepository;
 import com.lms.common.enums.Role;
@@ -43,7 +44,7 @@ public class FinanceMaintenanceJob {
                 log.info("Đã hủy {} yêu cầu rút tiền quá hạn xác nhận email", n);
             }
         } catch (RuntimeException e) {
-            log.error("Lỗi khi hủy yêu cầu rút quá hạn: {}", e.getMessage());
+            log.error("Lỗi khi hủy yêu cầu rút quá hạn: {}", SafeErrors.scrub(e));
         }
     }
 
@@ -59,7 +60,7 @@ public class FinanceMaintenanceJob {
                         "/admin/transactions/payouts"));
             }
         } catch (RuntimeException e) {
-            log.error("Lỗi đối soát sổ cái: {}", e.getMessage());
+            log.error("Lỗi đối soát sổ cái: {}", SafeErrors.scrub(e));
         }
     }
 

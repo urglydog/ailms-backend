@@ -1,5 +1,6 @@
 package com.lms.common.ratelimit;
 
+import com.lms.common.util.SafeErrors;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -53,7 +54,7 @@ public class RateLimitFilter extends OncePerRequestFilter {
         try {
             retryAfter = limiter.hit(bucket, clientIp(request), limit);
         } catch (RuntimeException e) {
-            log.warn("Rate limit skipped, Redis error: {}", e.getMessage());
+            log.warn("Rate limit skipped, Redis error: {}", SafeErrors.scrub(e));
             retryAfter = 0;
         }
         if (retryAfter > 0) {

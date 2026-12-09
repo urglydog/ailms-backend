@@ -1,5 +1,6 @@
 package com.lms.auth.service;
 
+import com.lms.common.util.SafeErrors;
 import jakarta.mail.internet.MimeMessage;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -41,7 +42,7 @@ public class EmailService {
             mailSender.send(mimeMessage);
             log.info("Đã gửi OTP đến email: {}", toEmail);
         } catch (Exception e) {
-            log.error("Lỗi khi gửi email đến {}: {}", toEmail, e.getMessage());
+            log.error("Lỗi khi gửi email đến {}: {}", SafeErrors.maskEmail(toEmail), SafeErrors.scrub(e));
             throw new RuntimeException("Không thể gửi email OTP, vui lòng thử lại sau.");
         }
     }
@@ -88,7 +89,7 @@ public class EmailService {
             mailSender.send(mimeMessage);
             log.info("Đã gửi link đặt lại mật khẩu đến email: {}", toEmail);
         } catch (Exception e) {
-            log.error("Lỗi khi gửi link đặt lại mật khẩu đến {}: {}", toEmail, e.getMessage());
+            log.error("Lỗi khi gửi link đặt lại mật khẩu đến {}: {}", SafeErrors.maskEmail(toEmail), SafeErrors.scrub(e));
         }
     }
 
@@ -127,7 +128,7 @@ public class EmailService {
             mailSender.send(message);
             log.info("Đã gửi email báo giảm giá đến {} cho khóa học \"{}\"", toEmail, courseTitle);
         } catch (Exception e) {
-            log.error("Lỗi khi gửi email báo giảm giá đến {}: {}", toEmail, e.getMessage());
+            log.error("Lỗi khi gửi email báo giảm giá đến {}: {}", SafeErrors.maskEmail(toEmail), SafeErrors.scrub(e));
         }
     }
 
@@ -162,7 +163,7 @@ public class EmailService {
             mailSender.send(mimeMessage);
             log.info("Da gui email ket qua khieu nai den {} cho giao dich {}", toEmail, txnRef);
         } catch (Exception e) {
-            log.error("Loi khi gui email ket qua khieu nai den {}: {}", toEmail, e.getMessage());
+            log.error("Loi khi gui email ket qua khieu nai den {}: {}", SafeErrors.maskEmail(toEmail), SafeErrors.scrub(e));
         }
     }
 
@@ -204,7 +205,7 @@ public class EmailService {
             sendHtmlMail(toEmail, "Hoàn tiền thành công — giao dịch " + txnRef + " - LinguaLearn", text, html);
             log.info("Da gui email hoan tien thanh cong den {} cho giao dich {}", toEmail, txnRef);
         } catch (Exception e) {
-            log.error("Loi khi gui email hoan tien thanh cong den {}: {}", toEmail, e.getMessage());
+            log.error("Loi khi gui email hoan tien thanh cong den {}: {}", SafeErrors.maskEmail(toEmail), SafeErrors.scrub(e));
         }
     }
 
@@ -236,7 +237,7 @@ public class EmailService {
             sendHtmlMail(toEmail, "Cần cập nhật tài khoản nhận hoàn tiền — giao dịch " + txnRef + " - LinguaLearn", text, html);
             log.info("Da gui email can cap nhat tai khoan hoan tien den {} cho giao dich {}", toEmail, txnRef);
         } catch (Exception e) {
-            log.error("Loi khi gui email can cap nhat tai khoan hoan tien den {}: {}", toEmail, e.getMessage());
+            log.error("Loi khi gui email can cap nhat tai khoan hoan tien den {}: {}", SafeErrors.maskEmail(toEmail), SafeErrors.scrub(e));
         }
     }
 
@@ -257,7 +258,7 @@ public class EmailService {
                                     + paragraph("Liên kết có hiệu lực 30 phút và chỉ dùng được một lần. Nếu không phải bạn thực hiện, hãy bỏ qua "
                                             + "email này và đổi mật khẩu ngay.")));
         } catch (Exception e) {
-            log.error("Loi khi gui email xac nhan tai khoan nhan tien den {}: {}", toEmail, e.getMessage());
+            log.error("Loi khi gui email xac nhan tai khoan nhan tien den {}: {}", SafeErrors.maskEmail(toEmail), SafeErrors.scrub(e));
             throw new RuntimeException("Không gửi được email xác nhận, vui lòng thử lại sau", e);
         }
     }
@@ -276,7 +277,7 @@ public class EmailService {
                                             + "color:#ffffff;border-radius:8px;text-decoration:none;font-weight:600;\">Xác nhận yêu cầu</a>")
                                     + paragraph("Liên kết có hiệu lực 30 phút. Nếu quá hạn, yêu cầu tự hủy và số tiền được trả lại vào số dư của bạn.")));
         } catch (Exception e) {
-            log.error("Loi khi gui email xac nhan yeu cau rut tien den {}: {}", toEmail, e.getMessage());
+            log.error("Loi khi gui email xac nhan yeu cau rut tien den {}: {}", SafeErrors.maskEmail(toEmail), SafeErrors.scrub(e));
             throw new RuntimeException("Không gửi được email xác nhận, vui lòng thử lại sau", e);
         }
     }
@@ -299,7 +300,7 @@ public class EmailService {
                             + closing("Trân trọng,", null, "Đội ngũ hỗ trợ LinguaLearn"));
             sendHtmlMail(toEmail, "Đã tiếp nhận yêu cầu rút tiền " + code + " - LinguaLearn", text, html);
         } catch (Exception e) {
-            log.error("Loi khi gui email da nhan yeu cau rut tien den {}: {}", toEmail, e.getMessage());
+            log.error("Loi khi gui email da nhan yeu cau rut tien den {}: {}", SafeErrors.maskEmail(toEmail), SafeErrors.scrub(e));
         }
     }
 
@@ -336,7 +337,7 @@ public class EmailService {
             sendHtmlMail(toEmail, "Rút tiền thành công — yêu cầu " + code + " - LinguaLearn", text, html);
             log.info("Da gui email rut tien thanh cong den {} cho yeu cau {}", toEmail, code);
         } catch (Exception e) {
-            log.error("Loi khi gui email rut tien thanh cong den {}: {}", toEmail, e.getMessage());
+            log.error("Loi khi gui email rut tien thanh cong den {}: {}", SafeErrors.maskEmail(toEmail), SafeErrors.scrub(e));
         }
     }
 
@@ -359,7 +360,7 @@ public class EmailService {
                             + closing("Trân trọng,", null, "Đội ngũ hỗ trợ LinguaLearn"));
             sendHtmlMail(toEmail, title + " - " + code + " - LinguaLearn", text, html);
         } catch (Exception e) {
-            log.error("Loi khi gui email tu choi rut tien den {}: {}", toEmail, e.getMessage());
+            log.error("Loi khi gui email tu choi rut tien den {}: {}", SafeErrors.maskEmail(toEmail), SafeErrors.scrub(e));
         }
     }
 
@@ -373,7 +374,7 @@ public class EmailService {
                                     + HtmlUtils.htmlEscape(last4) + "</strong>.")
                                     + paragraph("Nếu không phải bạn thực hiện, hãy đổi mật khẩu và liên hệ hỗ trợ ngay.")));
         } catch (Exception e) {
-            log.error("Loi khi gui email doi tai khoan nhan tien den {}: {}", toEmail, e.getMessage());
+            log.error("Loi khi gui email doi tai khoan nhan tien den {}: {}", SafeErrors.maskEmail(toEmail), SafeErrors.scrub(e));
         }
     }
 
@@ -457,7 +458,7 @@ public class EmailService {
             sendHtmlMail(toEmail, "Đã nhận yêu cầu hỗ trợ " + code + " - LinguaLearn", text, html);
             log.info("Đã gửi email xác nhận ticket {} đến {}", code, toEmail);
         } catch (Exception e) {
-            log.error("Lỗi khi gửi email xác nhận ticket {} đến {}: {}", code, toEmail, e.getMessage());
+            log.error("Lỗi khi gửi email xác nhận ticket {} đến {}: {}", code, SafeErrors.maskEmail(toEmail), SafeErrors.scrub(e));
         }
     }
 
@@ -518,7 +519,7 @@ public class EmailService {
                     supportMailShell("Phản hồi yêu cầu hỗ trợ", body.toString()));
             log.info("Đã gửi email phản hồi ticket {} đến {}", code, toEmail);
         } catch (Exception e) {
-            log.error("Lỗi khi gửi email phản hồi ticket {} đến {}: {}", code, toEmail, e.getMessage());
+            log.error("Lỗi khi gửi email phản hồi ticket {} đến {}: {}", code, SafeErrors.maskEmail(toEmail), SafeErrors.scrub(e));
         }
     }
 
@@ -550,7 +551,7 @@ public class EmailService {
             sendHtmlMail(toEmail, subject, text, html, attachmentName, pdf);
             log.info("Da gui email chung tu {} den {}", number, toEmail);
         } catch (Exception e) {
-            log.error("Loi khi gui email chung tu {} den {}: {}", number, toEmail, e.getMessage());
+            log.error("Loi khi gui email chung tu {} den {}: {}", number, SafeErrors.maskEmail(toEmail), SafeErrors.scrub(e));
         }
     }
 
@@ -588,7 +589,7 @@ public class EmailService {
             log.info("Da gui email bao cao tai chinh den {}", toEmail);
             return true;
         } catch (Exception e) {
-            log.error("Loi khi gui email bao cao tai chinh den {}: {}", toEmail, e.getMessage());
+            log.error("Loi khi gui email bao cao tai chinh den {}: {}", SafeErrors.maskEmail(toEmail), SafeErrors.scrub(e));
             return false;
         }
     }

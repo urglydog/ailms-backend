@@ -1,5 +1,6 @@
 package com.lms.invoice.service;
 
+import com.lms.common.util.SafeErrors;
 import net.javacrumbs.shedlock.spring.annotation.SchedulerLock;
 import com.lms.invoice.entity.Invoice;
 import java.util.List;
@@ -33,7 +34,7 @@ public class InvoiceIssueJob {
         try {
             runOnce();
         } catch (RuntimeException e) {
-            log.error("Lỗi phát hành chứng từ: {}", e.getMessage());
+            log.error("Lỗi phát hành chứng từ: {}", SafeErrors.scrub(e));
         }
     }
 
@@ -60,7 +61,7 @@ public class InvoiceIssueJob {
                     mailer.sendIfRecent(issued.get().getId());
                 }
             } catch (RuntimeException e) {
-                log.warn("Không phát hành được {}: {}", label, e.getMessage());
+                log.warn("Không phát hành được {}: {}", label, SafeErrors.scrub(e));
             }
         }
         return n;

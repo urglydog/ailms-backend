@@ -1,5 +1,6 @@
 package com.lms.chat.controller;
 
+import com.lms.common.util.SafeErrors;
 import com.lms.common.config.AiWorkerConfig;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -68,7 +69,7 @@ public class InstructorAiController {
             );
             return ResponseEntity.status(aiResponse.getStatusCode()).body(aiResponse.getBody());
         } catch (Exception e) {
-            log.error("AI Worker call failed for Instructor AI: {}", e.getMessage());
+            log.error("AI Worker call failed for Instructor AI: {}", SafeErrors.scrub(e));
             return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE)
                     .body(Map.of("error", "AI service hiện không khả dụng. Vui lòng thử lại sau."));
         }

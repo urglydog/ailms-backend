@@ -1,5 +1,6 @@
 package com.lms.finance.service;
 
+import com.lms.common.util.SafeErrors;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.lms.auth.repository.UserRepository;
@@ -70,7 +71,7 @@ public class FinanceAuditService {
         try {
             return truncate(objectMapper.writeValueAsString(value), MAX_JSON_LENGTH);
         } catch (JsonProcessingException e) {
-            log.warn("Không serialize được dữ liệu nhật ký tài chính: {}", e.getMessage());
+            log.warn("Không serialize được dữ liệu nhật ký tài chính: {}", SafeErrors.scrub(e));
             return "\"<unserializable>\"";
         }
     }

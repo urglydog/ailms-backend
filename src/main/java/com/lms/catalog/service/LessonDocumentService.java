@@ -1,5 +1,6 @@
 package com.lms.catalog.service;
 
+import com.lms.common.util.SafeErrors;
 import com.lms.catalog.dto.LessonDocumentDto.AddLinkReq;
 import com.lms.catalog.dto.LessonDocumentDto.Res;
 import com.lms.catalog.entity.Lesson;
@@ -89,7 +90,7 @@ public class LessonDocumentService {
         try (InputStream sniff = file.getInputStream()) {
             detectedMime = tika.detect(sniff);
         } catch (IOException e) {
-            throw new InvalidRequestException("Không đọc được file: " + e.getMessage());
+            throw new InvalidRequestException("Không đọc được file. " + SafeErrors.forClient(e));
         }
         String extension = ALLOWED_MIME_TO_EXTENSION.get(detectedMime);
         if (extension == null) {
@@ -105,7 +106,7 @@ public class LessonDocumentService {
         try (InputStream in = file.getInputStream()) {
             url = storageService.upload(key, in, file.getSize(), detectedMime);
         } catch (IOException e) {
-            throw new InvalidRequestException("Không tải được tài liệu lên kho lưu trữ: " + e.getMessage());
+            throw new InvalidRequestException("Không tải được tài liệu lên kho lưu trữ. " + SafeErrors.forClient(e));
         }
 
         LessonDocument document = new LessonDocument();

@@ -1,5 +1,6 @@
 package com.lms.live.controller;
 
+import com.lms.common.util.SafeErrors;
 import com.lms.common.config.LiveKitConfig;
 import com.lms.live.entity.LiveSession;
 import com.lms.live.enums.LiveSessionStatus;
@@ -45,7 +46,7 @@ public class LiveKitWebhookController {
         try {
             event = receiver.receive(body, authHeader);
         } catch (RuntimeException e) {
-            log.warn("Webhook LiveKit khong hop le, bo qua: {}", e.getMessage());
+            log.warn("Webhook LiveKit khong hop le, bo qua: {}", SafeErrors.scrub(e));
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
         }
         handleEvent(event);

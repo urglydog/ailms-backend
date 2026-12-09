@@ -1,5 +1,6 @@
 package com.lms.common.media;
 
+import com.lms.common.util.SafeErrors;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.lms.common.exception.InvalidRequestException;
 import java.time.Duration;
@@ -62,7 +63,7 @@ public class YoutubeMetadataService {
     public int fetchDurationSec(String videoId) {
         if (apiKey == null || apiKey.isBlank()) {
             throw new InvalidRequestException(
-                    "Chưa cấu hình YOUTUBE_API_KEY — không kiểm tra được video YouTube");
+                    "Hệ thống chưa kiểm tra được video YouTube lúc này. Bạn vui lòng thử lại sau hoặc liên hệ bộ phận hỗ trợ.");
         }
 
         String url = UriComponentsBuilder.fromUriString(VIDEOS_ENDPOINT)
@@ -75,7 +76,7 @@ public class YoutubeMetadataService {
         try {
             root = restTemplate.getForObject(url, JsonNode.class);
         } catch (RestClientException e) {
-            throw new InvalidRequestException("Không kiểm tra được video YouTube: " + e.getMessage());
+            throw new InvalidRequestException("Không kiểm tra được video YouTube. " + SafeErrors.forClient(e));
         }
 
         JsonNode items = root == null ? null : root.get("items");

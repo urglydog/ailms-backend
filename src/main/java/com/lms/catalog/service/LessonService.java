@@ -1,5 +1,6 @@
 package com.lms.catalog.service;
 
+import com.lms.common.util.SafeErrors;
 import com.lms.catalog.dto.LessonDto.*;
 import com.lms.catalog.entity.Chapter;
 import com.lms.catalog.entity.Course;
@@ -152,7 +153,7 @@ public class LessonService {
             tempFile = Files.createTempFile("lesson-video-", ".mp4");
             file.transferTo(tempFile);
         } catch (IOException e) {
-            throw new InvalidRequestException("Không đọc được file video: " + e.getMessage());
+            throw new InvalidRequestException("Không đọc được file video. " + SafeErrors.forClient(e));
         }
 
         try {
@@ -177,7 +178,7 @@ public class LessonService {
             cacheEvictionHelper.evictCourseCacheAfterCommit(saved.getChapter().getCourse().getSlug());
             return mapToRes(saved);
         } catch (IOException e) {
-            throw new InvalidRequestException("Không tải được video lên kho lưu trữ: " + e.getMessage());
+            throw new InvalidRequestException("Không tải được video lên kho lưu trữ. " + SafeErrors.forClient(e));
         } finally {
             try {
                 Files.deleteIfExists(tempFile);

@@ -1,5 +1,6 @@
 package com.lms.material.controller;
 
+import com.lms.common.util.SafeErrors;
 import com.lms.catalog.entity.Chapter;
 import com.lms.catalog.entity.Course;
 import com.lms.catalog.entity.Lesson;
@@ -88,7 +89,7 @@ public class InstructorResourceController {
             try {
                 url = storageService.upload(key, file.getInputStream(), file.getSize(), file.getContentType());
             } catch (java.io.IOException e) {
-                failures.add(Map.of("file", originalName, "reason", "Lỗi upload: " + e.getMessage()));
+                failures.add(Map.of("file", originalName, "reason", "Không tải lên được. " + SafeErrors.forClient(e)));
                 continue;
             }
 

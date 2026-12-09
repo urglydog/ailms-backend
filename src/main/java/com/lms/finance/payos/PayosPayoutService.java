@@ -1,5 +1,6 @@
 package com.lms.finance.payos;
 
+import com.lms.common.util.SafeErrors;
 import net.javacrumbs.shedlock.spring.annotation.SchedulerLock;
 import com.lms.auth.entity.User;
 import com.lms.auth.repository.UserRepository;
@@ -444,7 +445,7 @@ public class PayosPayoutService {
             }
         } catch (RuntimeException e) {
             // Tiền ĐÃ chuyển nhưng ghi nhận nội bộ lỗi: báo admin ghi nhận tay với đúng mã này (không để mất dấu).
-            log.error("PayOS đã chi lệnh {} nhưng ghi nhận nội bộ lỗi: {}", order.getReferenceId(), e.getMessage());
+            log.error("PayOS đã chi lệnh {} nhưng ghi nhận nội bộ lỗi: {}", order.getReferenceId(), SafeErrors.scrub(e));
             notifyAdmins("PAYOS_RECORD_FAILED", "PayOS đã chi nhưng chưa ghi nhận được",
                     "Lệnh " + order.getReferenceId() + " đã chuyển thành công (mã " + ref + ") nhưng hệ thống chưa ghi nhận: "
                             + safeMessage(e) + ". Hãy ghi nhận thủ công với mã này.", adminLink(order));
@@ -519,7 +520,7 @@ public class PayosPayoutService {
                 default -> { /* chưa rõ nguyên nhân: chỉ admin biết */ }
             }
         } catch (RuntimeException e) {
-            log.error("Lệnh {} thất bại ({}) nhưng xử lý/báo người nhận lỗi: {}", order.getReferenceId(), category, e.getMessage());
+            log.error("Lệnh {} thất bại ({}) nhưng xử lý/báo người nhận lỗi: {}", order.getReferenceId(), category, SafeErrors.scrub(e));
             notifyAdmins("PAYOS_RECIPIENT_NOTIFY_FAILED", "Chưa báo/xử lý được người nhận sau khi chi thất bại",
                     "Lệnh " + order.getReferenceId() + " thất bại nhưng hệ thống chưa dừng khoản hoặc chưa báo được người nhận: " + safeMessage(e)
                             + ". Hãy xử lý thủ công.", adminLink(order));
@@ -578,7 +579,7 @@ public class PayosPayoutService {
         try {
             open = orderRepository.findByStatusIn(List.of(PayosOrderStatus.SUBMITTED, PayosOrderStatus.UNKNOWN));
         } catch (RuntimeException e) {
-            log.warn("Đối soát PayOS: không đọc được danh sách lệnh: {}", e.getMessage());
+            log.warn("Đối soát PayOS: không đọc được danh sách lệnh: {}", SafeErrors.scrub(e));
             return;
         }
         for (PayosPayoutOrder o : open) {

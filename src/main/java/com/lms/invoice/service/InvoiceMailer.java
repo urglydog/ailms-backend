@@ -1,5 +1,6 @@
 package com.lms.invoice.service;
 
+import com.lms.common.util.SafeErrors;
 import com.lms.auth.service.EmailService;
 import java.time.Duration;
 import java.time.LocalDateTime;
@@ -43,7 +44,7 @@ public class InvoiceMailer {
                     c.numberLabel(), m.number(), c.amountLabel(), m.total(), m.issuedAt(), c.note(), c.linkPath(), c.linkLabel(), m.filename(), m.pdf());
             return true;
         } catch (RuntimeException e) {
-            log.warn("Không gửi được email chứng từ #{}: {}", invoiceId, e.getMessage());
+            log.warn("Không gửi được email chứng từ #{}: {}", invoiceId, SafeErrors.scrub(e));
             return false;
         }
     }

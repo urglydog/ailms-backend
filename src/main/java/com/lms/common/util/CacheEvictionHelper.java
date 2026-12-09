@@ -1,5 +1,6 @@
 package com.lms.common.util;
 
+import com.lms.common.util.SafeErrors;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.cache.CacheManager;
@@ -46,7 +47,7 @@ public class CacheEvictionHelper {
                 log.debug("Cleared publicCourseSearch cache");
             }
         } catch (Exception e) {
-            log.error("Failed to evict cache for course {}: {}", courseSlug, e.getMessage());
+            log.error("Failed to evict cache for course {}: {}", courseSlug, SafeErrors.scrub(e));
         }
     }
 }

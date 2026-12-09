@@ -1,5 +1,6 @@
 package com.lms.payment.service;
 
+import com.lms.common.util.SafeErrors;
 import net.javacrumbs.shedlock.spring.annotation.SchedulerLock;
 import com.lms.auth.entity.User;
 import com.lms.auth.repository.UserRepository;
@@ -485,7 +486,7 @@ public class PaymentService {
                 }
                 return dead;
             } catch (Exception statusError) {
-                log.warn("Không hủy/tra được link PayOS cũ {} (giữ nguyên đơn PENDING): {}", ref, statusError.getMessage());
+                log.warn("Không hủy/tra được link PayOS cũ {} (giữ nguyên đơn PENDING): {}", ref, SafeErrors.scrub(statusError));
                 return false;
             }
         }
@@ -512,11 +513,34 @@ public class PaymentService {
 
     @Transactional
     public void processIpn(String reference, String gatewayTxnNo, boolean isSuccess) {
-        List<Payment> group = paymentRepository.findByOrderGroupRef(reference);
+        processIpn(reference, gatewayTxnNo, isSuccess, null);
+    }
+
+    /**
+     * @param paidAmount số tiền cổng thanh toán báo đã thu (VND); {@code null} = không đối chiếu (đường giả lập của admin).
+     *                   Khác tổng tiền đơn thì KHÔNG ghi nhận đã thanh toán — chỉ ghi log lỗi để kiểm tra tay, tránh cấp quyền
+     *                   học khi tiền thu thiếu.
+     */
+    @Transactional
+    public void processIpn(String reference, String gatewayTxnNo, boolean isSuccess, Long paidAmount) {
+        // Khóa dòng ngay lúc đọc: PayOS có thể gọi lại webhook đồng thời, không khóa thì cả hai cùng thấy PENDING.
+        List<Payment> group = paymentRepository.findByOrderGroupRefForUpdate(reference);
         List<Payment> targets = !group.isEmpty()
                 ? group
-                : List.of(paymentRepository.findByTxnRef(reference)
+                : List.of(paymentRepository.findByTxnRefForUpdate(reference)
                         .orElseThrow(() -> new ResourceNotFoundException("Payment", reference)));
+
+        if (isSuccess && paidAmount != null) {
+            BigDecimal expected = targets.stream()
+                    .filter(p -> p.getStatus() == PaymentStatus.PENDING)
+                    .map(Payment::getAmount)
+                    .reduce(BigDecimal.ZERO, BigDecimal::add);
+            if (expected.signum() > 0 && expected.longValue() != paidAmount) {
+                log.error("Webhook {}: cổng báo thu {}đ nhưng đơn là {}đ — không ghi nhận thanh toán, cần kiểm tra tay",
+                        reference, paidAmount, expected.longValue());
+                return;
+            }
+        }
 
         for (Payment payment : targets) {
             applyOutcome(payment, gatewayTxnNo, isSuccess);

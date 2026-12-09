@@ -1,5 +1,6 @@
 package com.lms.material.service;
 
+import com.lms.common.util.SafeErrors;
 import com.lms.auth.entity.User;
 import com.lms.auth.repository.UserRepository;
 import com.lms.auth.security.AccountRestrictionService;
@@ -241,7 +242,7 @@ public class QuizService {
                 }
             }
         } catch (Exception e) {
-            throw new IllegalArgumentException("Không đọc được file CSV: " + e.getMessage());
+            throw new IllegalArgumentException("Không đọc được file CSV. " + SafeErrors.forClient(e));
         }
 
         if (imported > 0) {
@@ -844,7 +845,7 @@ public class QuizService {
             }
         } catch (Exception e) {
             // Fail-open — xem docblock lời gọi.
-            log.warn("assessRisk thất bại cho attempt {}: {}", attemptId, e.getMessage());
+            log.warn("assessRisk thất bại cho attempt {}: {}", attemptId, SafeErrors.scrub(e));
         }
     }
 
@@ -1027,7 +1028,7 @@ public class QuizService {
         try {
             detectedMime = tika.detect(file.getBytes(), file.getOriginalFilename());
         } catch (IOException e) {
-            throw new com.lms.common.exception.InvalidRequestException("Khong doc duoc file video: " + e.getMessage());
+            throw new com.lms.common.exception.InvalidRequestException("Khong doc duoc file video. " + SafeErrors.forClient(e));
         }
         if (!detectedMime.startsWith("video/")) {
             throw new com.lms.common.exception.InvalidRequestException("File tai len phai la video, nhan duoc: " + detectedMime);
@@ -1052,7 +1053,7 @@ public class QuizService {
         try (InputStream in = file.getInputStream()) {
             url = storageService.upload(key, in, file.getSize(), contentType);
         } catch (IOException e) {
-            throw new com.lms.common.exception.InvalidRequestException("Khong tai duoc video len kho luu tru: " + e.getMessage());
+            throw new com.lms.common.exception.InvalidRequestException("Khong tai duoc video len kho luu tru. " + SafeErrors.forClient(e));
         }
 
         ProctoringRecording recording = proctoringRecordingRepository.findByAttempt_Id(attemptId)

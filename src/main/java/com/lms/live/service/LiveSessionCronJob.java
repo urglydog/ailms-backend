@@ -1,5 +1,6 @@
 package com.lms.live.service;
 
+import com.lms.common.util.SafeErrors;
 import net.javacrumbs.shedlock.spring.annotation.SchedulerLock;
 import com.lms.live.entity.LiveSession;
 import com.lms.live.enums.LiveSessionStatus;
@@ -66,7 +67,7 @@ public class LiveSessionCronJob {
             roomServiceClient.deleteRoom(roomName).execute();
         } catch (Exception e) {
             log.warn("Khong dong duoc phong LiveKit {} (khong anh huong trang thai DB): {}",
-                    roomName, e.getMessage());
+                    roomName, SafeErrors.scrub(e));
         }
     }
 }

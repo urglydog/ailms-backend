@@ -1,5 +1,6 @@
 package com.lms.payment.service;
 
+import com.lms.common.util.SafeErrors;
 import com.lms.auth.entity.User;
 import com.lms.auth.repository.UserRepository;
 import com.lms.auth.service.EmailService;
@@ -190,7 +191,7 @@ public class DisputeService {
         try (InputStream sniff = file.getInputStream()) {
             detectedMime = tika.detect(sniff);
         } catch (IOException e) {
-            throw new InvalidRequestException("Không đọc được file minh chứng: " + e.getMessage());
+            throw new InvalidRequestException("Không đọc được file minh chứng. " + SafeErrors.forClient(e));
         }
         String extension = ALLOWED_MIME_TO_EXTENSION.get(detectedMime);
         if (extension == null) {
@@ -202,7 +203,7 @@ public class DisputeService {
         try (InputStream in = file.getInputStream()) {
             url = storageService.upload(key, in, file.getSize(), detectedMime);
         } catch (IOException e) {
-            throw new InvalidRequestException("Không tải được minh chứng lên kho lưu trữ: " + e.getMessage());
+            throw new InvalidRequestException("Không tải được minh chứng lên kho lưu trữ. " + SafeErrors.forClient(e));
         }
 
         DisputeAttachment attachment = new DisputeAttachment();

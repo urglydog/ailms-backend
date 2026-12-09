@@ -1,5 +1,6 @@
 package com.lms.auth.service;
 
+import com.lms.common.util.SafeErrors;
 import com.lms.auth.dto.UserDto.PublicCourseRes;
 import com.lms.auth.dto.UserDto.PublicProfileRes;
 import com.lms.auth.dto.UserDto.UpdateMyProfileReq;
@@ -249,7 +250,7 @@ public class UserService {
         try (InputStream sniff = file.getInputStream()) {
             detectedMime = tika.detect(sniff);
         } catch (IOException e) {
-            throw new InvalidRequestException("Không đọc được file ảnh: " + e.getMessage());
+            throw new InvalidRequestException("Không đọc được file ảnh. " + SafeErrors.forClient(e));
         }
         String extension = switch (detectedMime) {
             case "image/jpeg" -> "jpg";
@@ -263,7 +264,7 @@ public class UserService {
         try (InputStream in = file.getInputStream()) {
             url = storageService.upload(key, in, file.getSize(), detectedMime);
         } catch (IOException e) {
-            throw new InvalidRequestException("Không tải được ảnh lên kho lưu trữ: " + e.getMessage());
+            throw new InvalidRequestException("Không tải được ảnh lên kho lưu trữ. " + SafeErrors.forClient(e));
         }
 
         user.setAvatarUrl(url);

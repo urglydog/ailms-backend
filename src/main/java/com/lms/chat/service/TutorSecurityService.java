@@ -1,5 +1,6 @@
 package com.lms.chat.service;
 
+import com.lms.common.util.SafeErrors;
 import com.lms.auth.entity.User;
 import com.lms.catalog.entity.Course;
 import com.lms.catalog.util.SlugGenerator;
@@ -61,7 +62,7 @@ public class TutorSecurityService {
                         return new CompiledPattern(Pattern.compile(row.getPattern(), Pattern.CASE_INSENSITIVE), row.getDescription());
                     } catch (PatternSyntaxException e) {
                         log.error("Pattern bao mat Tutor Agent khong hop le (id={}, pattern={}), bo qua: {}",
-                                row.getId(), row.getPattern(), e.getMessage());
+                                row.getId(), row.getPattern(), SafeErrors.scrub(e));
                         return null;
                     }
                 })

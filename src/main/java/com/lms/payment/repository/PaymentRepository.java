@@ -60,6 +60,15 @@ public interface PaymentRepository extends JpaRepository<Payment, Long> {
      * trị này, xem {@code Payment.orderGroupRef}. */
     List<Payment> findByOrderGroupRef(String orderGroupRef);
 
+    /** Webhook thanh toán: khóa các dòng (PESSIMISTIC_WRITE) để 2 lần PayOS gọi lại đồng thời không cùng ghi nhận PAID + chia doanh thu 2 lần. */
+    @org.springframework.data.jpa.repository.Lock(jakarta.persistence.LockModeType.PESSIMISTIC_WRITE)
+    @org.springframework.data.jpa.repository.Query("SELECT p FROM Payment p WHERE p.orderGroupRef = :ref")
+    List<Payment> findByOrderGroupRefForUpdate(@org.springframework.data.repository.query.Param("ref") String ref);
+
+    @org.springframework.data.jpa.repository.Lock(jakarta.persistence.LockModeType.PESSIMISTIC_WRITE)
+    @org.springframework.data.jpa.repository.Query("SELECT p FROM Payment p WHERE p.txnRef = :ref")
+    Optional<Payment> findByTxnRefForUpdate(@org.springframework.data.repository.query.Param("ref") String ref);
+
     List<Payment> findByUser_IdAndStatusAndCourse_IdIn(Long userId, PaymentStatus status, java.util.Collection<Long> courseIds);
 
     @org.springframework.data.jpa.repository.EntityGraph(attributePaths = {"user", "course"})

@@ -215,8 +215,8 @@ class PaymentServiceTest {
     @Test
     void processIpn_singlePaymentNoGroup_marksPaidAndCreatesEnrollment_unchangedBehavior() {
         Payment payment = pendingPayment("txn-1", null, courseA, new BigDecimal("200000"));
-        when(paymentRepository.findByOrderGroupRef("txn-1")).thenReturn(List.of());
-        when(paymentRepository.findByTxnRef("txn-1")).thenReturn(Optional.of(payment));
+        when(paymentRepository.findByOrderGroupRefForUpdate("txn-1")).thenReturn(List.of());
+        when(paymentRepository.findByTxnRefForUpdate("txn-1")).thenReturn(Optional.of(payment));
 
         paymentService.processIpn("txn-1", "GW-1", true);
 
@@ -231,7 +231,7 @@ class PaymentServiceTest {
     void processIpn_groupOfMultiplePayments_marksAllPaidAndCreatesEnrollmentForEach() {
         Payment p1 = pendingPayment("txn-1", "GROUP-1", courseA, new BigDecimal("200000"));
         Payment p2 = pendingPayment("txn-2", "GROUP-1", courseB, new BigDecimal("300000"));
-        when(paymentRepository.findByOrderGroupRef("GROUP-1")).thenReturn(List.of(p1, p2));
+        when(paymentRepository.findByOrderGroupRefForUpdate("GROUP-1")).thenReturn(List.of(p1, p2));
 
         paymentService.processIpn("GROUP-1", "GW-GROUP", true);
 
@@ -245,8 +245,8 @@ class PaymentServiceTest {
     void processIpn_alreadyPaid_isIdempotentAndDoesNotReprocess() {
         Payment payment = pendingPayment("txn-1", null, courseA, new BigDecimal("200000"));
         payment.setStatus(PaymentStatus.PAID);
-        when(paymentRepository.findByOrderGroupRef("txn-1")).thenReturn(List.of());
-        when(paymentRepository.findByTxnRef("txn-1")).thenReturn(Optional.of(payment));
+        when(paymentRepository.findByOrderGroupRefForUpdate("txn-1")).thenReturn(List.of());
+        when(paymentRepository.findByTxnRefForUpdate("txn-1")).thenReturn(Optional.of(payment));
 
         paymentService.processIpn("txn-1", "GW-1", true);
 
@@ -255,8 +255,8 @@ class PaymentServiceTest {
 
     @Test
     void processIpn_notFound_throws() {
-        when(paymentRepository.findByOrderGroupRef("missing")).thenReturn(List.of());
-        when(paymentRepository.findByTxnRef("missing")).thenReturn(Optional.empty());
+        when(paymentRepository.findByOrderGroupRefForUpdate("missing")).thenReturn(List.of());
+        when(paymentRepository.findByTxnRefForUpdate("missing")).thenReturn(Optional.empty());
 
         assertThatThrownBy(() -> paymentService.processIpn("missing", "GW", true))
                 .isInstanceOf(ResourceNotFoundException.class);
@@ -265,8 +265,8 @@ class PaymentServiceTest {
     @Test
     void processIpn_failure_marksFailedWithoutCreatingEnrollment() {
         Payment payment = pendingPayment("txn-1", null, courseA, new BigDecimal("200000"));
-        when(paymentRepository.findByOrderGroupRef("txn-1")).thenReturn(List.of());
-        when(paymentRepository.findByTxnRef("txn-1")).thenReturn(Optional.of(payment));
+        when(paymentRepository.findByOrderGroupRefForUpdate("txn-1")).thenReturn(List.of());
+        when(paymentRepository.findByTxnRefForUpdate("txn-1")).thenReturn(Optional.of(payment));
 
         paymentService.processIpn("txn-1", "GW-1", false);
 
@@ -350,8 +350,8 @@ class PaymentServiceTest {
     void processIpn_instructorReferralSource_appliesNinetySevenThreeSplit() {
         Payment payment = pendingPayment("txn-1", null, courseA, new BigDecimal("200000"));
         payment.setRevenueSource(com.lms.common.enums.RevenueSource.INSTRUCTOR_REFERRAL);
-        when(paymentRepository.findByOrderGroupRef("txn-1")).thenReturn(List.of());
-        when(paymentRepository.findByTxnRef("txn-1")).thenReturn(Optional.of(payment));
+        when(paymentRepository.findByOrderGroupRefForUpdate("txn-1")).thenReturn(List.of());
+        when(paymentRepository.findByTxnRefForUpdate("txn-1")).thenReturn(Optional.of(payment));
 
         paymentService.processIpn("txn-1", "GW-1", true);
 
@@ -446,8 +446,8 @@ class PaymentServiceTest {
     @Test
     void processIpn_defaultConfig_storesPlatformRateAndRecordsLedgerEarning() {
         Payment payment = pendingPayment("txn-1", null, courseA, new BigDecimal("200000"));
-        when(paymentRepository.findByOrderGroupRef("txn-1")).thenReturn(List.of());
-        when(paymentRepository.findByTxnRef("txn-1")).thenReturn(Optional.of(payment));
+        when(paymentRepository.findByOrderGroupRefForUpdate("txn-1")).thenReturn(List.of());
+        when(paymentRepository.findByTxnRefForUpdate("txn-1")).thenReturn(Optional.of(payment));
 
         paymentService.processIpn("txn-1", "GW-1", true);
 
@@ -463,8 +463,8 @@ class PaymentServiceTest {
                 com.lms.finance.FinanceConfigKeys.DEFAULT_ORGANIC_INSTRUCTOR_PCT))
                 .thenReturn(new BigDecimal("70"));
         Payment payment = pendingPayment("txn-1", null, courseA, new BigDecimal("200000"));
-        when(paymentRepository.findByOrderGroupRef("txn-1")).thenReturn(List.of());
-        when(paymentRepository.findByTxnRef("txn-1")).thenReturn(Optional.of(payment));
+        when(paymentRepository.findByOrderGroupRefForUpdate("txn-1")).thenReturn(List.of());
+        when(paymentRepository.findByTxnRefForUpdate("txn-1")).thenReturn(Optional.of(payment));
 
         paymentService.processIpn("txn-1", "GW-1", true);
 
@@ -481,8 +481,8 @@ class PaymentServiceTest {
                 .thenReturn(new BigDecimal("90"));
         Payment payment = pendingPayment("txn-1", null, courseA, new BigDecimal("200000"));
         payment.setRevenueSource(com.lms.common.enums.RevenueSource.INSTRUCTOR_REFERRAL);
-        when(paymentRepository.findByOrderGroupRef("txn-1")).thenReturn(List.of());
-        when(paymentRepository.findByTxnRef("txn-1")).thenReturn(Optional.of(payment));
+        when(paymentRepository.findByOrderGroupRefForUpdate("txn-1")).thenReturn(List.of());
+        when(paymentRepository.findByTxnRefForUpdate("txn-1")).thenReturn(Optional.of(payment));
 
         paymentService.processIpn("txn-1", "GW-1", true);
 
@@ -495,8 +495,8 @@ class PaymentServiceTest {
     void processIpn_oddAmount_roundsPlatformFeeHalfUpToWholeVnd() {
         // 100001 x 0.63 = 63000.63 -> 63001 ; giảng viên = 100001 - 63001 = 37000
         Payment payment = pendingPayment("txn-1", null, courseA, new BigDecimal("100001"));
-        when(paymentRepository.findByOrderGroupRef("txn-1")).thenReturn(List.of());
-        when(paymentRepository.findByTxnRef("txn-1")).thenReturn(Optional.of(payment));
+        when(paymentRepository.findByOrderGroupRefForUpdate("txn-1")).thenReturn(List.of());
+        when(paymentRepository.findByTxnRefForUpdate("txn-1")).thenReturn(Optional.of(payment));
 
         paymentService.processIpn("txn-1", "GW-1", true);
 
@@ -508,8 +508,8 @@ class PaymentServiceTest {
     @Test
     void processIpn_failedPayment_doesNotRecordLedger() {
         Payment payment = pendingPayment("txn-1", null, courseA, new BigDecimal("200000"));
-        when(paymentRepository.findByOrderGroupRef("txn-1")).thenReturn(List.of());
-        when(paymentRepository.findByTxnRef("txn-1")).thenReturn(Optional.of(payment));
+        when(paymentRepository.findByOrderGroupRefForUpdate("txn-1")).thenReturn(List.of());
+        when(paymentRepository.findByTxnRefForUpdate("txn-1")).thenReturn(Optional.of(payment));
 
         paymentService.processIpn("txn-1", "GW-1", false);
 
@@ -521,8 +521,8 @@ class PaymentServiceTest {
     @Test
     void processIpn_calledTwice_recordsLedgerOnlyOnce() {
         Payment payment = pendingPayment("txn-1", null, courseA, new BigDecimal("200000"));
-        when(paymentRepository.findByOrderGroupRef("txn-1")).thenReturn(List.of());
-        when(paymentRepository.findByTxnRef("txn-1")).thenReturn(Optional.of(payment));
+        when(paymentRepository.findByOrderGroupRefForUpdate("txn-1")).thenReturn(List.of());
+        when(paymentRepository.findByTxnRefForUpdate("txn-1")).thenReturn(Optional.of(payment));
 
         paymentService.processIpn("txn-1", "GW-1", true);
         paymentService.processIpn("txn-1", "GW-1", true);
@@ -531,6 +531,30 @@ class PaymentServiceTest {
     }
 
     // ── Giảng viên không được tự mua khóa của mình (11/11/2026) ────────
+
+    @Test
+    void processIpn_paidAmountMismatch_doesNotMarkPaidNorEnroll() {
+        Payment payment = pendingPayment("txn-1", null, courseA, new BigDecimal("200000"));
+        when(paymentRepository.findByOrderGroupRefForUpdate("txn-1")).thenReturn(List.of());
+        when(paymentRepository.findByTxnRefForUpdate("txn-1")).thenReturn(Optional.of(payment));
+
+        paymentService.processIpn("txn-1", "GW-1", true, 2000L);
+
+        assertThat(payment.getStatus()).isEqualTo(PaymentStatus.PENDING);
+        verify(enrollmentService, never()).createFromPayment(any());
+    }
+
+    @Test
+    void processIpn_paidAmountMatchesGroupTotal_marksPaid() {
+        Payment p1 = pendingPayment("txn-1", "GROUP-1", courseA, new BigDecimal("200000"));
+        Payment p2 = pendingPayment("txn-2", "GROUP-1", courseB, new BigDecimal("300000"));
+        when(paymentRepository.findByOrderGroupRefForUpdate("GROUP-1")).thenReturn(List.of(p1, p2));
+
+        paymentService.processIpn("GROUP-1", "GW-GROUP", true, 500000L);
+
+        assertThat(p1.getStatus()).isEqualTo(PaymentStatus.PAID);
+        assertThat(p2.getStatus()).isEqualTo(PaymentStatus.PAID);
+    }
 
     @Test
     void createPayment_instructorBuysOwnCourse_isRejectedBeforeAnyPayment() {

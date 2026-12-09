@@ -1,5 +1,6 @@
 package com.lms.invoice.service;
 
+import com.lms.common.util.SafeErrors;
 import net.javacrumbs.shedlock.spring.annotation.SchedulerLock;
 import com.lms.auth.entity.User;
 import com.lms.auth.repository.UserRepository;
@@ -71,7 +72,7 @@ public class MonthlyStatementService {
                 }
             }
         } catch (RuntimeException e) {
-            log.error("Lỗi phát hành bảng kê thu nhập tháng: {}", e.getMessage());
+            log.error("Lỗi phát hành bảng kê thu nhập tháng: {}", SafeErrors.scrub(e));
         }
     }
 
@@ -114,7 +115,7 @@ public class MonthlyStatementService {
                     }
                 }
             } catch (RuntimeException e) {
-                log.warn("Không phát hành được bảng kê tháng {} cho giảng viên {}: {}", ym, id, e.getMessage());
+                log.warn("Không phát hành được bảng kê tháng {} cho giảng viên {}: {}", ym, id, SafeErrors.scrub(e));
             }
         }
         return issued;
