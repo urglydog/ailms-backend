@@ -62,6 +62,19 @@ class AuthServiceTest {
     @Mock
     private GoogleOAuthProvider googleOAuthProvider;
 
+    @Mock
+    private LoginAuditService loginAuditService;
+
+    @Mock
+    private MfaService mfaService;
+
+    @Mock
+    private jakarta.servlet.http.HttpServletRequest request;
+
+    @Mock
+    @SuppressWarnings("rawtypes")
+    private org.springframework.data.redis.core.HashOperations hashOperations;
+
     @InjectMocks
     private AuthService authService;
 
@@ -422,5 +435,154 @@ class AuthServiceTest {
 
         // Verify no user was created or modified
         verify(userRepository, never()).save(any(User.class));
+    }
+
+    // ── Refresh token: băm khóa Redis, xoay vòng, phát hiện dùng lại ───────────────
+
+    private User activeUser(String email) {
+        User u = new User();
+        u.setEmail(email);
+        u.setId(5L);
+        u.setIsActive(true);
+        u.setRole(com.lms.common.enums.Role.STUDENT);
+        u.setPasswordHash("x");
+        return u;
+    }
+
+    @Test
+    void refresh_validHashedToken_rotatesAndMarksOldTokenAsRotated() {
+        String raw = "old.refresh.token";
+        String id = AuthService.tokenId(raw);
+        when(redisTemplate.opsForValue()).thenReturn(valueOperations);
+        when(redisTemplate.opsForSet()).thenReturn(setOperations);
+        when(redisTemplate.opsForHash()).thenReturn(hashOperations);
+        when(valueOperations.get("refresh_token:" + id)).thenReturn("a@x.com");
+        when(jwtTokenProvider.validateToken(raw)).thenReturn(true);
+        when(userRepository.findByEmail("a@x.com")).thenReturn(Optional.of(activeUser("a@x.com")));
+        when(jwtTokenProvider.generateAccessToken(any())).thenReturn("new-access");
+        when(jwtTokenProvider.generateRefreshToken(any())).thenReturn("new-refresh");
+
+        TokenRes res = authService.refreshToken(new com.lms.auth.dto.AuthRequestDto.RefreshTokenReq(raw));
+
+        assertEquals("new-refresh", res.refreshToken());
+        verify(redisTemplate).delete("refresh_token:" + id);
+        verify(valueOperations).set(eq("refresh_rotated:" + id), startsWith("a@x.com|"), any(java.time.Duration.class));
+        // Token mới được lưu theo khóa BĂM, không phải token thô.
+        verify(valueOperations).set(eq("refresh_token:" + AuthService.tokenId("new-refresh")), eq("a@x.com"), any(java.time.Duration.class));
+        verify(valueOperations, never()).set(eq("refresh_token:new-refresh"), anyString(), any(java.time.Duration.class));
+    }
+
+    @Test
+    void refresh_legacyRawKeyStillAccepted_soDeployDoesNotLogEveryoneOut() {
+        String raw = "legacy.refresh.token";
+        when(redisTemplate.opsForValue()).thenReturn(valueOperations);
+        when(redisTemplate.opsForSet()).thenReturn(setOperations);
+        when(redisTemplate.opsForHash()).thenReturn(hashOperations);
+        when(valueOperations.get("refresh_token:" + AuthService.tokenId(raw))).thenReturn(null);
+        when(valueOperations.get("refresh_token:" + raw)).thenReturn("a@x.com");
+        when(jwtTokenProvider.validateToken(raw)).thenReturn(true);
+        when(userRepository.findByEmail("a@x.com")).thenReturn(Optional.of(activeUser("a@x.com")));
+        when(jwtTokenProvider.generateAccessToken(any())).thenReturn("new-access");
+        when(jwtTokenProvider.generateRefreshToken(any())).thenReturn("new-refresh");
+
+        TokenRes res = authService.refreshToken(new com.lms.auth.dto.AuthRequestDto.RefreshTokenReq(raw));
+
+        assertNotNull(res);
+        verify(redisTemplate).delete("refresh_token:" + raw);
+    }
+
+    @Test
+    void refresh_oldTokenReusedAfterGrace_revokesAllSessionsOfThatUser() {
+        String raw = "stolen.refresh.token";
+        String id = AuthService.tokenId(raw);
+        when(redisTemplate.opsForValue()).thenReturn(valueOperations);
+        when(redisTemplate.opsForSet()).thenReturn(setOperations);
+        when(valueOperations.get(anyString())).thenReturn(null);
+        when(valueOperations.get("refresh_rotated:" + id)).thenReturn("a@x.com|" + (System.currentTimeMillis() - 600_000L));
+        when(jwtTokenProvider.validateToken(raw)).thenReturn(true);
+        when(userRepository.findByEmail("a@x.com")).thenReturn(Optional.empty());
+
+        assertThrows(com.lms.common.exception.BusinessRuleViolationException.class,
+                () -> authService.refreshToken(new com.lms.auth.dto.AuthRequestDto.RefreshTokenReq(raw)));
+
+        verify(redisTemplate).delete("user_sessions:a@x.com");
+        verify(redisTemplate).delete("user_refresh_tokens:a@x.com");
+    }
+
+    @Test
+    void refresh_oldTokenReusedWithinGrace_onlyRejects_doesNotRevokeSessions() {
+        String raw = "racing.refresh.token";
+        String id = AuthService.tokenId(raw);
+        when(redisTemplate.opsForValue()).thenReturn(valueOperations);
+        when(valueOperations.get(anyString())).thenReturn(null);
+        when(valueOperations.get("refresh_rotated:" + id)).thenReturn("a@x.com|" + (System.currentTimeMillis() - 5_000L));
+        when(jwtTokenProvider.validateToken(raw)).thenReturn(true);
+
+        assertThrows(com.lms.common.exception.BusinessRuleViolationException.class,
+                () -> authService.refreshToken(new com.lms.auth.dto.AuthRequestDto.RefreshTokenReq(raw)));
+
+        verify(redisTemplate, never()).delete("user_sessions:a@x.com");
+    }
+
+    @Test
+    void tokenId_isStableSha256Hex_andDiffersFromRawToken() {
+        String id = AuthService.tokenId("abc");
+        assertEquals("ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad", id);
+    }
+
+    @Test
+    void loginWithGoogle_mfaEnabled_returnsChallengeAndIssuesNoTokens() throws GeneralSecurityException, IOException {
+        GoogleIdToken.Payload payload = mock(GoogleIdToken.Payload.class);
+        when(payload.getEmail()).thenReturn("gv@x.com");
+        when(googleOAuthProvider.verifyToken("tok")).thenReturn(payload);
+        User existing = new User();
+        existing.setEmail("gv@x.com");
+        existing.setRole(Role.INSTRUCTOR);
+        existing.setAuthProvider("GOOGLE");
+        when(userRepository.findByEmail("gv@x.com")).thenReturn(Optional.of(existing));
+        when(mfaService.isEnabled("gv@x.com")).thenReturn(true);
+        when(mfaService.startLoginChallenge("gv@x.com")).thenReturn("challenge-123");
+
+        TokenRes res = authService.loginWithGoogle("tok");
+
+        assertEquals(Boolean.TRUE, res.mfaRequired());
+        assertEquals("challenge-123", res.mfaToken());
+        assertNull(res.accessToken());
+        assertNull(res.refreshToken());
+        verify(jwtTokenProvider, never()).generateAccessToken(any());
+    }
+
+    @Test
+    void verifyMfaLogin_validCode_issuesTokens() {
+        lenient().when(request.getRemoteAddr()).thenReturn("127.0.0.1");
+        User user = new User();
+        user.setEmail("gv@x.com");
+        user.setRole(Role.INSTRUCTOR);
+        user.setIsActive(true);
+        when(mfaService.completeLoginChallenge("c1", "123456")).thenReturn("gv@x.com");
+        when(userRepository.findByEmail("gv@x.com")).thenReturn(Optional.of(user));
+        when(redisTemplate.opsForValue()).thenReturn(valueOperations);
+        when(redisTemplate.opsForSet()).thenReturn(setOperations);
+        when(jwtTokenProvider.generateAccessToken(any())).thenReturn("access_token");
+        when(jwtTokenProvider.generateRefreshToken(any())).thenReturn("refresh_token");
+
+        TokenRes res = authService.verifyMfaLogin(new com.lms.auth.dto.AuthRequestDto.MfaVerifyReq("c1", "123456"));
+
+        assertEquals("access_token", res.accessToken());
+        assertNull(res.mfaRequired());
+        verify(loginAuditService).record(eq("gv@x.com"), eq(true), eq("MFA_OK"), any(), any());
+    }
+
+    @Test
+    void verifyMfaLogin_wrongCode_propagatesAndIssuesNothing() {
+        lenient().when(request.getRemoteAddr()).thenReturn("127.0.0.1");
+        when(mfaService.completeLoginChallenge("c1", "000000"))
+                .thenThrow(new BusinessRuleViolationException("Mã xác thực chưa đúng."));
+
+        assertThrows(BusinessRuleViolationException.class,
+                () -> authService.verifyMfaLogin(new com.lms.auth.dto.AuthRequestDto.MfaVerifyReq("c1", "000000")));
+
+        verify(jwtTokenProvider, never()).generateAccessToken(any());
+        verify(loginAuditService).record(eq("(mfa)"), eq(false), eq("MFA_BAD_CODE"), any(), any());
     }
 }

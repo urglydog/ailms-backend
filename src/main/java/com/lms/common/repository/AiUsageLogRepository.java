@@ -10,6 +10,9 @@ import java.util.Map;
 
 @Repository
 public interface AiUsageLogRepository extends JpaRepository<AiUsageLog, Long> {
+    /** Số lời gọi AI của 1 người dùng cho 1 tính năng từ một thời điểm (dùng làm hạn mức theo ngày). */
+    long countByUserIdAndFeatureTypeAndCreatedAtAfter(Long userId, String featureType, java.time.LocalDateTime since);
+
     
     @Query("SELECT u.id as userId, u.email as email, u.isAiLocked as isAiLocked, SUM(l.totalTokens) as totalTokens, SUM(l.costUsd) as totalCost " +
            "FROM AiUsageLog l JOIN User u ON l.userId = u.id GROUP BY u.id, u.email, u.isAiLocked ORDER BY totalCost DESC")

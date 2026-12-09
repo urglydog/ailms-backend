@@ -1,5 +1,6 @@
 package com.lms.support.service;
 
+import com.lms.common.util.SafeErrors;
 import com.lms.auth.entity.User;
 import com.lms.auth.repository.UserRepository;
 import com.lms.auth.service.EmailService;
@@ -156,7 +157,7 @@ public class SupportTicketService {
         try (InputStream sniff = file.getInputStream()) {
             detectedMime = tika.detect(sniff);
         } catch (IOException e) {
-            throw new InvalidRequestException("Không đọc được file minh chứng: " + e.getMessage());
+            throw new InvalidRequestException("Không đọc được file minh chứng. " + SafeErrors.forClient(e));
         }
         String extension = ALLOWED_MIME_TO_EXTENSION.get(detectedMime);
         if (extension == null) {
@@ -177,7 +178,7 @@ public class SupportTicketService {
         try (InputStream in = file.getInputStream()) {
             url = storageService.upload(key, in, file.getSize(), mime);
         } catch (IOException e) {
-            throw new InvalidRequestException("Không tải được minh chứng lên kho lưu trữ: " + e.getMessage());
+            throw new InvalidRequestException("Không tải được minh chứng lên kho lưu trữ. " + SafeErrors.forClient(e));
         }
         SupportTicketAttachment attachment = new SupportTicketAttachment();
         attachment.setTicket(ticket);
@@ -334,7 +335,7 @@ public class SupportTicketService {
         try {
             return objectMapper.writeValueAsString(c);
         } catch (JsonProcessingException e) {
-            throw new InvalidRequestException("Không lưu được nội dung phản hồi: " + e.getMessage());
+            throw new InvalidRequestException("Không lưu được nội dung phản hồi. " + SafeErrors.forClient(e));
         }
     }
 

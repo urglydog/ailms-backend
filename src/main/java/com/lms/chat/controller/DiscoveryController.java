@@ -1,5 +1,6 @@
 package com.lms.chat.controller;
 
+import com.lms.common.util.SafeErrors;
 import com.lms.auth.entity.User;
 import com.lms.auth.repository.UserRepository;
 import com.lms.auth.security.AccountRestrictionService;
@@ -112,7 +113,7 @@ public class DiscoveryController {
             );
             return ResponseEntity.status(aiResponse.getStatusCode()).body(aiResponse.getBody());
         } catch (Exception e) {
-            log.error("AI Worker call failed for Discovery Chat: {}", e.getMessage());
+            log.error("AI Worker call failed for Discovery Chat: {}", SafeErrors.scrub(e));
             return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE)
                     .body(Map.of("error", "AI service hiện không khả dụng. Vui lòng thử lại sau."));
         }

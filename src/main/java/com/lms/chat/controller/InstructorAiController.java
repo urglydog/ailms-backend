@@ -1,5 +1,6 @@
 package com.lms.chat.controller;
 
+import com.lms.common.util.SafeErrors;
 import com.lms.common.config.AiWorkerConfig;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -21,18 +22,24 @@ import java.util.Map;
  *   <li>Hỗ trợ tạo mô tả, tiêu đề hấp dẫn cho khóa học</li>
  * </ul>
  *
- * <p><b>Bảo mật:</b> {@code @PreAuthorize("hasAnyRole('STUDENT', 'INSTRUCTOR')")} — chỉ Instructor truy cập được.
- * Student gọi vào đây sẽ nhận 403.
+ * <p><b>Bảo mật:</b> {@code @PreAuthorize("hasRole('INSTRUCTOR')")} — chỉ Instructor truy cập được (trước đây còn
+ * cho cả STUDENT, trái với chú thích này). Người bị khóa AI bị chặn, mỗi ngày có hạn mức số lượt hỏi.
  */
 @Slf4j
 @RestController
 @RequestMapping("/api/v1/instructor/ai-assistant")
 @RequiredArgsConstructor
-@PreAuthorize("hasAnyRole('STUDENT', 'INSTRUCTOR')")
+@PreAuthorize("hasRole('INSTRUCTOR')")
 public class InstructorAiController {
+
+    /** Giới hạn độ dài câu hỏi gửi lên AI (chặn nhồi văn bản lớn để đốt chi phí). */
+    private static final int MAX_MESSAGE_CHARS = 4000;
 
     private final RestTemplate restTemplate;
     private final AiWorkerConfig aiWorkerConfig;
+    private final com.lms.auth.repository.UserRepository userRepository;
+    private final com.lms.auth.security.AccountRestrictionService accountRestrictionService;
+    private final com.lms.chat.service.DiscoveryQuotaService quotaService;
 
     /**
      * POST /api/v1/instructor/ai-assistant/chat
@@ -50,8 +57,19 @@ public class InstructorAiController {
 
         String instructorEmail = principal.getName();
 
+        Object rawMessage = body.getOrDefault("message", "");
+        String message = rawMessage == null ? "" : String.valueOf(rawMessage);
+        if (message.length() > MAX_MESSAGE_CHARS) {
+            throw new com.lms.common.exception.InvalidRequestException(
+                    "Câu hỏi quá dài. Bạn vui lòng rút gọn xuống dưới " + MAX_MESSAGE_CHARS + " ký tự.");
+        }
+        com.lms.auth.entity.User caller = userRepository.findByEmail(instructorEmail)
+                .orElseThrow(() -> new com.lms.common.exception.ResourceNotFoundException("User", instructorEmail));
+        accountRestrictionService.requireAiAllowed(caller);
+        quotaService.consumeInstructor(caller.getId());
+
         Map<String, Object> aiPayload = Map.of(
-                "message", body.getOrDefault("message", ""),
+                "message", message,
                 "caller_role", "INSTRUCTOR",
                 "instructor_email", instructorEmail
         );
@@ -68,7 +86,7 @@ public class InstructorAiController {
             );
             return ResponseEntity.status(aiResponse.getStatusCode()).body(aiResponse.getBody());
         } catch (Exception e) {
-            log.error("AI Worker call failed for Instructor AI: {}", e.getMessage());
+            log.error("AI Worker call failed for Instructor AI: {}", SafeErrors.scrub(e));
             return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE)
                     .body(Map.of("error", "AI service hiện không khả dụng. Vui lòng thử lại sau."));
         }

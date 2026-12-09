@@ -33,6 +33,14 @@ public class QuizAttemptViolation extends BaseEntity {
     @Column(name = "offset_sec")
     private Integer offsetSec;
 
+    /** Giảng viên đã đánh dấu là báo nhầm: không còn tính vào số đếm vi phạm của lượt thi. */
+    @Column(name = "dismissed", nullable = false)
+    private boolean dismissed = false;
+
+    /** CLIENT = trình duyệt/ứng dụng của thí sinh gửi lên (không tự kiểm chứng được); FRAME = máy chủ phân tích ảnh webcam. */
+    @Column(name = "source", nullable = false, length = 10)
+    private String source = "CLIENT";
+
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "attempt_id", nullable = false)
     private QuizAttempt attempt;

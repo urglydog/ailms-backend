@@ -1,5 +1,6 @@
 package com.lms.finance.debt;
 
+import com.lms.common.util.SafeErrors;
 import net.javacrumbs.shedlock.spring.annotation.SchedulerLock;
 import com.lms.auth.entity.User;
 import com.lms.auth.repository.UserRepository;
@@ -154,7 +155,7 @@ public class DebtService {
                 paymentRepository.save(old);
             } catch (RuntimeException e) {
                 // Link cũ có thể đã được trả/hết hạn: để đối soát nền quyết định, không hủy cưỡng bức.
-                log.warn("Không hủy được link trả nợ cũ {}: {}", old.getOrderCode(), e.getMessage());
+                log.warn("Không hủy được link trả nợ cũ {}: {}", old.getOrderCode(), SafeErrors.scrub(e));
             }
         }
 
@@ -248,7 +249,7 @@ public class DebtService {
         try {
             open = paymentRepository.findByStatusIn(Set.of(DebtPaymentStatus.PENDING));
         } catch (RuntimeException e) {
-            log.warn("Đối soát trả nợ: không đọc được danh sách: {}", e.getMessage());
+            log.warn("Đối soát trả nợ: không đọc được danh sách: {}", SafeErrors.scrub(e));
             return;
         }
         for (InstructorDebtPayment p : open) {
@@ -260,7 +261,7 @@ public class DebtService {
                     markDead(p.getId(), st == PaymentLinkStatus.EXPIRED ? DebtPaymentStatus.EXPIRED : DebtPaymentStatus.CANCELLED);
                 }
             } catch (RuntimeException e) {
-                log.warn("Đối soát trả nợ {} lỗi: {}", p.getOrderCode(), e.getMessage());
+                log.warn("Đối soát trả nợ {} lỗi: {}", p.getOrderCode(), SafeErrors.scrub(e));
             }
         }
     }

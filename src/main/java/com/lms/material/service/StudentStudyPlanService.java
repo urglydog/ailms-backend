@@ -45,6 +45,11 @@ public class StudentStudyPlanService {
     private final RestTemplate restTemplate;
     private final AiWorkerConfig aiWorkerConfig;
     private final ObjectMapper objectMapper;
+    private final com.lms.common.repository.AiUsageLogRepository aiUsageLogRepository;
+
+    /** Số lần AI sinh lộ trình tối đa của 1 người dùng trong 24 giờ (chống lạm dụng chi phí). */
+    @org.springframework.beans.factory.annotation.Value("${study-plan.daily-limit:5}")
+    private int dailyGenerateLimit = 5;
 
     @Transactional(readOnly = true)
     public StudyPlanDto getPlan(Long userId, Long courseId) {
@@ -98,8 +103,16 @@ public class StudentStudyPlanService {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Thời gian cam kết không đủ để hoàn thành khóa học trước ngày bạn chọn. Vui lòng tăng số giờ học hoặc lùi ngày kết thúc.");
         }
 
+        // Hạn mức theo người dùng: mỗi lần sinh lộ trình tốn một lời gọi Gemini.
+        long usedToday = aiUsageLogRepository.countByUserIdAndFeatureTypeAndCreatedAtAfter(
+                userId, "STUDY_PLAN", java.time.LocalDateTime.now().minusHours(24));
+        if (usedToday >= dailyGenerateLimit) {
+            throw new ResponseStatusException(HttpStatus.TOO_MANY_REQUESTS,
+                    "Bạn đã tạo lộ trình " + dailyGenerateLimit + " lần trong 24 giờ qua. Vui lòng thử lại sau hoặc dùng chức năng điều chỉnh lộ trình hiện có.");
+        }
+
         // Call AI Worker
-        AiWorkerStudyPlanReq aiReq = new AiWorkerStudyPlanReq(req.getTargetDate().toString(), req.getHoursPerWeek(), uncompletedLessons);
+        AiWorkerStudyPlanReq aiReq = new AiWorkerStudyPlanReq(req.getTargetDate().toString(), req.getHoursPerWeek(), uncompletedLessons, userId, courseId);
         String url = aiWorkerConfig.getBaseUrl() + "/api/v1/study-plan/generate";
         
         try {
@@ -109,7 +122,24 @@ public class StudentStudyPlanService {
                 throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR, "AI Worker trả về dữ liệu rỗng");
             }
 
-            String planDataJson = objectMapper.writeValueAsString(aiResponse.get("plan_data"));
+            // AI chỉ đề xuất — kiểm tra đủ bài/không lặp/đúng ngày/không vượt giờ tuần; sai thì dùng thuật toán cố định.
+            List<PlanDay> aiDays = null;
+            try {
+                aiDays = objectMapper.convertValue(aiResponse.get("plan_data"), new TypeReference<List<PlanDay>>() {});
+            } catch (IllegalArgumentException ex) {
+                log.warn("Lộ trình AI sai cấu trúc, dùng thuật toán cố định (userId={}, courseId={})", userId, courseId);
+            }
+            List<String> problems = aiDays == null ? List.of("Sai cấu trúc")
+                    : StudyPlanValidator.problems(aiDays, uncompletedLessons, today, req.getTargetDate(), req.getHoursPerWeek());
+            List<PlanDay> finalDays;
+            if (problems.isEmpty()) {
+                finalDays = StudyPlanValidator.normalize(aiDays, uncompletedLessons);
+            } else {
+                log.warn("Lộ trình AI không đạt kiểm tra ({} lỗi, ví dụ: {}) — dùng thuật toán cố định (userId={}, courseId={})",
+                        problems.size(), problems.get(0), userId, courseId);
+                finalDays = StudyPlanValidator.buildDeterministic(uncompletedLessons, today, req.getTargetDate(), req.getHoursPerWeek());
+            }
+            String planDataJson = objectMapper.writeValueAsString(finalDays);
 
             StudentStudyPlan plan = studyPlanRepository.findByUserIdAndCourseId(userId, courseId)
                     .orElseGet(() -> StudentStudyPlan.builder()
@@ -356,6 +386,8 @@ public class StudentStudyPlanService {
         private String targetDate;
         private Integer hoursPerWeek;
         private List<LessonInfo> remainingLessons;
+        private Long userId;
+        private Long courseId;
     }
 
     /** JSON shape khớp với planData đã lưu trong DB. */

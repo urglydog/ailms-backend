@@ -1,5 +1,6 @@
 package com.lms.material.service;
 
+import com.lms.common.util.SafeErrors;
 import net.javacrumbs.shedlock.spring.annotation.SchedulerLock;
 import com.lms.material.repository.projection.FlashcardDueCount;
 import com.lms.material.repository.FlashcardReviewRepository;
@@ -64,7 +65,7 @@ public class FlashcardNotificationJob {
                     notified++;
                 } catch (RuntimeException ex) {
                     // Một học viên lỗi không được làm hỏng nhắc nhở của những người còn lại.
-                    log.warn("Không gửi được nhắc ôn flashcard cho user {}: {}", due.userId(), ex.getMessage());
+                    log.warn("Không gửi được nhắc ôn flashcard cho user {}: {}", due.userId(), SafeErrors.scrub(ex));
                 }
             }
         }

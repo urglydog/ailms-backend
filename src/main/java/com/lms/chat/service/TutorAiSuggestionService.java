@@ -1,5 +1,6 @@
 package com.lms.chat.service;
 
+import com.lms.common.util.SafeErrors;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.lms.catalog.entity.Lesson;
@@ -133,7 +134,7 @@ public class TutorAiSuggestionService {
             row.setQuestions(objectMapper.writeValueAsString(questions));
             row.setStatus(LessonAiSuggestion.READY);
         } catch (Exception exc) {
-            log.warn("Sinh câu hỏi gợi ý AI thất bại cho bài {}: {}", row.getLessonId(), exc.getMessage());
+            log.warn("Sinh câu hỏi gợi ý AI thất bại cho bài {}: {}", row.getLessonId(), SafeErrors.scrub(exc));
             row.setAttempts(row.getAttempts() + 1);
             row.setStatus(LessonAiSuggestion.FAILED);
         }

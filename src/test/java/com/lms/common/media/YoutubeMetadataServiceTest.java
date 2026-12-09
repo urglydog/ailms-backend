@@ -91,11 +91,13 @@ class YoutubeMetadataServiceTest {
     @Test
     void fetchDurationSec_goiMangThatBai_nemInvalidRequestBoc() {
         when(restTemplate.getForObject(anyString(), org.mockito.Mockito.eq(JsonNode.class)))
-                .thenThrow(new ResourceAccessException("timeout"));
+                .thenThrow(new ResourceAccessException("I/O error on GET request for \"https://www.googleapis.com/youtube/v3/videos?key=SECRET-KEY-VALUE&id=x\": timeout"));
 
         assertThatThrownBy(() -> service.fetchDurationSec(VIDEO_ID))
                 .isInstanceOf(InvalidRequestException.class)
-                .hasMessageContaining("Không kiểm tra được video YouTube");
+                .hasMessageContaining("Không kiểm tra được video YouTube")
+                // Lỗi gốc chứa URL kèm khóa API: tuyệt đối không được lọt vào thông báo trả cho người dùng.
+                .satisfies(e -> org.assertj.core.api.Assertions.assertThat(e.getMessage()).doesNotContain("SECRET-KEY-VALUE").doesNotContain("key="));
     }
 
     @Test
@@ -104,6 +106,7 @@ class YoutubeMetadataServiceTest {
 
         assertThatThrownBy(() -> serviceKhongKey.fetchDurationSec(VIDEO_ID))
                 .isInstanceOf(InvalidRequestException.class)
-                .hasMessageContaining("YOUTUBE_API_KEY");
+                .hasMessageContaining("chưa kiểm tra được video YouTube")
+                .satisfies(e -> org.assertj.core.api.Assertions.assertThat(e.getMessage()).doesNotContain("YOUTUBE_API_KEY"));
     }
 }

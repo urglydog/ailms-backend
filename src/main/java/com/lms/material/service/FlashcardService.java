@@ -1,5 +1,6 @@
 package com.lms.material.service;
 
+import com.lms.common.util.SafeErrors;
 import com.lms.auth.entity.User;
 import com.lms.auth.repository.UserRepository;
 import com.lms.common.exception.AccessDeniedDomainException;
@@ -158,7 +159,7 @@ public class FlashcardService {
                 imported++;
             }
         } catch (Exception e) {
-            throw new IllegalArgumentException("Không đọc được file CSV: " + e.getMessage());
+            throw new IllegalArgumentException("Không đọc được file CSV. " + SafeErrors.forClient(e));
         }
 
         return new FlashcardDto.ImportResultRes(imported, errors);
@@ -207,7 +208,7 @@ public class FlashcardService {
                 imported++;
             }
         } catch (Exception e) {
-            throw new IllegalArgumentException("Không đọc được file .txt: " + e.getMessage());
+            throw new IllegalArgumentException("Không đọc được file .txt. " + SafeErrors.forClient(e));
         }
 
         return new FlashcardDto.ImportResultRes(imported, errors);

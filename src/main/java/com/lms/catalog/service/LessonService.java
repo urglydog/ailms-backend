@@ -1,5 +1,6 @@
 package com.lms.catalog.service;
 
+import com.lms.common.util.SafeErrors;
 import com.lms.catalog.dto.LessonDto.*;
 import com.lms.catalog.entity.Chapter;
 import com.lms.catalog.entity.Course;
@@ -130,6 +131,16 @@ public class LessonService {
         }
     }
 
+    /** MP4/MOV (ISO base media) luôn có hộp "ftyp" ở byte 4–7. */
+    static boolean hasIsoMediaSignature(Path file) {
+        try (InputStream in = Files.newInputStream(file)) {
+            byte[] head = in.readNBytes(12);
+            return head.length >= 8 && head[4] == 'f' && head[5] == 't' && head[6] == 'y' && head[7] == 'p';
+        } catch (IOException e) {
+            return false;
+        }
+    }
+
     /** F4.1 (UC34) — nạp MP4 trực tiếp lên B2, lấy durationSec thật bằng ffprobe. */
     @Transactional
     public Res uploadVideo(String instructorEmail, Long lessonId, MultipartFile file) {
@@ -152,7 +163,18 @@ public class LessonService {
             tempFile = Files.createTempFile("lesson-video-", ".mp4");
             file.transferTo(tempFile);
         } catch (IOException e) {
-            throw new InvalidRequestException("Không đọc được file video: " + e.getMessage());
+            throw new InvalidRequestException("Không đọc được file video. " + SafeErrors.forClient(e));
+        }
+
+        // Kiểm chữ ký thật của MP4/MOV (hộp "ftyp" ở byte 4–7), không tin đuôi file/Content-Type: file khác đổi tên .mp4 bị loại
+        // ngay, trước khi tốn công chạy ffprobe và tải lên kho lưu trữ.
+        if (!hasIsoMediaSignature(tempFile)) {
+            try {
+                Files.deleteIfExists(tempFile);
+            } catch (IOException ignored) {
+                // file tạm sẽ được dọn khi hệ điều hành làm sạch thư mục tạm
+            }
+            throw new InvalidRequestException("File này không phải video MP4 hợp lệ. Bạn vui lòng kiểm tra lại file rồi tải lên lần nữa.");
         }
 
         try {
@@ -177,7 +199,7 @@ public class LessonService {
             cacheEvictionHelper.evictCourseCacheAfterCommit(saved.getChapter().getCourse().getSlug());
             return mapToRes(saved);
         } catch (IOException e) {
-            throw new InvalidRequestException("Không tải được video lên kho lưu trữ: " + e.getMessage());
+            throw new InvalidRequestException("Không tải được video lên kho lưu trữ. " + SafeErrors.forClient(e));
         } finally {
             try {
                 Files.deleteIfExists(tempFile);

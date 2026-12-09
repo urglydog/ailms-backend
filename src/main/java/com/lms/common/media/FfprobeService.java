@@ -1,5 +1,6 @@
 package com.lms.common.media;
 
+import com.lms.common.util.SafeErrors;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.lms.common.exception.InvalidRequestException;
@@ -53,7 +54,7 @@ public class FfprobeService {
             if (e instanceof InterruptedException) {
                 Thread.currentThread().interrupt();
             }
-            throw new InvalidRequestException("Không đọc được thời lượng video: " + e.getMessage());
+            throw new InvalidRequestException("Không đọc được thời lượng video. " + SafeErrors.forClient(e));
         }
     }
 

@@ -31,6 +31,19 @@ public class DiscoveryQuotaService {
     @Value("${lms.quota.discovery-student-per-day}")
     private long studentPerDay;
 
+    /** Trợ lý AI của giảng viên: mỗi lượt hỏi tốn 1 lời gọi Gemini (kèm dữ liệu khóa học) nên cũng có hạn mức ngày. */
+    @Value("${lms.quota.instructor-ai-per-day:60}")
+    private long instructorPerDay = 60;
+
+    public void consumeInstructor(Long userId) {
+        String key = "instructor_ai_quota:user:" + LocalDate.now() + ":" + userId;
+        Duration untilMidnight = Duration.between(LocalDateTime.now(), LocalDate.now().plusDays(1).atStartOfDay());
+        if (increment(key, untilMidnight) > instructorPerDay) {
+            throw new QuotaExceededException("Bạn đã dùng hết " + instructorPerDay
+                    + " lượt hỏi trợ lý AI hôm nay. Lượt mới sẽ có lúc 0h.");
+        }
+    }
+
     /** Khách (không đăng nhập) — đếm theo IP. */
     public void consumeGuest(String ip) {
         String key = GUEST_PREFIX + (ip == null || ip.isBlank() ? "unknown" : ip);

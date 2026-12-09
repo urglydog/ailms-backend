@@ -1,5 +1,6 @@
 package com.lms.report.service;
 
+import com.lms.common.util.SafeErrors;
 import net.javacrumbs.shedlock.spring.annotation.SchedulerLock;
 import java.time.LocalDateTime;
 import lombok.RequiredArgsConstructor;
@@ -27,7 +28,7 @@ public class FinanceReportJob {
                 log.info("Đã tạo {} báo cáo tài chính định kỳ", n);
             }
         } catch (RuntimeException e) {
-            log.error("Lỗi tạo báo cáo tài chính định kỳ: {}", e.getMessage());
+            log.error("Lỗi tạo báo cáo tài chính định kỳ: {}", SafeErrors.scrub(e));
         }
     }
 }

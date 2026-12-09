@@ -1,5 +1,6 @@
 package com.lms.invoice.service;
 
+import com.lms.common.util.SafeErrors;
 import net.javacrumbs.shedlock.spring.annotation.SchedulerLock;
 import com.lms.invoice.entity.Invoice;
 import com.lms.invoice.repository.InvoiceRepository;
@@ -31,7 +32,7 @@ public class InvoiceTokenBackfillJob {
                 log.info("Đã cấp mã truy cập cho {} chứng từ cũ", n);
             }
         } catch (RuntimeException e) {
-            log.error("Lỗi cấp mã truy cập chứng từ: {}", e.getMessage());
+            log.error("Lỗi cấp mã truy cập chứng từ: {}", SafeErrors.scrub(e));
         }
     }
 

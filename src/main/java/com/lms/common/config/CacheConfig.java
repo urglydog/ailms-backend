@@ -1,5 +1,6 @@
 package com.lms.common.config;
 
+import com.lms.common.util.SafeErrors;
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.SerializationFeature;
@@ -70,22 +71,22 @@ public class CacheConfig implements CachingConfigurer {
         return new SimpleCacheErrorHandler() {
             @Override
             public void handleCacheGetError(RuntimeException exception, Cache cache, Object key) {
-                log.error("Redis unreachable on GET for cache '{}', key '{}', falling back to DB: {}", cache.getName(), key, exception.getMessage());
+                log.error("Redis unreachable on GET for cache '{}', key '{}', falling back to DB: {}", cache.getName(), key, SafeErrors.scrub(exception));
             }
 
             @Override
             public void handleCachePutError(RuntimeException exception, Cache cache, Object key, Object value) {
-                log.error("Redis unreachable on PUT for cache '{}', key '{}': {}", cache.getName(), key, exception.getMessage());
+                log.error("Redis unreachable on PUT for cache '{}', key '{}': {}", cache.getName(), key, SafeErrors.scrub(exception));
             }
 
             @Override
             public void handleCacheEvictError(RuntimeException exception, Cache cache, Object key) {
-                log.error("Redis unreachable on EVICT for cache '{}', key '{}': {}", cache.getName(), key, exception.getMessage());
+                log.error("Redis unreachable on EVICT for cache '{}', key '{}': {}", cache.getName(), key, SafeErrors.scrub(exception));
             }
 
             @Override
             public void handleCacheClearError(RuntimeException exception, Cache cache) {
-                log.error("Redis unreachable on CLEAR for cache '{}': {}", cache.getName(), exception.getMessage());
+                log.error("Redis unreachable on CLEAR for cache '{}': {}", cache.getName(), SafeErrors.scrub(exception));
             }
         };
     }

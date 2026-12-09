@@ -1,5 +1,6 @@
 package com.lms.auth.service;
 
+import com.lms.common.util.SafeErrors;
 import com.google.api.client.googleapis.auth.oauth2.GoogleIdToken;
 import com.lms.auth.dto.AuthRequestDto.*;
 import com.lms.auth.dto.AuthResponseDto.*;
@@ -52,6 +53,8 @@ public class AuthService {
     private final GoogleOAuthProvider googleOAuthProvider;
     private final HttpServletRequest request;
     private final ObjectMapper objectMapper;
+    private final LoginAuditService loginAuditService;
+    private final MfaService mfaService;
 
     @Value("${google.oauth.mobile-redirect-uri}")
     private String googleMobileRedirectUri;
@@ -71,6 +74,24 @@ public class AuthService {
     private static final String GOOGLE_MOBILE_CODE_PREFIX = "oauth:google:mobile_code:";
     /** Task 10: Hash {email} -> {refreshToken: JSON{deviceName,ip,lastActiveAt}} — chỉ phục vụ hiển thị danh sách thiết bị, tách biệt khỏi cơ chế xác thực refresh token. */
     private static final String USER_SESSIONS_PREFIX = "user_sessions:";
+    /** Dấu vết refresh token đã được xoay vòng: {băm → email|thời điểm}. Dùng lại token đã xoay sau thời gian ân hạn = nghi bị đánh cắp. */
+    private static final String ROTATED_REFRESH_PREFIX = "refresh_rotated:";
+    private static final long ROTATED_GRACE_MILLIS = 120_000L;
+    private static final String LOGIN_FAIL_IP_PREFIX = "login_fail_ip:";
+    private static final int MAX_LOGIN_FAILS_PER_IP = 30;
+
+    /**
+     * Khóa Redis của refresh token là SHA-256 của token, không phải token thô: ai đọc được Redis (sao lưu, dump, quản trị
+     * viên) cũng không lấy được token dùng được. Chuỗi băm một chiều nên chỉ dùng để tra, không khôi phục được.
+     */
+    static String tokenId(String token) {
+        try {
+            byte[] d = java.security.MessageDigest.getInstance("SHA-256").digest(token.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+            return java.util.HexFormat.of().formatHex(d);
+        } catch (java.security.NoSuchAlgorithmException e) {
+            throw new IllegalStateException("SHA-256 không khả dụng", e);
+        }
+    }
 
     /**
      * B1 Đăng ký: Lưu tạm thông tin user vào Redis chờ xác thực OTP.
@@ -119,12 +140,27 @@ public class AuthService {
      * BR-AUTH-04: Sinh và lưu Refresh Token vào Redis
      */
     public TokenRes login(LoginReq req) {
-        String failKey = LOGIN_FAIL_PREFIX + req.email();
+        // Chuẩn hóa email: "A@x.com" và "a@x.com" là cùng một tài khoản nên phải dùng chung bộ đếm sai mật khẩu
+        // (trước đây đổi chữ hoa/thường là có thêm 5 lần thử).
+        String emailKey = req.email() == null ? "" : req.email().strip().toLowerCase(java.util.Locale.ROOT);
+        String failKey = LOGIN_FAIL_PREFIX + emailKey;
+        String ip = extractClientIp();
+        String ua = request.getHeader("User-Agent");
+
+        // Một IP thử quá nhiều email/mật khẩu khác nhau (dò hàng loạt) cũng bị tạm chặn.
+        if (ip != null && !ip.isBlank()) {
+            String ipFails = redisTemplate.opsForValue().get(LOGIN_FAIL_IP_PREFIX + ip);
+            if (ipFails != null && Integer.parseInt(ipFails) >= MAX_LOGIN_FAILS_PER_IP) {
+                loginAuditService.record(emailKey, false, "LOCKED_IP", ip, ua);
+                throw new LockedException("Có quá nhiều lần đăng nhập không thành công từ địa chỉ mạng của bạn. Vui lòng thử lại sau 15 phút.");
+            }
+        }
 
         String failCountStr = redisTemplate.opsForValue().get(failKey);
         int failCount = failCountStr != null ? Integer.parseInt(failCountStr) : 0;
 
         if (failCount >= 5) {
+            loginAuditService.record(emailKey, false, "LOCKED_EMAIL", ip, ua);
             throw new LockedException("Tài khoản đã bị tạm khóa do nhập sai mật khẩu 5 lần. Vui lòng thử lại sau 15 phút.");
         }
 
@@ -135,20 +171,59 @@ public class AuthService {
 
             // Đăng nhập thành công -> Xóa đếm login fail (BR-AUTH-03)
             redisTemplate.delete(failKey);
+            loginAuditService.record(emailKey, true, "OK", ip, ua);
 
-            return generateTokens(authentication);
+            return issueTokensOrMfaChallenge(authentication);
 
         } catch (BadCredentialsException ex) {
             // Tăng số lần fail
             Long currentFails = redisTemplate.opsForValue().increment(failKey);
             redisTemplate.expire(failKey, Duration.ofMinutes(15));
-            
+            if (ip != null && !ip.isBlank()) {
+                redisTemplate.opsForValue().increment(LOGIN_FAIL_IP_PREFIX + ip);
+                redisTemplate.expire(LOGIN_FAIL_IP_PREFIX + ip, Duration.ofMinutes(15));
+            }
+            loginAuditService.record(emailKey, false, "BAD_CREDENTIALS", ip, ua);
+
             if (currentFails != null && currentFails >= 5) {
                 // Có thể tích hợp thêm EmailService gửi cảnh báo tại đây
                 throw new LockedException("Bạn đã nhập sai mật khẩu 5 lần. Tài khoản bị tạm khóa 15 phút.");
             }
             throw new BusinessRuleViolationException("Email hoặc mật khẩu không chính xác. Bạn còn " + (5 - currentFails) + " lần thử.");
         }
+    }
+
+    /**
+     * Cổng chung cho MỌI đường cấp token sau khi đã chứng minh danh tính bằng yếu tố thứ nhất (mật khẩu, Google, OTP đặt lại
+     * mật khẩu): tài khoản đã bật xác thực hai bước thì chưa cấp token mà trả mã tạm để người dùng nhập mã 6 số.
+     */
+    private TokenRes issueTokensOrMfaChallenge(Authentication authentication) {
+        CustomUserDetails details = (CustomUserDetails) authentication.getPrincipal();
+        if (mfaService.isEnabled(details.getEmail())) {
+            return TokenRes.mfaChallenge(mfaService.startLoginChallenge(details.getEmail()));
+        }
+        return generateTokens(authentication);
+    }
+
+    /** Bước đăng nhập thứ hai: mã tạm + mã 6 số (hoặc mã khôi phục) → token thật. */
+    public TokenRes verifyMfaLogin(com.lms.auth.dto.AuthRequestDto.MfaVerifyReq req) {
+        String ip = extractClientIp();
+        String ua = request.getHeader("User-Agent");
+        String email;
+        try {
+            email = mfaService.completeLoginChallenge(req.mfaToken(), req.code());
+        } catch (BusinessRuleViolationException | LockedException ex) {
+            loginAuditService.record("(mfa)", false, ex instanceof LockedException ? "MFA_LOCKED" : "MFA_BAD_CODE", ip, ua);
+            throw ex;
+        }
+        User user = userRepository.findByEmail(email).orElseThrow(() -> new ResourceNotFoundException("User", email));
+        if (Boolean.FALSE.equals(user.getIsActive())) {
+            throw new BusinessRuleViolationException("Tài khoản của bạn hiện đang bị khóa. Vui lòng liên hệ bộ phận hỗ trợ.");
+        }
+        loginAuditService.record(email.toLowerCase(java.util.Locale.ROOT), true, "MFA_OK", ip, ua);
+        Authentication authentication = new UsernamePasswordAuthenticationToken(
+                new CustomUserDetails(user), null, new CustomUserDetails(user).getAuthorities());
+        return generateTokens(authentication);
     }
 
     private TokenRes generateTokens(Authentication authentication) {
@@ -158,17 +233,18 @@ public class AuthService {
         CustomUserDetails userDetails = (CustomUserDetails) authentication.getPrincipal();
         
         // Lưu Refresh Token vào Redis với TTL 7 ngày (BR-AUTH-04)
-        redisTemplate.opsForValue().set(REFRESH_TOKEN_PREFIX + refreshToken, userDetails.getEmail(), Duration.ofDays(7));
-        redisTemplate.opsForSet().add(USER_TOKENS_PREFIX + userDetails.getEmail(), refreshToken);
+        String tokenId = tokenId(refreshToken);
+        redisTemplate.opsForValue().set(REFRESH_TOKEN_PREFIX + tokenId, userDetails.getEmail(), Duration.ofDays(7));
+        redisTemplate.opsForSet().add(USER_TOKENS_PREFIX + userDetails.getEmail(), tokenId);
         redisTemplate.expire(USER_TOKENS_PREFIX + userDetails.getEmail(), Duration.ofDays(7));
 
-        recordSessionMeta(userDetails.getEmail(), refreshToken);
+        recordSessionMeta(userDetails.getEmail(), tokenId);
 
         return new TokenRes(accessToken, refreshToken);
     }
 
     /** Task 10: ghi lại thiết bị/IP cho phiên này — best-effort, không được làm hỏng luồng đăng nhập nếu lỗi. */
-    private void recordSessionMeta(String email, String refreshToken) {
+    private void recordSessionMeta(String email, String tokenId) {
         try {
             String userAgent = request.getHeader("User-Agent");
             String ip = extractClientIp();
@@ -176,10 +252,10 @@ public class AuthService {
             meta.put("deviceName", parseDeviceName(userAgent));
             meta.put("ip", ip != null ? ip : "");
             meta.put("lastActiveAt", java.time.LocalDateTime.now().toString());
-            redisTemplate.opsForHash().put(USER_SESSIONS_PREFIX + email, refreshToken, objectMapper.writeValueAsString(meta));
+            redisTemplate.opsForHash().put(USER_SESSIONS_PREFIX + email, tokenId, objectMapper.writeValueAsString(meta));
             redisTemplate.expire(USER_SESSIONS_PREFIX + email, Duration.ofDays(7));
         } catch (Exception e) {
-            log.warn("Không thể ghi session metadata cho {}: {}", email, e.getMessage());
+            log.warn("Không thể ghi session metadata cho {}: {}", email, SafeErrors.scrub(e));
         }
     }
 
@@ -205,15 +281,28 @@ public class AuthService {
     }
 
     public TokenRes refreshToken(RefreshTokenReq req) {
-        String email = redisTemplate.opsForValue().get(REFRESH_TOKEN_PREFIX + req.refreshToken());
-        
-        if (email == null || !jwtTokenProvider.validateToken(req.refreshToken())) {
+        String tokenId = tokenId(req.refreshToken());
+        String email = redisTemplate.opsForValue().get(REFRESH_TOKEN_PREFIX + tokenId);
+        boolean legacyRawKey = false;
+        if (email == null) {
+            // Token cấp trước khi băm khóa Redis (09/12/2026) vẫn còn hiệu lực tối đa 7 ngày: tra thêm khóa cũ để không bắt
+            // mọi người đăng nhập lại; token mới cấp từ giờ luôn dùng khóa băm.
+            email = redisTemplate.opsForValue().get(REFRESH_TOKEN_PREFIX + req.refreshToken());
+            legacyRawKey = email != null;
+        }
+
+        if (email == null) {
+            detectRefreshTokenReuse(tokenId, req.refreshToken());
+            throw new BusinessRuleViolationException("Refresh Token không hợp lệ hoặc đã hết hạn.");
+        }
+        if (!jwtTokenProvider.validateToken(req.refreshToken())) {
             throw new BusinessRuleViolationException("Refresh Token không hợp lệ hoặc đã hết hạn.");
         }
 
         // Lấy lại UserDetails để cấp token mới
-        User user = userRepository.findByEmail(email)
-                .orElseThrow(() -> new ResourceNotFoundException("User", email));
+        final String tokenOwner = email;
+        User user = userRepository.findByEmail(tokenOwner)
+                .orElseThrow(() -> new ResourceNotFoundException("User", tokenOwner));
                 
         if (!user.getIsActive()) {
             throw new LockedException("Tài khoản đã bị khóa.");
@@ -231,18 +320,59 @@ public class AuthService {
         // khoản còn hoạt động — số "thiết bị" phình vô hạn theo số lần refresh, không phản ánh số
         // thiết bị thật. Giờ dọn cả 2 nơi trước khi sinh token mới, token cũ KHÔNG còn hiện trong
         // danh sách thiết bị nữa sau khi rotate.
-        redisTemplate.delete(REFRESH_TOKEN_PREFIX + req.refreshToken());
-        redisTemplate.opsForSet().remove(USER_TOKENS_PREFIX + email, req.refreshToken());
-        redisTemplate.opsForHash().delete(USER_SESSIONS_PREFIX + email, req.refreshToken());
+        redisTemplate.delete(REFRESH_TOKEN_PREFIX + tokenId);
+        redisTemplate.opsForSet().remove(USER_TOKENS_PREFIX + email, tokenId);
+        redisTemplate.opsForHash().delete(USER_SESSIONS_PREFIX + email, tokenId);
+        if (legacyRawKey) {
+            redisTemplate.delete(REFRESH_TOKEN_PREFIX + req.refreshToken());
+            redisTemplate.opsForSet().remove(USER_TOKENS_PREFIX + email, req.refreshToken());
+            redisTemplate.opsForHash().delete(USER_SESSIONS_PREFIX + email, req.refreshToken());
+        }
+        // Ghi dấu "token này đã được xoay vòng" để nhận ra việc dùng lại token cũ (xem detectRefreshTokenReuse).
+        redisTemplate.opsForValue().set(ROTATED_REFRESH_PREFIX + tokenId, email + "|" + System.currentTimeMillis(), Duration.ofDays(7));
         return generateTokens(authentication);
     }
 
-    public void logout(String refreshToken) {
-        String email = redisTemplate.opsForValue().get(REFRESH_TOKEN_PREFIX + refreshToken);
-        if (email != null) {
-            redisTemplate.opsForSet().remove(USER_TOKENS_PREFIX + email, refreshToken);
-            redisTemplate.opsForHash().delete(USER_SESSIONS_PREFIX + email, refreshToken);
+    /**
+     * Refresh token không còn trong Redis nhưng từng được xoay vòng: có 2 khả năng — (1) hai tab/lần gọi chạy đồng thời và
+     * lần thứ hai mang token cũ (hợp lệ, xảy ra trong vài giây), hoặc (2) token bị đánh cắp và kẻ lấy cắp dùng lại sau khi
+     * chủ thật đã xoay sang token mới. Trong thời gian ân hạn chỉ từ chối; sau đó coi là nghi bị đánh cắp và thu hồi MỌI phiên
+     * của tài khoản (buộc đăng nhập lại ở tất cả thiết bị).
+     */
+    private void detectRefreshTokenReuse(String tokenId, String rawToken) {
+        String marker = redisTemplate.opsForValue().get(ROTATED_REFRESH_PREFIX + tokenId);
+        if (marker == null || !jwtTokenProvider.validateToken(rawToken)) {
+            return;
         }
+        int bar = marker.lastIndexOf('|');
+        if (bar <= 0) {
+            return;
+        }
+        String owner = marker.substring(0, bar);
+        long rotatedAt;
+        try {
+            rotatedAt = Long.parseLong(marker.substring(bar + 1));
+        } catch (NumberFormatException e) {
+            return;
+        }
+        if (System.currentTimeMillis() - rotatedAt > ROTATED_GRACE_MILLIS) {
+            log.warn("Phát hiện dùng lại refresh token đã xoay vòng của {} — thu hồi mọi phiên", SafeErrors.maskEmail(owner));
+            logoutAllDevices(owner);
+            redisTemplate.delete(ROTATED_REFRESH_PREFIX + tokenId);
+        }
+    }
+
+    public void logout(String refreshToken) {
+        String tokenId = tokenId(refreshToken);
+        String email = redisTemplate.opsForValue().get(REFRESH_TOKEN_PREFIX + tokenId);
+        if (email == null) {
+            email = redisTemplate.opsForValue().get(REFRESH_TOKEN_PREFIX + refreshToken); // token cấp trước khi băm khóa
+        }
+        if (email != null) {
+            redisTemplate.opsForSet().remove(USER_TOKENS_PREFIX + email, tokenId, refreshToken);
+            redisTemplate.opsForHash().delete(USER_SESSIONS_PREFIX + email, tokenId, refreshToken);
+        }
+        redisTemplate.delete(REFRESH_TOKEN_PREFIX + tokenId);
         redisTemplate.delete(REFRESH_TOKEN_PREFIX + refreshToken);
     }
 
@@ -271,7 +401,7 @@ public class AuthService {
                 java.util.Map<String, String> meta = objectMapper.readValue((String) value, java.util.Map.class);
                 result.add(meta);
             } catch (Exception e) {
-                log.warn("Bỏ qua session metadata hỏng cho {}: {}", email, e.getMessage());
+                log.warn("Bỏ qua session metadata hỏng cho {}: {}", email, SafeErrors.scrub(e));
             }
         }
         result.sort((a, b) -> b.getOrDefault("lastActiveAt", "").compareTo(a.getOrDefault("lastActiveAt", "")));
@@ -361,7 +491,7 @@ public class AuthService {
         Authentication authentication = new UsernamePasswordAuthenticationToken(
                 new CustomUserDetails(user), null, new CustomUserDetails(user).getAuthorities());
 
-        return generateTokens(authentication);
+        return issueTokensOrMfaChallenge(authentication);
     }
 
     /** Tài khoản Google không có mật khẩu (BR-AUTH-01) — mọi luồng đặt lại mật khẩu (OTP, link Admin)
@@ -464,7 +594,7 @@ public class AuthService {
         Authentication authentication = new UsernamePasswordAuthenticationToken(
                 new CustomUserDetails(user), null, new CustomUserDetails(user).getAuthorities());
 
-        return generateTokens(authentication);
+        return issueTokensOrMfaChallenge(authentication);
     }
 
     /**

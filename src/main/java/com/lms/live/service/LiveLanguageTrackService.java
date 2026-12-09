@@ -1,5 +1,6 @@
 package com.lms.live.service;
 
+import com.lms.common.util.SafeErrors;
 import com.lms.auth.entity.User;
 import com.lms.common.config.AiWorkerConfig;
 import com.lms.common.config.LiveKitConfig;
@@ -196,7 +197,7 @@ public class LiveLanguageTrackService {
                     aiWorkerConfig.getBaseUrl() + "/admin/live-tracks/" + track.getId() + "/start", entity, Void.class);
         } catch (RestClientException e) {
             throw new ExternalServiceException(
-                    "Không mở được luồng lồng tiếng thời gian thực, thử lại sau ít phút: " + e.getMessage());
+                    "Không mở được luồng lồng tiếng thời gian thực. " + SafeErrors.forClient(e));
         }
     }
 
@@ -212,7 +213,7 @@ public class LiveLanguageTrackService {
                     aiWorkerConfig.getBaseUrl() + "/admin/live-tracks/" + trackId + "/stop", entity, Void.class);
         } catch (RestClientException e) {
             log.warn("Khong bao duoc AI Worker dung Translation Agent cho track {} (khong anh huong trang thai DB): {}",
-                    trackId, e.getMessage());
+                    trackId, SafeErrors.scrub(e));
         }
     }
 

@@ -1,5 +1,6 @@
 package com.lms.communication.service;
 
+import com.lms.common.util.SafeErrors;
 import com.lms.auth.entity.User;
 import com.lms.auth.repository.UserRepository;
 import com.lms.catalog.entity.Lesson;
@@ -166,17 +167,42 @@ public class AssignmentService {
             String originalName = file.getOriginalFilename() != null ? file.getOriginalFilename() : "bai-nop";
             String sanitized = originalName.replaceAll("[^A-Za-z0-9._-]", "_");
             String key = "assignment-submissions/" + assignmentId + "/" + student.getId() + "/" + UUID.randomUUID() + "-" + sanitized;
+            // Nhận diện loại thật bằng nội dung (Tika), KHÔNG tin Content-Type/đuôi file do trình duyệt khai: file HTML/SVG/script
+            // nộp dưới dạng "bài làm" sẽ chạy được trong trình duyệt của giảng viên khi họ mở link xem bài.
+            String detectedType;
+            try (InputStream probe = file.getInputStream()) {
+                detectedType = TIKA.detect(probe);
+            } catch (IOException e) {
+                throw new InvalidRequestException("Không đọc được file nộp bài. " + SafeErrors.forClient(e));
+            }
+            if (isActiveContentType(detectedType)) {
+                throw new InvalidRequestException(
+                        "Hệ thống không nhận file dạng trang web hoặc mã thực thi (HTML, SVG, XML, JavaScript). "
+                                + "Bạn vui lòng nộp file PDF, hình ảnh, văn bản hoặc nén thành file ZIP.");
+            }
             String url;
             try (InputStream in = file.getInputStream()) {
-                url = storageService.upload(key, in, file.getSize(), file.getContentType());
+                url = storageService.upload(key, in, file.getSize(), detectedType);
             } catch (IOException e) {
-                throw new InvalidRequestException("Không tải được file nộp bài: " + e.getMessage());
+                throw new InvalidRequestException("Không tải được file nộp bài. " + SafeErrors.forClient(e));
             }
             submission.setFileUrl(url);
             submission.setFileName(originalName);
         }
 
         return toSubmissionRes(submissionRepository.save(submission));
+    }
+
+    private static final org.apache.tika.Tika TIKA = new org.apache.tika.Tika();
+
+    /** Loại nội dung có thể chạy script khi được mở trực tiếp trong trình duyệt. */
+    static boolean isActiveContentType(String mime) {
+        if (mime == null) {
+            return false;
+        }
+        String m = mime.toLowerCase(java.util.Locale.ROOT);
+        return m.contains("html") || m.contains("svg") || m.contains("xml")
+                || m.contains("javascript") || m.contains("ecmascript") || m.equals("application/x-sh");
     }
 
     private Lesson loadOwnedLesson(String instructorEmail, Long lessonId) {
