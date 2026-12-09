@@ -249,4 +249,94 @@ class QuizProctoringTest {
                 .isInstanceOf(AccessDeniedDomainException.class);
         verify(proctoringFrameClient, never()).analyze(any());
     }
+
+    // ---------- giám sát v2: chống ghi dồn, cắt detail, GAZE_UNKNOWN, hạn mức khung hình ----------
+
+    @Test
+    void cungLoaiViPhamTrongCuaSoChongGhiDon_chiGhiMotLan() {
+        when(quizAttemptRepository.findByIdForUpdate(1L)).thenReturn(Optional.of(attempt));
+        QuizAttemptViolation truoc = new QuizAttemptViolation();
+        truoc.setType("TAB_SWITCH");
+        org.springframework.test.util.ReflectionTestUtils.setField(truoc, "createdAt", java.time.LocalDateTime.now().minusSeconds(3));
+        when(quizAttemptViolationRepository.findFirstByAttempt_IdAndTypeOrderByCreatedAtDesc(1L, "TAB_SWITCH"))
+                .thenReturn(Optional.of(truoc));
+
+        QuizAttemptDto.ViolationRes res = service.recordViolation("hs@example.com", 1L, violation("TAB_SWITCH"));
+
+        assertThat(res.violationCount()).isZero();
+        verify(quizAttemptViolationRepository, never()).save(any());
+    }
+
+    @Test
+    void viPhamCuDaQuaCuaSoChongGhiDon_vanDuocGhi() {
+        when(quizAttemptRepository.findByIdForUpdate(1L)).thenReturn(Optional.of(attempt));
+        QuizAttemptViolation truoc = new QuizAttemptViolation();
+        truoc.setType("TAB_SWITCH");
+        org.springframework.test.util.ReflectionTestUtils.setField(truoc, "createdAt", java.time.LocalDateTime.now().minusSeconds(60));
+        when(quizAttemptViolationRepository.findFirstByAttempt_IdAndTypeOrderByCreatedAtDesc(1L, "TAB_SWITCH"))
+                .thenReturn(Optional.of(truoc));
+
+        QuizAttemptDto.ViolationRes res = service.recordViolation("hs@example.com", 1L, violation("TAB_SWITCH"));
+
+        assertThat(res.violationCount()).isEqualTo(1);
+        verify(quizAttemptViolationRepository).save(any());
+    }
+
+    @Test
+    void detailDoTrinhDuyetGui_biCatNgan_vaDanNhanNguonClient() {
+        when(quizAttemptRepository.findByIdForUpdate(1L)).thenReturn(Optional.of(attempt));
+        String dai = "x".repeat(5000);
+
+        service.recordViolation("hs@example.com", 1L, new QuizAttemptDto.ViolationReq("TAB_SWITCH", dai, 5));
+
+        ArgumentCaptor<QuizAttemptViolation> saved = ArgumentCaptor.forClass(QuizAttemptViolation.class);
+        verify(quizAttemptViolationRepository).save(saved.capture());
+        assertThat(saved.getValue().getDetail()).hasSize(QuizService.MAX_VIOLATION_DETAIL);
+        assertThat(saved.getValue().getSource()).isEqualTo("CLIENT");
+    }
+
+    @Test
+    void huongNhinUnknown_chiLaGoiY_khongCongSoDemVaGhiNhanNguonFrame() {
+        when(quizAttemptRepository.findById(5L)).thenReturn(Optional.of(attempt));
+        when(quizAttemptRepository.findByIdForUpdate(5L)).thenReturn(Optional.of(attempt));
+        Map<String, Object> ai = new HashMap<>();
+        ai.put("person_count", 1);
+        ai.put("gaze_direction", "unknown");
+        when(proctoringFrameClient.analyze(any())).thenReturn(ai);
+
+        QuizAttemptDto.ProctorFrameRes res = service.analyzeProctorFrame("hs@example.com", 5L, frame());
+
+        assertThat(res.violationCount()).isZero();
+        ArgumentCaptor<QuizAttemptViolation> saved = ArgumentCaptor.forClass(QuizAttemptViolation.class);
+        verify(quizAttemptViolationRepository).save(saved.capture());
+        assertThat(saved.getValue().getType()).isEqualTo("GAZE_UNKNOWN");
+        assertThat(saved.getValue().getSource()).isEqualTo("FRAME");
+    }
+
+    @Test
+    void guiKhungHinhDonDap_khungThuHaiBiBoQua_khongGoiAiLanHai() {
+        when(quizAttemptRepository.findById(5L)).thenReturn(Optional.of(attempt));
+        Map<String, Object> ai = new HashMap<>();
+        ai.put("person_count", 1);
+        ai.put("gaze_direction", "screen");
+        when(proctoringFrameClient.analyze(any())).thenReturn(ai);
+
+        service.analyzeProctorFrame("hs@example.com", 5L, frame());
+        QuizAttemptDto.ProctorFrameRes second = service.analyzeProctorFrame("hs@example.com", 5L, frame());
+
+        assertThat(second.flagged()).isFalse();
+        assertThat(second.personCount()).isNull();
+        verify(proctoringFrameClient, org.mockito.Mockito.times(1)).analyze(any());
+    }
+
+    @Test
+    void vuotHanMucKhungHinhMoiLuotThi_biBoQua() {
+        proctoringSettings.setFrameMaxPerAttempt(0);
+        when(quizAttemptRepository.findById(5L)).thenReturn(Optional.of(attempt));
+
+        QuizAttemptDto.ProctorFrameRes res = service.analyzeProctorFrame("hs@example.com", 5L, frame());
+
+        assertThat(res.flagged()).isFalse();
+        verify(proctoringFrameClient, never()).analyze(any());
+    }
 }

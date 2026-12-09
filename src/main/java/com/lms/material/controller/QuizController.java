@@ -130,8 +130,10 @@ public class QuizController {
 
     @GetMapping("/quizzes/{quizId}/start-attempt")
     @PreAuthorize("hasAnyRole('STUDENT', 'INSTRUCTOR')")
-    public ResponseEntity<QuizAttemptDto.StartRes> startAttempt(Principal principal, @PathVariable Long quizId) {
-        return ResponseEntity.ok(quizService.startAttempt(principal.getName(), quizId));
+    public ResponseEntity<QuizAttemptDto.StartRes> startAttempt(
+            Principal principal, @PathVariable Long quizId,
+            @RequestHeader(value = "X-Client-Platform", required = false) String clientPlatform) {
+        return ResponseEntity.ok(quizService.startAttempt(principal.getName(), quizId, clientPlatform));
     }
 
     @PostMapping("/quizzes/attempts/{attemptId}/submit")

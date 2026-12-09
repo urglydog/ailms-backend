@@ -28,6 +28,7 @@ public interface QuizAttemptRepository extends JpaRepository<QuizAttempt, Long> 
 
     int countByQuiz_Id(Long quizId);
 
+
     /** UC-ANTICHEAT — màn hình "Giám sát thi" cho giảng viên. */
     List<QuizAttempt> findByQuiz_IdAndStatusOrderBySubmittedAtDesc(Long quizId, String status);
 

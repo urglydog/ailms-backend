@@ -27,8 +27,8 @@ public class ProctoringSettings {
     private boolean violationTypesEnforce = true;
 
     /** Danh sách loại (phân tách bằng dấu phẩy) chỉ ghi nhận, không cộng vào số đếm vi phạm / tự nộp bài. */
-    @Value("${proctoring.violation-types.advisory:EYE_GAZE_AWAY,LIP_MOVEMENT,TALKING_DETECTED,PHONE_DETECTED,BOOK_DETECTED,SOUND_DETECTED}")
-    private String violationTypesAdvisory = "EYE_GAZE_AWAY,LIP_MOVEMENT,TALKING_DETECTED,PHONE_DETECTED,BOOK_DETECTED,SOUND_DETECTED";
+    @Value("${proctoring.violation-types.advisory:EYE_GAZE_AWAY,LIP_MOVEMENT,TALKING_DETECTED,PHONE_DETECTED,BOOK_DETECTED,SOUND_DETECTED,GAZE_UNKNOWN}")
+    private String violationTypesAdvisory = "EYE_GAZE_AWAY,LIP_MOVEMENT,TALKING_DETECTED,PHONE_DETECTED,BOOK_DETECTED,SOUND_DETECTED,GAZE_UNKNOWN";
 
     @Value("${proctoring.frame.max-concurrent:8}")
     private int frameMaxConcurrent = 8;
@@ -38,6 +38,18 @@ public class ProctoringSettings {
 
     @Value("${proctoring.frame.read-timeout-ms:8000}")
     private int frameReadTimeoutMs = 8000;
+
+    /** Số khung hình webcam tối đa máy chủ nhận phân tích cho mỗi lượt thi (FE gửi ≥30 giây/lần nên 400 đủ cho ~3 giờ). */
+    @Value("${proctoring.frame.max-per-attempt:400}")
+    private int frameMaxPerAttempt = 400;
+
+    /** Khoảng cách tối thiểu giữa 2 khung hình của cùng lượt thi (ms); gửi dồn hơn thì bỏ qua. */
+    @Value("${proctoring.frame.min-interval-ms:10000}")
+    private int frameMinIntervalMs = 10000;
+
+    /** Cùng 1 loại vi phạm trong cửa sổ này (giây) chỉ ghi 1 lần; 0 = tắt chống ghi dồn. */
+    @Value("${proctoring.violation.dedupe-seconds:20}")
+    private int violationDedupeSeconds = 20;
 
     /** {@code true} nếu loại này chỉ để giảng viên xem, không tính vào số đếm tự nộp bài. */
     public boolean isAdvisory(String type) {

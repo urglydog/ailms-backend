@@ -53,6 +53,27 @@ public class QuizAttempt extends BaseEntity {
     @Column(name = "ai_risk_explanation", columnDefinition = "TEXT")
     private String aiRiskExplanation;
 
+    /** WEB | MOBILE — nền tảng thí sinh dùng khi bắt đầu lượt thi (header {@code X-Client-Platform}); dữ liệu cũ = WEB. */
+    @Column(name = "client_platform", nullable = false, length = 10)
+    private String clientPlatform = "WEB";
+
+    /** NONE | ACCEPTED | FALSE_POSITIVE | INVALIDATED — kết luận của giảng viên sau khi xem giám sát. */
+    @Column(name = "review_status", nullable = false, length = 20)
+    private String reviewStatus = "NONE";
+
+    @Column(name = "reviewed_by")
+    private Long reviewedBy;
+
+    @Column(name = "reviewed_at")
+    private LocalDateTime reviewedAt;
+
+    @Column(name = "review_note", length = 1000)
+    private String reviewNote;
+
+    /** Điểm máy chấm trước khi giảng viên sửa hoặc hủy kết quả; NULL = chưa bị sửa. */
+    @Column(name = "original_score", precision = 4, scale = 2)
+    private BigDecimal originalScore;
+
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "quiz_id", nullable = false)
     private Quiz quiz;

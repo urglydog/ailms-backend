@@ -479,8 +479,13 @@ public class QuizService {
         }
     }
 
-    @Transactional
     public QuizAttemptDto.StartRes startAttempt(String studentEmail, Long quizId) {
+        return startAttempt(studentEmail, quizId, null);
+    }
+
+    /** {@code clientPlatform}: giá trị header {@code X-Client-Platform} ("mobile" từ ứng dụng; thiếu/khác = WEB). */
+    @Transactional
+    public QuizAttemptDto.StartRes startAttempt(String studentEmail, Long quizId, String clientPlatform) {
         User student = userRepository.findByEmail(studentEmail)
                 .orElseThrow(() -> new ResourceNotFoundException("User", studentEmail));
         
@@ -551,7 +556,10 @@ public class QuizService {
 
         // Kiểm tra số lần thi
         if (quiz.getMaxAttempts() != null) {
-            long attemptCount = quizAttemptRepository.findByUser_EmailAndQuiz_Id(studentEmail, quiz.getId()).size();
+            // Lượt đã bị giảng viên hủy kết quả (INVALIDATED) không tính vào số lượt — học viên được thi lại.
+            long attemptCount = quizAttemptRepository.findByUser_EmailAndQuiz_Id(studentEmail, quiz.getId()).stream()
+                    .filter(a -> !"INVALIDATED".equals(a.getReviewStatus()))
+                    .count();
             if (attemptCount >= quiz.getMaxAttempts()) {
                 throw new AccessDeniedDomainException("Ban da het so luot lam bai thi nay (" + quiz.getMaxAttempts() + " luot)");
             }
@@ -571,6 +579,7 @@ public class QuizService {
         attempt.setCorrectCount(0);
         attempt.setSubmittedAt(LocalDateTime.now());
         attempt.setStatus("IN_PROGRESS");
+        attempt.setClientPlatform("mobile".equalsIgnoreCase(clientPlatform == null ? "" : clientPlatform.strip()) ? "MOBILE" : "WEB");
         attempt = quizAttemptRepository.save(attempt);
         
         List<QuizAttemptDto.QuestionDto> questionDtos = new ArrayList<>();
@@ -788,6 +797,7 @@ public class QuizService {
             Map.entry("MULTIPLE_FACES", "Phát hiện nhiều người"),
             Map.entry("HEAD_TURNED", "Quay đầu sang 1 bên"),
             Map.entry("GAZE_AWAY", "Ánh mắt rời màn hình"),
+            Map.entry("GAZE_UNKNOWN", "Không xác định được hướng nhìn" + HINT_SUFFIX),
             Map.entry("AUDIO_VOICE_DETECTED", "Phát hiện giọng nói kéo dài"),
             Map.entry("DEVTOOLS_OPEN", "Mở công cụ nhà phát triển (DevTools)"),
             Map.entry("COPY_PASTE_BLOCKED", "Cố gắng copy/paste hoặc chuột phải"),
@@ -842,6 +852,14 @@ public class QuizService {
      * thật thay cho {@code localStorage} trước đây (client-trust, mất sạch khi đóng tab). */
     @Transactional
     public QuizAttemptDto.ViolationRes recordViolation(String studentEmail, Long attemptId, QuizAttemptDto.ViolationReq req) {
+        return recordViolation(studentEmail, attemptId, req, "CLIENT");
+    }
+
+    /** {@code detail} do trình duyệt/ứng dụng gửi lên nên không tin được: cắt ngắn để không thể nhồi một đoạn văn dài
+     * giả làm "lời giải thích của AI". Màn giảng viên hiển thị kèm nhãn nguồn ({@code source}). */
+    static final int MAX_VIOLATION_DETAIL = 500;
+
+    private QuizAttemptDto.ViolationRes recordViolation(String studentEmail, Long attemptId, QuizAttemptDto.ViolationReq req, String source) {
         // Whitelist loại vi phạm (trước đây nhận mọi chuỗi). Tắt nhanh bằng PROCTORING_VIOLATION_TYPES_ENFORCE=false.
         if (proctoringSettings.isViolationTypesEnforce()
                 && (req.type() == null || !VIOLATION_LABEL_VI.containsKey(req.type()))) {
@@ -860,10 +878,24 @@ public class QuizService {
             return new QuizAttemptDto.ViolationRes(attempt.getViolationCount(), attempt.getQuiz().getMaxViolations(), false);
         }
 
+        // Chống ghi dồn: cùng 1 loại vi phạm trong cửa sổ ngắn chỉ ghi 1 lần (một sự kiện kéo dài, hoặc client lỗi
+        // gửi lặp, không được làm đầy hồ sơ hay đẩy học viên tới ngưỡng tự nộp bài).
+        int dedupeSec = proctoringSettings.getViolationDedupeSeconds();
+        if (dedupeSec > 0) {
+            var last = quizAttemptViolationRepository.findFirstByAttempt_IdAndTypeOrderByCreatedAtDesc(attemptId, req.type());
+            if (last.isPresent() && last.get().getCreatedAt() != null
+                    && java.time.Duration.between(last.get().getCreatedAt(), LocalDateTime.now()).getSeconds() < dedupeSec) {
+                return new QuizAttemptDto.ViolationRes(attempt.getViolationCount(), attempt.getQuiz().getMaxViolations(), false);
+            }
+        }
+
         QuizAttemptViolation violation = new QuizAttemptViolation();
         violation.setAttempt(attempt);
         violation.setType(req.type());
-        violation.setDetail(req.detail());
+        String rawDetail = req.detail();
+        violation.setDetail(rawDetail != null && rawDetail.length() > MAX_VIOLATION_DETAIL
+                ? rawDetail.substring(0, MAX_VIOLATION_DETAIL) : rawDetail);
+        violation.setSource(source);
         violation.setOffsetSec(req.clientOffsetSec());
         quizAttemptViolationRepository.save(violation);
 
@@ -880,6 +912,30 @@ public class QuizService {
         Integer maxViolations = attempt.getQuiz().getMaxViolations();
         boolean shouldAutoSubmit = maxViolations != null && newCount >= maxViolations;
         return new QuizAttemptDto.ViolationRes(newCount, maxViolations, shouldAutoSubmit);
+    }
+
+    /** Bộ đếm khung hình theo lượt thi: {tổng số đã nhận, thời điểm nhận gần nhất (ms)}. Nằm trong bộ nhớ nên mất khi
+     * khởi động lại — chấp nhận được vì đây chỉ là van chống lạm dụng chi phí Gemini, không phải dữ liệu nghiệp vụ. */
+    private final java.util.concurrent.ConcurrentHashMap<Long, long[]> frameCounters = new java.util.concurrent.ConcurrentHashMap<>();
+
+    private boolean frameQuotaAllows(Long attemptId) {
+        long nowMs = System.currentTimeMillis();
+        if (frameCounters.size() > 2000) {
+            frameCounters.values().removeIf(v -> nowMs - v[1] > 6 * 3_600_000L);
+        }
+        boolean[] allowed = {false};
+        frameCounters.compute(attemptId, (id, v) -> {
+            long[] cur = v == null ? new long[] {0, 0} : v;
+            boolean tooMany = cur[0] >= proctoringSettings.getFrameMaxPerAttempt();
+            boolean tooFast = cur[1] > 0 && nowMs - cur[1] < proctoringSettings.getFrameMinIntervalMs();
+            if (!tooMany && !tooFast) {
+                cur[0]++;
+                cur[1] = nowMs;
+                allowed[0] = true;
+            }
+            return cur;
+        });
+        return allowed[0];
     }
 
     /** UC-ANTICHEAT — xác minh khung hình webcam bằng Gemini Vision thật (đếm người + đánh giá
@@ -905,6 +961,11 @@ public class QuizService {
         Integer currentCount = counts[0];
         Integer maxViolationsNow = counts[1] < 0 ? null : counts[1];
 
+        if (!frameQuotaAllows(attemptId)) {
+            // Vượt hạn mức khung hình của lượt thi (hoặc gửi quá dày): bỏ qua, không tốn lời gọi Gemini.
+            return new QuizAttemptDto.ProctorFrameRes(null, null, false, currentCount, maxViolationsNow, false);
+        }
+
         Map<String, Object> payload = Map.of("image_base64", req.imageBase64(), "mime_type", req.mimeType());
         Map res = proctoringFrameClient.analyze(payload);
         if (res == null) {
@@ -915,14 +976,20 @@ public class QuizService {
         Integer personCount = res != null && res.get("person_count") != null ? ((Number) res.get("person_count")).intValue() : null;
         String gazeDirection = res != null ? (String) res.get("gaze_direction") : null;
 
-        boolean flagged = (personCount != null && personCount != 1) || (gazeDirection != null && !"screen".equals(gazeDirection));
+        // "unknown" = Gemini không xác định được hướng nhìn (ảnh mờ, ngược sáng...) — KHÔNG phải bằng chứng rời mắt.
+        // Trước đây bị tính thành GAZE_AWAY (cộng số đếm); giờ chỉ ghi dạng gợi ý GAZE_UNKNOWN khi có đúng 1 người.
+        boolean gazeUnknown = "unknown".equalsIgnoreCase(gazeDirection);
+        boolean gazeAway = gazeDirection != null && !"screen".equals(gazeDirection) && !gazeUnknown;
+        boolean peopleWrong = personCount != null && personCount != 1;
+        boolean flagged = peopleWrong || gazeAway || gazeUnknown;
         if (!flagged) {
             return new QuizAttemptDto.ProctorFrameRes(personCount, gazeDirection, false, currentCount, maxViolationsNow, false);
         }
 
         String type = personCount != null && personCount == 0 ? "NO_FACE"
                 : personCount != null && personCount > 1 ? "MULTIPLE_FACES"
-                : "GAZE_AWAY";
+                : gazeAway ? "GAZE_AWAY"
+                : "GAZE_UNKNOWN";
         // BUG THẬT (26/09/2026): trước đây `detail` chỉ lưu chuỗi kỹ thuật thô
         // "person_count=X, gaze_direction=Y" — bỏ phí hẳn `reasoning` (câu giải thích tự nhiên)
         // Gemini đã trả về, trong khi đây chính là phần "phân tích chi tiết của AI" giảng viên
@@ -931,7 +998,7 @@ public class QuizService {
         String detail = reasoning != null && !reasoning.isBlank() ? reasoning
                 : "Gemini Vision phát hiện bất thường (person_count=" + personCount + ", gaze_direction=" + gazeDirection + ")";
         QuizAttemptDto.ViolationRes violationRes = transactionTemplate.execute(status -> recordViolation(studentEmail, attemptId,
-                new QuizAttemptDto.ViolationReq(type, detail, req.clientOffsetSec())));
+                new QuizAttemptDto.ViolationReq(type, detail, req.clientOffsetSec()), "FRAME"));
 
         return new QuizAttemptDto.ProctorFrameRes(personCount, gazeDirection, true,
                 violationRes.violationCount(), violationRes.maxViolations(), violationRes.shouldAutoSubmit());
