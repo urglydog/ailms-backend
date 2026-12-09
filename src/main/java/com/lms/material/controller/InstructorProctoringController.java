@@ -146,14 +146,14 @@ public class InstructorProctoringController {
                 .reviewNote(attempt.getReviewNote())
                 .reviewedAt(attempt.getReviewedAt())
                 .score(attempt.getScore())
-                .originalScore(attempt.getOriginalScore())
+                .reviewScore(proctoringReviewService.reviewScoreOf(attemptId))
                 .videoUrl(recording != null ? recording.getVideoUrl() : null)
                 .durationSec(recording != null ? recording.getDurationSec() : null)
                 .violations(markers)
                 .build());
     }
 
-    /** Giảng viên chốt kết luận cho lượt thi: ACCEPT / FALSE_POSITIVE / INVALIDATE / SCORE_OVERRIDE / RESTORE. */
+    /** Giảng viên ghi nhận kết luận cho lượt thi: ACCEPT (có thể kèm điểm) / INVALIDATE / RESTORE (và FALSE_POSITIVE, SCORE_OVERRIDE cũ). Không đổi điểm học viên. */
     @PostMapping("/attempts/{attemptId}/review")
     public ResponseEntity<ProctoringReviewService.ReviewResult> review(
             Principal principal, @PathVariable Long attemptId, @RequestBody ReviewReq req) {
@@ -245,7 +245,8 @@ public class InstructorProctoringController {
         private String reviewNote;
         private LocalDateTime reviewedAt;
         private BigDecimal score;
-        private BigDecimal originalScore;
+        /** Điểm giảng viên ghi nhận (không đổi điểm thật của học viên); null nếu chưa ghi nhận. */
+        private BigDecimal reviewScore;
         private String videoUrl;
         private Integer durationSec;
         private List<ViolationMarkerDto> violations;

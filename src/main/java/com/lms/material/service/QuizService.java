@@ -557,10 +557,8 @@ public class QuizService {
 
         // Kiểm tra số lần thi
         if (quiz.getMaxAttempts() != null) {
-            // Lượt đã bị giảng viên hủy kết quả (INVALIDATED) không tính vào số lượt — học viên được thi lại.
-            long attemptCount = quizAttemptRepository.findByUser_EmailAndQuiz_Id(studentEmail, quiz.getId()).stream()
-                    .filter(a -> !"INVALIDATED".equals(a.getReviewStatus()))
-                    .count();
+            // Kết luận giám sát của giảng viên (kể cả "hủy kết quả") chỉ là ghi nhận, KHÔNG làm đổi số lượt đã làm của học viên.
+            long attemptCount = quizAttemptRepository.findByUser_EmailAndQuiz_Id(studentEmail, quiz.getId()).size();
             if (attemptCount >= quiz.getMaxAttempts()) {
                 throw new AccessDeniedDomainException("Ban da het so luot lam bai thi nay (" + quiz.getMaxAttempts() + " luot)");
             }

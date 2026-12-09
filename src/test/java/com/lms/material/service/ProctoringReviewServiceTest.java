@@ -5,6 +5,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.lenient;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -14,7 +15,6 @@ import com.lms.catalog.entity.Course;
 import com.lms.common.exception.AccessDeniedDomainException;
 import com.lms.common.exception.InvalidRequestException;
 import com.lms.common.service.NotificationService;
-import com.lms.enrollment.service.LessonProgressService;
 import com.lms.material.entity.MaterialGeneration;
 import com.lms.material.entity.ProctoringReviewLog;
 import com.lms.material.entity.Quiz;
@@ -44,7 +44,6 @@ class ProctoringReviewServiceTest {
     @Mock private QuizAttemptViolationRepository violationRepository;
     @Mock private ProctoringReviewLogRepository reviewLogRepository;
     @Mock private NotificationService notificationService;
-    @Mock private LessonProgressService lessonProgressService;
     @Spy private ProctoringSettings proctoringSettings = new ProctoringSettings();
     @InjectMocks private ProctoringReviewService service;
 
@@ -73,7 +72,7 @@ class ProctoringReviewServiceTest {
         attempt.setStatus("COMPLETED");
         attempt.setScore(new BigDecimal("8.50"));
         attempt.setViolationCount(2);
-        when(quizAttemptRepository.findByIdForUpdate(11L)).thenReturn(Optional.of(attempt));
+        lenient().when(quizAttemptRepository.findByIdForUpdate(11L)).thenReturn(Optional.of(attempt));
     }
 
     @Test
@@ -91,17 +90,17 @@ class ProctoringReviewServiceTest {
     }
 
     @Test
-    void huyKetQua_diemVeKhong_giuDiemGoc_vaBaoHocVien() {
+    void huyKetQua_chiGhiNhan_khongDoiDiemHayTrangThaiCuaHocVien_vaBaoHocVien() {
         var res = service.review("gv@example.com", 11L, "INVALIDATE", "Có người thứ hai trong video", null);
 
         assertThat(res.reviewStatus()).isEqualTo("INVALIDATED");
-        assertThat(attempt.getScore()).isEqualByComparingTo("0");
-        assertThat(attempt.getOriginalScore()).isEqualByComparingTo("8.50");
+        // Học viên không bị ảnh hưởng gì: điểm, trạng thái bài làm giữ nguyên.
+        assertThat(attempt.getScore()).isEqualByComparingTo("8.50");
+        assertThat(attempt.getOriginalScore()).isNull();
         assertThat(attempt.getStatus()).isEqualTo("COMPLETED");
-        verify(lessonProgressService).recalculateEnrollmentProgress(any(), any());
         ArgumentCaptor<String> content = ArgumentCaptor.forClass(String.class);
-        verify(notificationService).notify(eq(9L), eq("PROCTORING_REVIEW"), anyString(), content.capture(), eq("/exam/3/history"));
-        assertThat(content.getValue()).contains("làm lại").contains("Có người thứ hai trong video");
+        verify(notificationService).notify(eq(9L), eq("PROCTORING_REVIEW"), anyString(), content.capture(), eq("/exam/3/history?attemptId=11"));
+        assertThat(content.getValue()).contains("không thay đổi").contains("Có người thứ hai trong video");
         ArgumentCaptor<ProctoringReviewLog> log = ArgumentCaptor.forClass(ProctoringReviewLog.class);
         verify(reviewLogRepository).save(log.capture());
         assertThat(log.getValue().getAction()).isEqualTo("INVALIDATE");
@@ -109,41 +108,63 @@ class ProctoringReviewServiceTest {
     }
 
     @Test
-    void suaDiemNgoaiKhoang_biTuChoi() {
-        assertThatThrownBy(() -> service.review("gv@example.com", 11L, "SCORE_OVERRIDE", "Chấm lại thủ công", new BigDecimal("11")))
+    void xacNhanViPham_batBuocGhiChu_diemGhiNhanNgoaiKhoangBiTuChoi() {
+        assertThatThrownBy(() -> service.review("gv@example.com", 11L, "ACCEPT", null, null))
                 .isInstanceOf(InvalidRequestException.class);
-        assertThatThrownBy(() -> service.review("gv@example.com", 11L, "SCORE_OVERRIDE", "Chấm lại thủ công", null))
+        assertThatThrownBy(() -> service.review("gv@example.com", 11L, "ACCEPT", "Chuyển tab lúc 0:42", new BigDecimal("11")))
                 .isInstanceOf(InvalidRequestException.class);
     }
 
     @Test
-    void suaDiem_luuDiemGocMotLan_roiKhoiPhucDuoc() {
-        service.review("gv@example.com", 11L, "SCORE_OVERRIDE", "Chấm lại thủ công", new BigDecimal("7"));
-        assertThat(attempt.getScore()).isEqualByComparingTo("7");
-        assertThat(attempt.getOriginalScore()).isEqualByComparingTo("8.50");
+    void xacNhanViPham_kemDiemGhiNhan_khongGhiDeDiemThatCuaHocVien() {
+        var res = service.review("gv@example.com", 11L, "ACCEPT", "Trừ 2 điểm do chuyển tab lúc 0:42", new BigDecimal("6.5"));
 
-        service.review("gv@example.com", 11L, "SCORE_OVERRIDE", "Điều chỉnh thêm", new BigDecimal("6"));
-        assertThat(attempt.getOriginalScore()).isEqualByComparingTo("8.50");
-
-        var res = service.review("gv@example.com", 11L, "RESTORE", "Giữ lại điểm máy chấm", null);
+        assertThat(res.reviewStatus()).isEqualTo("ACCEPTED");
         assertThat(attempt.getScore()).isEqualByComparingTo("8.50");
-        assertThat(attempt.getOriginalScore()).isNull();
-        assertThat(res.reviewStatus()).isEqualTo("FALSE_POSITIVE");
+        assertThat(attempt.getReviewNote()).contains("chuyển tab");
+        ArgumentCaptor<ProctoringReviewLog> log = ArgumentCaptor.forClass(ProctoringReviewLog.class);
+        verify(reviewLogRepository).save(log.capture());
+        assertThat(log.getValue().getScoreBefore()).isEqualByComparingTo("8.50");
+        assertThat(log.getValue().getScoreAfter()).isEqualByComparingTo("6.50");
+        ArgumentCaptor<String> content = ArgumentCaptor.forClass(String.class);
+        verify(notificationService).notify(eq(9L), eq("PROCTORING_REVIEW"), anyString(), content.capture(), anyString());
+        assertThat(content.getValue()).contains("không thay đổi");
     }
 
     @Test
-    void khoiPhucKhiChuaSuaDiem_biTuChoi() {
+    void reviewScoreOf_layTuNhatKyGanNhat_vaBiXoaBoiKhoiPhuc() {
+        ProctoringReviewLog accept = new ProctoringReviewLog();
+        accept.setAction("ACCEPT");
+        accept.setScoreBefore(new BigDecimal("8.50"));
+        accept.setScoreAfter(new BigDecimal("6.50"));
+        ProctoringReviewLog restore = new ProctoringReviewLog();
+        restore.setAction("RESTORE");
+        when(reviewLogRepository.findByAttemptIdOrderByCreatedAtDesc(11L)).thenReturn(List.of(accept));
+        assertThat(service.reviewScoreOf(11L)).isEqualByComparingTo("6.50");
+        when(reviewLogRepository.findByAttemptIdOrderByCreatedAtDesc(11L)).thenReturn(List.of(restore, accept));
+        assertThat(service.reviewScoreOf(11L)).isNull();
+    }
+
+    @Test
+    void khoiPhuc_xoaKetLuan_khongDoiDiem() {
+        attempt.setReviewStatus("ACCEPTED");
+        var res = service.review("gv@example.com", 11L, "RESTORE", "Giữ lại kết quả ban đầu", null);
+        assertThat(res.reviewStatus()).isEqualTo("NONE");
+        assertThat(attempt.getScore()).isEqualByComparingTo("8.50");
+    }
+
+    @Test
+    void khoiPhucKhiChuaCoKetLuan_biTuChoi() {
         assertThatThrownBy(() -> service.review("gv@example.com", 11L, "RESTORE", "Thử khôi phục", null))
                 .isInstanceOf(InvalidRequestException.class);
     }
 
     @Test
-    void baoNham_giuDiem_vaBaoHocVienKhongTinhLaiTienDo() {
+    void baoNham_giuDiem_vaBaoHocVien() {
         var res = service.review("gv@example.com", 11L, "FALSE_POSITIVE", null, null);
 
         assertThat(res.reviewStatus()).isEqualTo("FALSE_POSITIVE");
         assertThat(attempt.getScore()).isEqualByComparingTo("8.50");
-        verify(lessonProgressService, never()).recalculateEnrollmentProgress(any(), any());
         verify(notificationService).notify(eq(9L), eq("PROCTORING_REVIEW"), anyString(), anyString(), anyString());
     }
 
