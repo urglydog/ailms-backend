@@ -339,4 +339,35 @@ class QuizProctoringTest {
         assertThat(res.flagged()).isFalse();
         verify(proctoringFrameClient, never()).analyze(any());
     }
+
+    // ---------- giải thích đáp án: phải ghi danh khóa ----------
+
+    @Test
+    void giaiThichDapAn_khongGhiDanh_biTuChoi_vaKhongGoiAi() {
+        User hs = attempt.getUser();
+        ReflectionTestUtilsHolder.setId(hs, 9L);
+        com.lms.catalog.entity.Course course = new com.lms.catalog.entity.Course();
+        ReflectionTestUtilsHolder.setId(course, 4L);
+        User gv = new User();
+        gv.setEmail("gv@example.com");
+        course.setInstructor(gv);
+        com.lms.material.entity.MaterialGeneration mg = new com.lms.material.entity.MaterialGeneration();
+        mg.setCourse(course);
+        attempt.getQuiz().setMaterialGeneration(mg);
+        com.lms.material.entity.QuizQuestion q = new com.lms.material.entity.QuizQuestion();
+        q.setQuiz(attempt.getQuiz());
+        when(userRepository.findByEmail("hs@example.com")).thenReturn(Optional.of(hs));
+        when(quizQuestionRepository.findById(7L)).thenReturn(Optional.of(q));
+        when(enrollmentRepository.existsByUser_IdAndCourse_Id(9L, 4L)).thenReturn(false);
+
+        assertThatThrownBy(() -> service.explainWrongAnswer("hs@example.com", new QuizAttemptDto.ExplainReq(7L, 1L)))
+                .isInstanceOf(AccessDeniedDomainException.class);
+        verify(restTemplate, never()).postForObject(org.mockito.ArgumentMatchers.anyString(), any(), org.mockito.ArgumentMatchers.eq(Map.class));
+    }
+
+    private static final class ReflectionTestUtilsHolder {
+        static void setId(Object target, Long id) {
+            org.springframework.test.util.ReflectionTestUtils.setField(target, "id", id);
+        }
+    }
 }

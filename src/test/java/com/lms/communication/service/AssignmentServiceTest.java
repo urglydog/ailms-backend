@@ -177,6 +177,49 @@ class AssignmentServiceTest {
     }
 
     @Test
+    void submit_htmlFileDisguisedAsPdf_isRejectedAndNeverUploaded() {
+        CourseAssignment assignment = assignmentOf();
+        when(assignmentRepository.findById(200L)).thenReturn(Optional.of(assignment));
+        when(userRepository.findByEmail(STUDENT_EMAIL)).thenReturn(Optional.of(student));
+        when(enrollmentRepository.existsByUser_IdAndCourse_Id(2L, 10L)).thenReturn(true);
+        when(submissionRepository.findByAssignment_IdAndStudent_Id(200L, 2L)).thenReturn(Optional.empty());
+        org.springframework.mock.web.MockMultipartFile file = new org.springframework.mock.web.MockMultipartFile(
+                "file", "bai-lam.pdf", "application/pdf", "<html><body><script>alert(1)</script></body></html>".getBytes());
+
+        assertThatThrownBy(() -> assignmentService.submit(STUDENT_EMAIL, 200L, "Bài làm", file))
+                .isInstanceOf(InvalidRequestException.class);
+        org.mockito.Mockito.verifyNoInteractions(storageService);
+    }
+
+    @Test
+    void submit_realPdf_isUploadedWithDetectedType() throws Exception {
+        CourseAssignment assignment = assignmentOf();
+        when(assignmentRepository.findById(200L)).thenReturn(Optional.of(assignment));
+        when(userRepository.findByEmail(STUDENT_EMAIL)).thenReturn(Optional.of(student));
+        when(enrollmentRepository.existsByUser_IdAndCourse_Id(2L, 10L)).thenReturn(true);
+        when(submissionRepository.findByAssignment_IdAndStudent_Id(200L, 2L)).thenReturn(Optional.empty());
+        when(submissionRepository.save(any())).thenAnswer(inv -> inv.getArgument(0));
+        when(storageService.upload(org.mockito.ArgumentMatchers.anyString(), any(), org.mockito.ArgumentMatchers.anyLong(),
+                org.mockito.ArgumentMatchers.eq("application/pdf"))).thenReturn("https://cdn.example.com/x.pdf");
+        org.springframework.mock.web.MockMultipartFile file = new org.springframework.mock.web.MockMultipartFile(
+                "file", "bai-lam.pdf", "text/html", "%PDF-1.4\n1 0 obj\n<< >>\nendobj\n".getBytes());
+
+        SubmissionRes res = assignmentService.submit(STUDENT_EMAIL, 200L, "Bài làm", file);
+
+        assertThat(res.fileUrl()).isEqualTo("https://cdn.example.com/x.pdf");
+    }
+
+    @Test
+    void isActiveContentType_flagsWebAndScriptTypesOnly() {
+        assertThat(AssignmentService.isActiveContentType("text/html")).isTrue();
+        assertThat(AssignmentService.isActiveContentType("image/svg+xml")).isTrue();
+        assertThat(AssignmentService.isActiveContentType("application/xhtml+xml")).isTrue();
+        assertThat(AssignmentService.isActiveContentType("application/pdf")).isFalse();
+        assertThat(AssignmentService.isActiveContentType("image/png")).isFalse();
+        assertThat(AssignmentService.isActiveContentType(null)).isFalse();
+    }
+
+    @Test
     void gradeSubmission_notOwner_throwsAccessDenied() {
         CourseAssignment assignment = assignmentOf();
         User otherInstructor = new User();

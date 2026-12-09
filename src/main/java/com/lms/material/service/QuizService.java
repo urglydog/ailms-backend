@@ -1134,8 +1134,22 @@ public class QuizService {
             throw new AccessDeniedDomainException("Bai thi nay khong cho phep xem lai dap an");
         }
                 
-        // Ensure student actually took this quiz (basic authorization)
-        // For simplicity, we just pass the question directly to AI
+        // Chỉ người đã ghi danh khóa chứa bài quiz mới được nhờ AI giải thích (trước đây ai có tài khoản cũng gọi được
+        // với questionId bất kỳ: đọc đáp án đúng của đề không thuộc khóa mình và đốt chi phí AI).
+        var explainGeneration = question.getQuiz().getMaterialGeneration();
+        var explainCourse = explainGeneration.getCourse();
+        boolean allowed;
+        if (explainCourse == null) {
+            // Học liệu cá nhân không gắn khóa: chỉ chủ của học liệu.
+            allowed = explainGeneration.getUser() != null && studentEmail.equals(explainGeneration.getUser().getEmail());
+        } else {
+            boolean isCourseOwner = explainCourse.getInstructor() != null
+                    && studentEmail.equals(explainCourse.getInstructor().getEmail());
+            allowed = isCourseOwner || enrollmentRepository.existsByUser_IdAndCourse_Id(user.getId(), explainCourse.getId());
+        }
+        if (!allowed) {
+            throw new AccessDeniedDomainException("Bạn cần ghi danh khóa học này để xem giải thích đáp án.");
+        }
         
         List<QuizOption> options = quizOptionRepository.findByQuizQuestion_Id(question.getId());
         QuizOption correctOption = options.stream().filter(o -> Boolean.TRUE.equals(o.getIsCorrect())).findFirst().orElse(null);

@@ -148,7 +148,7 @@ public class TutorService {
         // cau hoi — xem TutorSecurityService).
         tutorSecurityService.screenMessage(user, course, req.question());
 
-        AiWorkerAskRes aiRes = callAiWorker(courseId, currentLesson.getId(), req.question(), history, uploaded);
+        AiWorkerAskRes aiRes = callAiWorker(user.getId(), courseId, currentLesson.getId(), req.question(), history, uploaded);
         logIfAnswerLeaksSecurityBoundary(session.getId(), aiRes.answer());
 
         ChatMessage userMsg = new ChatMessage();
@@ -478,8 +478,10 @@ public class TutorService {
     }
 
     private AiWorkerAskRes callAiWorker(
-            Long courseId, Long currentLessonId, String question, List<ChatMessage> history, List<UploadedAttachment> attachments) {
+            Long userId, Long courseId, Long currentLessonId, String question, List<ChatMessage> history, List<UploadedAttachment> attachments) {
         Map<String, Object> payload = Map.of(
+                // user_id để AI Worker ghi chi phí đúng người dùng (trước đây 152/156 dòng log thiếu user_id).
+                "user_id", userId,
                 "course_id", courseId,
                 "current_lesson_id", currentLessonId,
                 "question", question,

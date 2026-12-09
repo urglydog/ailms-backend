@@ -106,10 +106,24 @@ class LessonServiceTest {
                 .isInstanceOf(AccessDeniedDomainException.class);
     }
 
+    /** Đầu file MP4 hợp lệ: 4 byte kích thước, rồi hộp "ftyp" và nhãn "mp42". */
+    private static final byte[] MP4_BYTES = {0, 0, 0, 0x18, 'f', 't', 'y', 'p', 'm', 'p', '4', '2', 0, 0, 0, 0};
+
+    @Test
+    void uploadVideo_htmlRenamedToMp4_isRejectedBeforeProbing() {
+        MockMultipartFile file = new MockMultipartFile(
+                "file", "lesson.mp4", "video/mp4", "<html><script>alert(1)</script></html>".getBytes());
+
+        assertThatThrownBy(() -> lessonService.uploadVideo(OWNER_EMAIL, 30L, file))
+                .isInstanceOf(InvalidRequestException.class)
+                .hasMessageContaining("MP4");
+        org.mockito.Mockito.verifyNoInteractions(ffprobeService, storageService);
+    }
+
     @Test
     void uploadVideo_validMp4SetsReadyWithRealDuration() throws Exception {
         MockMultipartFile file = new MockMultipartFile(
-                "file", "lesson.mp4", "video/mp4", "fake-mp4-bytes".getBytes());
+                "file", "lesson.mp4", "video/mp4", MP4_BYTES);
         when(ffprobeService.probeDurationSec(any(Path.class))).thenReturn(300);
         when(storageService.upload(anyString(), any(), anyLong(), anyString()))
                 .thenReturn("https://cdn.example.com/videos/30/x.mp4");
@@ -125,7 +139,7 @@ class LessonServiceTest {
     @Test
     void uploadVideo_throwsWhenDurationBelowOneMinute() {
         MockMultipartFile file = new MockMultipartFile(
-                "file", "lesson.mp4", "video/mp4", "fake-mp4-bytes".getBytes());
+                "file", "lesson.mp4", "video/mp4", MP4_BYTES);
         when(ffprobeService.probeDurationSec(any(Path.class))).thenReturn(30);
 
         assertThatThrownBy(() -> lessonService.uploadVideo(OWNER_EMAIL, 30L, file))
@@ -135,7 +149,7 @@ class LessonServiceTest {
     @Test
     void uploadVideo_throwsWhenDurationAboveOneHundredEightyMinutes() {
         MockMultipartFile file = new MockMultipartFile(
-                "file", "lesson.mp4", "video/mp4", "fake-mp4-bytes".getBytes());
+                "file", "lesson.mp4", "video/mp4", MP4_BYTES);
         when(ffprobeService.probeDurationSec(any(Path.class))).thenReturn(180 * 60 + 1);
 
         assertThatThrownBy(() -> lessonService.uploadVideo(OWNER_EMAIL, 30L, file))
@@ -192,7 +206,7 @@ class LessonServiceTest {
         lesson.setVideoSource("UPLOAD");
         lesson.setVideoUrl("https://cdn.example.com/videos/30/old.mp4");
         MockMultipartFile file = new MockMultipartFile(
-                "file", "lesson.mp4", "video/mp4", "fake-mp4-bytes".getBytes());
+                "file", "lesson.mp4", "video/mp4", MP4_BYTES);
 
         assertThatThrownBy(() -> lessonService.uploadVideo(OWNER_EMAIL, 30L, file))
                 .isInstanceOf(BusinessRuleViolationException.class);
