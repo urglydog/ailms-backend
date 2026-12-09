@@ -4,7 +4,6 @@ import com.lms.common.exception.AccessDeniedDomainException;
 import com.lms.common.exception.InvalidRequestException;
 import com.lms.common.exception.ResourceNotFoundException;
 import com.lms.common.service.NotificationService;
-import com.lms.enrollment.service.LessonProgressService;
 import com.lms.material.entity.ProctoringReviewLog;
 import com.lms.material.entity.QuizAttempt;
 import com.lms.material.entity.QuizAttemptViolation;
@@ -22,15 +21,12 @@ import java.util.List;
 import java.util.Set;
 
 /**
- * Giám sát thi v2 — giảng viên đưa ra kết luận sau khi xem video và các cảnh báo.
+ * Giám sát thi v2 — giảng viên ghi nhận kết luận sau khi xem video và các cảnh báo.
  *
- * <p>Vì sao cần: tín hiệu AI chỉ mang tính gợi ý (xem {@code ProctoringSettings}); trước đây giảng viên
- * chỉ xem được, không có hành động nào, nên một lần báo nhầm vẫn nằm lại trong hồ sơ học viên. Mọi thao
- * tác đều ghi vào {@code proctoring_review_logs} và gửi thông báo cho học viên.
- *
- * <p>Hủy kết quả KHÔNG đổi {@code status} (vẫn COMPLETED) mà đặt điểm về 0 và {@code reviewStatus=INVALIDATED}:
- * mọi nơi đọc điểm (bảng điểm, tiến độ, phân tích) tự thấy 0 mà không phải sửa từng nơi; riêng việc đếm số
- * lượt thi ở {@code QuizService.startAttempt} bỏ qua lượt đã hủy nên học viên được thi lại.
+ * <p>Kết luận của giảng viên (xác nhận vi phạm, hủy kết quả, khôi phục) CHỈ là ghi nhận phía giảng viên kèm thông báo
+ * cho học viên (09/12/2026, theo yêu cầu): KHÔNG đổi điểm, trạng thái, số lượt làm bài hay tiến độ học của học viên.
+ * Điểm giảng viên muốn ghi nhận (nếu có) được lưu trong nhật ký {@code proctoring_review_logs} (cột {@code score_after})
+ * và hiện cho giảng viên, không ghi đè {@code QuizAttempt.score}.
  */
 @Service
 @RequiredArgsConstructor
@@ -44,10 +40,10 @@ public class ProctoringReviewService {
     private final QuizAttemptViolationRepository violationRepository;
     private final ProctoringReviewLogRepository reviewLogRepository;
     private final NotificationService notificationService;
-    private final LessonProgressService lessonProgressService;
     private final ProctoringSettings proctoringSettings;
 
-    public record ReviewResult(String reviewStatus, BigDecimal score, BigDecimal originalScore, Integer violationCount) {}
+    /** {@code reviewScore} = điểm giảng viên ghi nhận (null nếu không có); {@code score} là điểm thật của học viên, không đổi. */
+    public record ReviewResult(String reviewStatus, BigDecimal score, BigDecimal reviewScore, Integer violationCount) {}
 
     @Transactional
     public ReviewResult review(String instructorEmail, Long attemptId, String action, String note, BigDecimal scoreOverride) {
@@ -62,41 +58,36 @@ public class ProctoringReviewService {
         if (cleanNote != null && cleanNote.length() > MAX_NOTE) {
             throw new InvalidRequestException("Ghi chú tối đa " + MAX_NOTE + " ký tự.");
         }
-        boolean needsNote = Set.of("INVALIDATE", "SCORE_OVERRIDE", "RESTORE").contains(action);
+        boolean needsNote = Set.of("ACCEPT", "INVALIDATE", "SCORE_OVERRIDE", "RESTORE").contains(action);
         if (needsNote && (cleanNote == null || cleanNote.length() < MIN_NOTE)) {
-            throw new InvalidRequestException("Vui lòng nhập lý do (ít nhất " + MIN_NOTE + " ký tự) để học viên hiểu quyết định này.");
+            throw new InvalidRequestException("Vui lòng nhập ghi chú (ít nhất " + MIN_NOTE + " ký tự) để học viên hiểu kết luận này.");
+        }
+        BigDecimal recorded = null;
+        if ("ACCEPT".equals(action) || "SCORE_OVERRIDE".equals(action)) {
+            if (scoreOverride != null) {
+                if (scoreOverride.signum() < 0 || scoreOverride.compareTo(BigDecimal.TEN) > 0) {
+                    throw new InvalidRequestException("Điểm ghi nhận phải nằm trong khoảng từ 0 đến 10.");
+                }
+                recorded = scoreOverride.setScale(2, RoundingMode.HALF_UP);
+            } else if ("SCORE_OVERRIDE".equals(action)) {
+                throw new InvalidRequestException("Vui lòng nhập điểm ghi nhận từ 0 đến 10.");
+            }
         }
 
-        BigDecimal before = attempt.getScore();
         switch (action) {
-            case "ACCEPT" -> attempt.setReviewStatus("ACCEPTED");
+            case "ACCEPT", "SCORE_OVERRIDE" -> attempt.setReviewStatus("ACCEPTED");
             case "FALSE_POSITIVE" -> attempt.setReviewStatus("FALSE_POSITIVE");
             case "INVALIDATE" -> {
                 if ("INVALIDATED".equals(attempt.getReviewStatus())) {
-                    throw new InvalidRequestException("Lượt thi này đã bị hủy kết quả trước đó.");
+                    throw new InvalidRequestException("Lượt thi này đã được ghi nhận hủy kết quả trước đó.");
                 }
-                if (attempt.getOriginalScore() == null) {
-                    attempt.setOriginalScore(before);
-                }
-                attempt.setScore(BigDecimal.ZERO);
                 attempt.setReviewStatus("INVALIDATED");
             }
-            case "SCORE_OVERRIDE" -> {
-                if (scoreOverride == null || scoreOverride.signum() < 0 || scoreOverride.compareTo(BigDecimal.TEN) > 0) {
-                    throw new InvalidRequestException("Điểm điều chỉnh phải nằm trong khoảng từ 0 đến 10.");
-                }
-                if (attempt.getOriginalScore() == null) {
-                    attempt.setOriginalScore(before);
-                }
-                attempt.setScore(scoreOverride.setScale(2, RoundingMode.HALF_UP));
-            }
             case "RESTORE" -> {
-                if (attempt.getOriginalScore() == null) {
-                    throw new InvalidRequestException("Lượt thi này chưa bị sửa điểm hay hủy kết quả nên không có gì để khôi phục.");
+                if (attempt.getReviewStatus() == null || "NONE".equals(attempt.getReviewStatus())) {
+                    throw new InvalidRequestException("Lượt thi này chưa có kết luận nào nên không có gì để khôi phục.");
                 }
-                attempt.setScore(attempt.getOriginalScore());
-                attempt.setOriginalScore(null);
-                attempt.setReviewStatus("FALSE_POSITIVE");
+                attempt.setReviewStatus("NONE");
             }
             default -> throw new InvalidRequestException("Thao tác duyệt không hợp lệ.");
         }
@@ -105,15 +96,31 @@ public class ProctoringReviewService {
         attempt.setReviewNote(cleanNote);
         quizAttemptRepository.save(attempt);
 
-        writeLog(attemptId, reviewerOf(attempt), action, cleanNote, before, attempt.getScore());
+        // Nhật ký: score_before = điểm thật của học viên (không đổi), score_after = điểm giảng viên ghi nhận (nếu có).
+        writeLog(attemptId, reviewerOf(attempt), action, cleanNote, attempt.getScore(), recorded);
+        notifyStudent(attempt, action, cleanNote);
+        return new ReviewResult(attempt.getReviewStatus(), attempt.getScore(), reviewScoreOf(attemptId), attempt.getViolationCount());
+    }
 
-        boolean scoreChanged = before == null || attempt.getScore().compareTo(before) != 0;
-        if (scoreChanged && Boolean.TRUE.equals(attempt.getQuiz().getIsOfficial())) {
-            lessonProgressService.recalculateEnrollmentProgress(
-                    attempt.getUser(), attempt.getQuiz().getMaterialGeneration().getCourse());
+    /**
+     * Điểm giảng viên đã ghi nhận cho lượt thi: lấy từ nhật ký gần nhất có kết luận. Chỉ ACCEPT/SCORE_OVERRIDE mới mang điểm;
+     * các kết luận sau đó (khôi phục, hủy kết quả, không vi phạm) xóa điểm ghi nhận. Dòng nhật ký cũ của SCORE_OVERRIDE (trước
+     * khi đổi cách làm) có score_before/score_after là điểm cũ/mới nên vẫn đọc được.
+     */
+    public BigDecimal reviewScoreOf(Long attemptId) {
+        for (ProctoringReviewLog l : reviewLogRepository.findByAttemptIdOrderByCreatedAtDesc(attemptId)) {
+            switch (l.getAction()) {
+                case "ACCEPT", "SCORE_OVERRIDE" -> {
+                    return l.getScoreAfter() != null && (l.getScoreBefore() == null || l.getScoreAfter().compareTo(l.getScoreBefore()) != 0)
+                            ? l.getScoreAfter() : null;
+                }
+                case "FALSE_POSITIVE", "INVALIDATE", "RESTORE" -> {
+                    return null;
+                }
+                default -> { /* DISMISS_VIOLATION... không liên quan tới điểm ghi nhận */ }
+            }
         }
-        notifyStudent(attempt, action, cleanNote, before);
-        return new ReviewResult(attempt.getReviewStatus(), attempt.getScore(), attempt.getOriginalScore(), attempt.getViolationCount());
+        return null;
     }
 
     /** Đánh dấu (hoặc bỏ đánh dấu) 1 cảnh báo là báo nhầm, rồi tính lại số vi phạm của lượt thi. */
@@ -135,7 +142,7 @@ public class ProctoringReviewService {
 
         writeLog(attemptId, reviewerOf(attempt), dismissed ? "DISMISS_VIOLATION" : "RESTORE_VIOLATION",
                 violation.getType(), attempt.getScore(), attempt.getScore());
-        return new ReviewResult(attempt.getReviewStatus(), attempt.getScore(), attempt.getOriginalScore(), counted);
+        return new ReviewResult(attempt.getReviewStatus(), attempt.getScore(), reviewScoreOf(attemptId), counted);
     }
 
     private QuizAttempt loadOwned(String instructorEmail, Long attemptId) {
@@ -164,35 +171,29 @@ public class ProctoringReviewService {
         reviewLogRepository.save(log);
     }
 
-    private static String fmt(BigDecimal score) {
-        return score == null ? "—" : score.setScale(2, RoundingMode.HALF_UP).stripTrailingZeros().toPlainString();
-    }
-
-    private void notifyStudent(QuizAttempt attempt, String action, String note, BigDecimal before) {
-        String link = "/exam/" + attempt.getQuiz().getId() + "/history";
+    /** Thông báo cho học viên: chỉ để thông tin — điểm, số lượt làm bài và tiến độ của bạn không đổi. */
+    private void notifyStudent(QuizAttempt attempt, String action, String note) {
+        String link = "/exam/" + attempt.getQuiz().getId() + "/history?attemptId=" + attempt.getId();
         String title;
         String content;
-        String reason = note == null || note.isBlank() ? "" : " Lý do giảng viên ghi nhận: " + note;
+        String reason = note == null || note.isBlank() ? "" : " Ghi chú của giảng viên: " + note;
+        String unchanged = " Điểm và số lượt làm bài của bạn không thay đổi.";
         switch (action) {
             case "FALSE_POSITIVE" -> {
                 title = "Giảng viên đã xem lại bài thi của bạn";
-                content = "Giảng viên đã xem lại video và các cảnh báo trong lượt làm bài của bạn, và xác nhận không có hành vi vi phạm. Điểm của bạn được giữ nguyên." + reason;
+                content = "Giảng viên đã xem lại video và các cảnh báo trong lượt làm bài của bạn, và xác nhận không có hành vi vi phạm." + unchanged + reason;
             }
-            case "ACCEPT" -> {
-                title = "Giảng viên đã xem lại bài thi của bạn";
-                content = "Giảng viên đã xem lại video và các cảnh báo trong lượt làm bài của bạn, và ghi nhận có hành vi chưa phù hợp với quy chế thi. Điểm của bạn được giữ nguyên." + reason;
+            case "ACCEPT", "SCORE_OVERRIDE" -> {
+                title = "Giảng viên đã ghi nhận vi phạm trong một lượt làm bài";
+                content = "Giảng viên đã xem lại video và các cảnh báo trong lượt làm bài của bạn, và ghi nhận có hành vi chưa phù hợp với quy chế thi." + unchanged + reason;
             }
             case "INVALIDATE" -> {
-                title = "Kết quả một lượt làm bài thi đã được điều chỉnh";
-                content = "Sau khi xem xét, giảng viên quyết định không ghi nhận kết quả của lượt làm bài này. Nếu bài thi vẫn còn mở, bạn có thể làm lại ở một lượt mới." + reason;
-            }
-            case "SCORE_OVERRIDE" -> {
-                title = "Điểm bài thi của bạn đã được điều chỉnh";
-                content = "Giảng viên đã điều chỉnh điểm của lượt làm bài này từ " + fmt(before) + " thành " + fmt(attempt.getScore()) + "." + reason;
+                title = "Giảng viên có ghi chú về một lượt làm bài thi";
+                content = "Sau khi xem xét, giảng viên ghi nhận lượt làm bài này là không hợp lệ." + unchanged + reason;
             }
             case "RESTORE" -> {
-                title = "Điểm bài thi của bạn đã được khôi phục";
-                content = "Giảng viên đã khôi phục điểm của lượt làm bài này về " + fmt(attempt.getScore()) + "." + reason;
+                title = "Giảng viên đã gỡ kết luận trước đó";
+                content = "Giảng viên đã gỡ kết luận đã ghi nhận trước đó cho lượt làm bài này." + unchanged + reason;
             }
             default -> {
                 return;
