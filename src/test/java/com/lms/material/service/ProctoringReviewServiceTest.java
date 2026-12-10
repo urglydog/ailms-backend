@@ -37,7 +37,7 @@ import org.mockito.Spy;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.test.util.ReflectionTestUtils;
 
-/** Giảng viên duyệt kết quả giám sát thi: quyền sở hữu, bắt buộc lý do, tác dụng lên điểm theo loại bài, báo nhầm tính lại số đếm. */
+/** Giảng viên duyệt kết quả giám sát thi: quyền sở hữu, bắt buộc lý do, tác dụng lên điểm, báo nhầm tính lại số đếm. */
 @ExtendWith(MockitoExtension.class)
 class ProctoringReviewServiceTest {
 
@@ -114,7 +114,7 @@ class ProctoringReviewServiceTest {
     }
 
     @Test
-    void baiMotLan_xacNhanViPhamKemDiem_thanhDiemChinhThuc() {
+    void baiMotLan_xacNhanViPhamKemDiem_thanhDiemCuaLuotThi() {
         attempt.getQuiz().setMaxAttempts(1);
 
         var res = service.review("gv@example.com", 11L, "ACCEPT", "Trừ điểm do chuyển tab", new BigDecimal("6.5"));
@@ -122,13 +122,37 @@ class ProctoringReviewServiceTest {
         assertThat(attempt.getScore()).isEqualByComparingTo("6.50");
         assertThat(attempt.getOriginalScore()).isEqualByComparingTo("8.50");
         assertThat(res.score()).isEqualByComparingTo("6.50");
-        assertThat(res.reviewScore()).isNull();
         verify(lessonProgressService).recalculateEnrollmentProgress(attempt.getUser(), course);
         ArgumentCaptor<String> title = ArgumentCaptor.forClass(String.class);
         ArgumentCaptor<String> content = ArgumentCaptor.forClass(String.class);
         verify(notificationService).notify(eq(9L), eq("PROCTORING_REVIEW"), title.capture(), content.capture(), anyString());
         assertThat(title.getValue()).contains("điều chỉnh điểm");
-        assertThat(content.getValue()).contains("từ 8,50 thành 6,50");
+        assertThat(content.getValue()).contains("từ 8,50 thành 6,50").doesNotContain("cao nhất");
+    }
+
+    @Test
+    void baiNhieuLan_xacNhanViPhamKemDiem0_cungDoiDiemThat_vaBaoDiemCaoNhatTinhLai() {
+        service.review("gv@example.com", 11L, "ACCEPT", "Có vi phạm", BigDecimal.ZERO);
+
+        assertThat(attempt.getScore()).isEqualByComparingTo("0");
+        assertThat(attempt.getOriginalScore()).isEqualByComparingTo("8.50");
+        ArgumentCaptor<String> content = ArgumentCaptor.forClass(String.class);
+        verify(notificationService).notify(eq(9L), eq("PROCTORING_REVIEW"), anyString(), content.capture(), anyString());
+        assertThat(content.getValue()).contains("từ 8,50 thành 0,00").contains("Điểm cao nhất của bạn được tính lại");
+        ArgumentCaptor<ProctoringReviewLog> log = ArgumentCaptor.forClass(ProctoringReviewLog.class);
+        verify(reviewLogRepository).save(log.capture());
+        assertThat(log.getValue().getScoreBefore()).isEqualByComparingTo("8.50");
+        assertThat(log.getValue().getScoreAfter()).isEqualByComparingTo("0");
+    }
+
+    @Test
+    void nhapLaiDungDiemMayCham_khongConDanhDauDieuChinh() {
+        service.review("gv@example.com", 11L, "ACCEPT", "Trừ điểm trước", new BigDecimal("5"));
+
+        service.review("gv@example.com", 11L, "ACCEPT", "Trả lại đủ điểm", new BigDecimal("8.5"));
+
+        assertThat(attempt.getScore()).isEqualByComparingTo("8.50");
+        assertThat(attempt.getOriginalScore()).isNull();
     }
 
     @Test
@@ -173,36 +197,6 @@ class ProctoringReviewServiceTest {
                 .isInstanceOf(InvalidRequestException.class);
         assertThatThrownBy(() -> service.review("gv@example.com", 11L, "ACCEPT", "Chuyển tab lúc 0:42", new BigDecimal("11")))
                 .isInstanceOf(InvalidRequestException.class);
-    }
-
-    @Test
-    void baiNhieuLan_xacNhanViPhamKemDiem_chiGhiNhan_khongGhiDeDiemCuaHocVien() {
-        var res = service.review("gv@example.com", 11L, "ACCEPT", "Trừ 2 điểm do chuyển tab lúc 0:42", new BigDecimal("6.5"));
-
-        assertThat(res.reviewStatus()).isEqualTo("ACCEPTED");
-        assertThat(attempt.getScore()).isEqualByComparingTo("8.50");
-        assertThat(attempt.getReviewNote()).contains("chuyển tab");
-        ArgumentCaptor<ProctoringReviewLog> log = ArgumentCaptor.forClass(ProctoringReviewLog.class);
-        verify(reviewLogRepository).save(log.capture());
-        assertThat(log.getValue().getScoreBefore()).isEqualByComparingTo("8.50");
-        assertThat(log.getValue().getScoreAfter()).isEqualByComparingTo("6.50");
-        ArgumentCaptor<String> content = ArgumentCaptor.forClass(String.class);
-        verify(notificationService).notify(eq(9L), eq("PROCTORING_REVIEW"), anyString(), content.capture(), anyString());
-        assertThat(content.getValue()).contains("không thay đổi");
-    }
-
-    @Test
-    void reviewScoreOf_layTuNhatKyGanNhat_vaBiXoaBoiKhoiPhuc() {
-        ProctoringReviewLog accept = new ProctoringReviewLog();
-        accept.setAction("ACCEPT");
-        accept.setScoreBefore(new BigDecimal("8.50"));
-        accept.setScoreAfter(new BigDecimal("6.50"));
-        ProctoringReviewLog restore = new ProctoringReviewLog();
-        restore.setAction("RESTORE");
-        when(reviewLogRepository.findByAttemptIdOrderByCreatedAtDesc(11L)).thenReturn(List.of(accept));
-        assertThat(service.reviewScoreOf(11L)).isEqualByComparingTo("6.50");
-        when(reviewLogRepository.findByAttemptIdOrderByCreatedAtDesc(11L)).thenReturn(List.of(restore, accept));
-        assertThat(service.reviewScoreOf(11L)).isNull();
     }
 
     @Test

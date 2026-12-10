@@ -6,7 +6,6 @@ import com.lms.common.exception.ResourceNotFoundException;
 import com.lms.common.service.NotificationService;
 import com.lms.enrollment.service.LessonProgressService;
 import com.lms.material.entity.ProctoringReviewLog;
-import com.lms.material.entity.Quiz;
 import com.lms.material.entity.QuizAttempt;
 import com.lms.material.entity.QuizAttemptViolation;
 import com.lms.material.repository.ProctoringReviewLogRepository;
@@ -26,14 +25,13 @@ import java.util.Set;
 /**
  * Giám sát thi v2 — giảng viên ghi nhận kết luận sau khi xem video và các cảnh báo.
  *
- * <p>Tác dụng của kết luận lên điểm của học viên (10/12/2026, theo yêu cầu):
+ * <p>Tác dụng của kết luận lên điểm của học viên (10/12/2026, theo yêu cầu; áp dụng cho MỌI bài thi):
  * <ul>
- *   <li>Bài thi một lần ({@code maxAttempts = 1}): điểm giảng viên nhập khi xác nhận vi phạm trở thành điểm chính thức.</li>
- *   <li>Bài cho làm nhiều lần: điểm nhập kèm chỉ để ghi nhận (nhật ký {@code proctoring_review_logs.score_after}).</li>
- *   <li>Cả hai loại: hủy kết quả đưa lượt đó về 0 điểm (nên tự rơi khỏi điểm cao nhất), khôi phục trả lại điểm máy chấm.</li>
+ *   <li>Xác nhận vi phạm có nhập điểm: điểm đó thành điểm của lượt thi.</li>
+ *   <li>Hủy kết quả: lượt thi được tính 0 điểm. Khôi phục: trả lại điểm máy chấm.</li>
  * </ul>
- * Điểm máy chấm được giữ ở {@code QuizAttempt.originalScore}. Số lượt làm bài không bao giờ đổi; XP và chứng chỉ đã cấp
- * không bị thu hồi.
+ * Bài cho làm nhiều lần lấy điểm cao nhất nên điểm chung tự tính lại theo điểm mới. Điểm máy chấm được giữ ở
+ * {@code QuizAttempt.originalScore}. Số lượt làm bài không bao giờ đổi; XP và chứng chỉ đã cấp không bị thu hồi.
  */
 @Service
 @RequiredArgsConstructor
@@ -50,8 +48,8 @@ public class ProctoringReviewService {
     private final ProctoringSettings proctoringSettings;
     private final LessonProgressService lessonProgressService;
 
-    /** {@code score} = điểm chính thức của lượt thi; {@code reviewScore} = điểm chỉ ghi nhận ở bài nhiều lần (null nếu không có). */
-    public record ReviewResult(String reviewStatus, BigDecimal score, BigDecimal reviewScore, Integer violationCount) {}
+    /** {@code score} = điểm hiện tại của lượt thi sau thao tác. */
+    public record ReviewResult(String reviewStatus, BigDecimal score, Integer violationCount) {}
 
     @Transactional
     public ReviewResult review(String instructorEmail, Long attemptId, String action, String note, BigDecimal scoreOverride) {
@@ -82,7 +80,6 @@ public class ProctoringReviewService {
             }
         }
 
-        boolean singleAttempt = isSingleAttempt(attempt.getQuiz());
         boolean wasInvalidated = "INVALIDATED".equals(attempt.getReviewStatus());
         BigDecimal before = attempt.getScore();
 
@@ -103,44 +100,34 @@ public class ProctoringReviewService {
             }
             default -> throw new InvalidRequestException("Thao tác duyệt không hợp lệ.");
         }
-        applyToScore(attempt, action, recorded, singleAttempt, wasInvalidated);
+        applyToScore(attempt, action, recorded, wasInvalidated);
         boolean scoreChanged = before.compareTo(attempt.getScore()) != 0;
         attempt.setReviewedBy(reviewerOf(attempt));
         attempt.setReviewedAt(LocalDateTime.now());
         attempt.setReviewNote(cleanNote);
         quizAttemptRepository.save(attempt);
 
-        // Nhật ký: thường là điểm trước -> điểm sau. Riêng điểm "chỉ ghi nhận" (bài nhiều lần) thì
-        // score_before = điểm của học viên, score_after = điểm giảng viên ghi nhận.
-        boolean recordOnly = !singleAttempt && ("ACCEPT".equals(action) || "SCORE_OVERRIDE".equals(action));
-        writeLog(attemptId, reviewerOf(attempt), action, cleanNote,
-                recordOnly ? attempt.getScore() : before, recordOnly ? recorded : attempt.getScore());
+        writeLog(attemptId, reviewerOf(attempt), action, cleanNote, before, attempt.getScore());
         if (scoreChanged) {
             // Điểm đổi có thể làm đổi trạng thái "đạt" của bài thi chính thức -> tính lại tiến độ khóa học.
             lessonProgressService.recalculateEnrollmentProgress(attempt.getUser(),
                     attempt.getQuiz().getMaterialGeneration().getCourse());
         }
-        notifyStudent(attempt, action, cleanNote, before, singleAttempt);
-        return new ReviewResult(attempt.getReviewStatus(), attempt.getScore(), recordedScoreOf(attempt), attempt.getViolationCount());
+        notifyStudent(attempt, action, cleanNote, before);
+        return new ReviewResult(attempt.getReviewStatus(), attempt.getScore(), attempt.getViolationCount());
     }
 
-    public static boolean isSingleAttempt(Quiz quiz) {
-        return Integer.valueOf(1).equals(quiz.getMaxAttempts());
-    }
-
-    /** Điểm "chỉ ghi nhận" để hiện cho giảng viên; bài một lần thì điểm đã là điểm chính thức nên trả null. */
-    public BigDecimal recordedScoreOf(QuizAttempt attempt) {
-        return isSingleAttempt(attempt.getQuiz()) ? null : reviewScoreOf(attempt.getId());
-    }
-
-    private static void applyToScore(QuizAttempt attempt, String action, BigDecimal newScore,
-                                     boolean singleAttempt, boolean wasInvalidated) {
+    private static void applyToScore(QuizAttempt attempt, String action, BigDecimal newScore, boolean wasInvalidated) {
         switch (action) {
             case "INVALIDATE" -> overrideScore(attempt, BigDecimal.ZERO.setScale(2));
             case "RESTORE", "FALSE_POSITIVE" -> restoreMachineScore(attempt);
             case "ACCEPT", "SCORE_OVERRIDE" -> {
-                if (singleAttempt && newScore != null) {
+                if (newScore != null) {
                     overrideScore(attempt, newScore);
+                    // Nhập lại đúng điểm máy chấm = không còn điều chỉnh gì.
+                    if (attempt.getOriginalScore().compareTo(newScore) == 0) {
+                        attempt.setOriginalScore(null);
+                    }
                 } else if (wasInvalidated) {
                     restoreMachineScore(attempt);
                 }
@@ -164,27 +151,6 @@ public class ProctoringReviewService {
         }
     }
 
-    /**
-     * Điểm giảng viên đã ghi nhận cho lượt thi: lấy từ nhật ký gần nhất có kết luận. Chỉ ACCEPT/SCORE_OVERRIDE mới mang điểm;
-     * các kết luận sau đó (khôi phục, hủy kết quả, không vi phạm) xóa điểm ghi nhận. Dòng nhật ký cũ của SCORE_OVERRIDE (trước
-     * khi đổi cách làm) có score_before/score_after là điểm cũ/mới nên vẫn đọc được.
-     */
-    public BigDecimal reviewScoreOf(Long attemptId) {
-        for (ProctoringReviewLog l : reviewLogRepository.findByAttemptIdOrderByCreatedAtDesc(attemptId)) {
-            switch (l.getAction()) {
-                case "ACCEPT", "SCORE_OVERRIDE" -> {
-                    return l.getScoreAfter() != null && (l.getScoreBefore() == null || l.getScoreAfter().compareTo(l.getScoreBefore()) != 0)
-                            ? l.getScoreAfter() : null;
-                }
-                case "FALSE_POSITIVE", "INVALIDATE", "RESTORE" -> {
-                    return null;
-                }
-                default -> { /* DISMISS_VIOLATION... không liên quan tới điểm ghi nhận */ }
-            }
-        }
-        return null;
-    }
-
     /** Đánh dấu (hoặc bỏ đánh dấu) 1 cảnh báo là báo nhầm, rồi tính lại số vi phạm của lượt thi. */
     @Transactional
     public ReviewResult setViolationDismissed(String instructorEmail, Long attemptId, Long violationId, boolean dismissed) {
@@ -204,7 +170,7 @@ public class ProctoringReviewService {
 
         writeLog(attemptId, reviewerOf(attempt), dismissed ? "DISMISS_VIOLATION" : "RESTORE_VIOLATION",
                 violation.getType(), attempt.getScore(), attempt.getScore());
-        return new ReviewResult(attempt.getReviewStatus(), attempt.getScore(), recordedScoreOf(attempt), counted);
+        return new ReviewResult(attempt.getReviewStatus(), attempt.getScore(), counted);
     }
 
     private QuizAttempt loadOwned(String instructorEmail, Long attemptId) {
@@ -234,12 +200,14 @@ public class ProctoringReviewService {
     }
 
     /** Thông báo cho học viên: chuyện gì đã xảy ra, điểm có đổi không (từ bao nhiêu thành bao nhiêu) và ghi chú. */
-    private void notifyStudent(QuizAttempt attempt, String action, String note, BigDecimal before, boolean singleAttempt) {
+    private void notifyStudent(QuizAttempt attempt, String action, String note, BigDecimal before) {
+        boolean manyAttempts = !Integer.valueOf(1).equals(attempt.getQuiz().getMaxAttempts());
         String link = "/exam/" + attempt.getQuiz().getId() + "/history?attemptId=" + attempt.getId();
         boolean changed = before.compareTo(attempt.getScore()) != 0;
         String effect = changed
                 ? " Điểm của lượt làm bài này được điều chỉnh từ " + formatScore(before) + " thành "
                         + formatScore(attempt.getScore()) + " (thang điểm 10)."
+                        + (manyAttempts ? " Điểm cao nhất của bạn được tính lại theo điểm mới này." : "")
                 : " Điểm và số lượt làm bài của bạn không thay đổi.";
         String reason = note == null || note.isBlank() ? "" : " Ghi chú của giảng viên: " + note;
         String title;
@@ -257,7 +225,7 @@ public class ProctoringReviewService {
                 title = "Kết quả một lượt làm bài của bạn đã bị hủy";
                 content = "Sau khi xem lại video và các cảnh báo, giảng viên đã hủy kết quả lượt làm bài này nên lượt này được tính 0 điểm."
                         + " Số lượt làm bài của bạn không thay đổi."
-                        + (singleAttempt ? "" : " Điểm cao nhất của bạn được tính từ các lượt làm bài còn lại.")
+                        + (manyAttempts ? " Điểm cao nhất của bạn được tính từ các lượt làm bài còn lại." : "")
                         + reason;
             }
             case "RESTORE" -> {
