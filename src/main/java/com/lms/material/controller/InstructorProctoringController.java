@@ -148,8 +148,6 @@ public class InstructorProctoringController {
                 .reviewNote(attempt.getReviewNote())
                 .reviewedAt(attempt.getReviewedAt())
                 .score(attempt.getScore())
-                .reviewScore(proctoringReviewService.recordedScoreOf(attempt))
-                .singleAttempt(ProctoringReviewService.isSingleAttempt(attempt.getQuiz()))
                 .machineScore(attempt.getOriginalScore() != null ? attempt.getOriginalScore() : attempt.getScore())
                 .studentHasCertificate(certificateRepository.existsByStudent_IdAndCourse_Id(
                         attempt.getUser().getId(), attempt.getQuiz().getMaterialGeneration().getCourse().getId()))
@@ -250,14 +248,10 @@ public class InstructorProctoringController {
         private String reviewStatus;
         private String reviewNote;
         private LocalDateTime reviewedAt;
-        /** Điểm chính thức hiện tại (thang 10). */
+        /** Điểm hiện tại của lượt thi (thang 10). */
         private BigDecimal score;
         /** Điểm máy chấm; khác {@code score} khi giảng viên đã sửa hoặc hủy điểm. */
         private BigDecimal machineScore;
-        /** Bài thi một lần: điểm giảng viên nhập sẽ thành điểm chính thức. */
-        private boolean singleAttempt;
-        /** Bài nhiều lần: điểm giảng viên chỉ ghi nhận; null nếu chưa ghi nhận. */
-        private BigDecimal reviewScore;
         /** Học viên đã được cấp chứng chỉ khóa này (đổi điểm không tự thu hồi chứng chỉ). */
         private boolean studentHasCertificate;
         private String videoUrl;
