@@ -46,6 +46,7 @@ Hiện trạng server: **1 máy Hetzner CX23, 2 vCPU, ~3,8 GB RAM, đĩa 40 GB**
 8. **Web — giọng đọc flashcard không dừng khi bấm mũi tên quay lại** (lỗi giống đã sửa ở mobile): dừng `speechSynthesis` khi rời trang/chấm điểm thẻ.
 9. **Đưa các bản vá BE từ `feat/additional-features` vào `develop`** (cần chủ dự án xác nhận merge): quảng bá hết hạn (`existsOpen`), quyền flashcard/học liệu/kế hoạch học, Google không ghi đè, scheme `exps`.
 10. Commit file kế hoạch này và các tệp `docs/` mới nếu chưa commit.
+11. **Web — lớp phủ giám sát thi (30/11): chờ chủ dự án test thật trên Vercel.** Lớp phủ chạy trên engine MediaPipe của `develop` (Proctoring v2), nên CHỈ hiện khi bản build bật `NEXT_PUBLIC_PROCTORING_VISION=on` và trình duyệt chạy được (chế độ v2). Khung mặt/viền mắt + tròng mắt/viền môi/khung quanh điện thoại-sách đổi xanh → vàng → đỏ, nhãn gắn ngay trên bộ phận. Cần báo lại: độ giật trên điện thoại/máy yếu, đỏ có lên đúng lúc engine leo thang không, nhãn có che mặt quá không. Mốc thời gian lấy từ `fe/lib/proctoring/vision/config.ts`; máy trạng thái màu ở `fe/lib/proctoring/vision/levels.ts`.
 
 ---
 
@@ -62,6 +63,8 @@ Hiện trạng server: **1 máy Hetzner CX23, 2 vCPU, ~3,8 GB RAM, đĩa 40 GB**
 | 5 | **Hoãn:** live session native (LiveKit, cần EAS dev client — hiện mở phòng live bằng trình duyệt); push notification (Expo Go không nhận remote push, BE chưa có bảng lưu token — tạm làm mới thông báo mỗi 30 giây); chia sẻ mobile | Ngoài phạm vi |
 
 **Đã xong 28/11 (mobile + web):** banner flashcard không còn báo "chưa đồng bộ" sau mỗi thẻ khi có mạng; lượt ôn offline tự gửi lên mỗi 15 giây khi có mạng (vẫn giữ nút gửi thủ công); web: lịch sử bài thi chỉ hiện 5 lượt gần nhất, mới nhất lên đầu, có xem thêm/thu gọn. Thẻ "Chưa rõ khóa học" ở màn offline là bộ cá nhân/bộ lưu lúc offline — chấp nhận.
+
+**Đã code 03/12, CHỜ TEST trên Expo Go (mobile `9baaf80`, `82a284c`):** thi giám sát giống web (mống mắt, môi/giọng nói, điện thoại/sách, lớp phủ, video ghép màn hình bài thi + khuôn mặt; tự chuyển về cách quay cũ nếu WebView không chạy được); ghi chú theo mốc thời gian; gợi ý câu hỏi Gia sư; Hỏi đáp theo luồng + câu trả lời hay nhất; mục tiêu/yêu cầu khoá, đếm ngược ưu đãi, chia sẻ; tách khuyến mãi/mã/gói khi thanh toán; chuyển vào yêu thích; hàng Tiếp tục học + "Vì bạn đã xem"; tab + lọc yêu cầu hoàn tiền; lịch sử thi 5 lượt; tua tới đoạn chưa lồng tiếng thì phát tiếng gốc. Trước khi test: `npx expo install react-native-view-shot`; chạy lint + `tsc` ở máy local.
 
 Giới hạn đã biết (ghi vào tài liệu): BE không chống trùng lượt ôn flashcard nên nếu mất mạng đúng lúc server vừa xử lý thì một lượt có thể bị tính hai lần (hiếm); giờ ôn tiếp theo tính theo giờ server lúc đồng bộ; một số kiểm tra giám sát (chặn/phát hiện chụp màn hình) phụ thuộc hệ điều hành. Nút bánh răng xanh là công cụ dev của Expo Go, biến mất ở bản build thật.
 
