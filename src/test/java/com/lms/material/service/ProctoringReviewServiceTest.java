@@ -15,6 +15,7 @@ import com.lms.catalog.entity.Course;
 import com.lms.common.exception.AccessDeniedDomainException;
 import com.lms.common.exception.InvalidRequestException;
 import com.lms.common.service.NotificationService;
+import com.lms.enrollment.service.LessonProgressService;
 import com.lms.material.entity.MaterialGeneration;
 import com.lms.material.entity.ProctoringReviewLog;
 import com.lms.material.entity.Quiz;
@@ -36,7 +37,7 @@ import org.mockito.Spy;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.test.util.ReflectionTestUtils;
 
-/** Giảng viên duyệt kết quả giám sát thi: quyền sở hữu, bắt buộc lý do, hủy kết quả/sửa điểm, báo nhầm tính lại số đếm. */
+/** Giảng viên duyệt kết quả giám sát thi: quyền sở hữu, bắt buộc lý do, tác dụng lên điểm theo loại bài, báo nhầm tính lại số đếm. */
 @ExtendWith(MockitoExtension.class)
 class ProctoringReviewServiceTest {
 
@@ -44,10 +45,12 @@ class ProctoringReviewServiceTest {
     @Mock private QuizAttemptViolationRepository violationRepository;
     @Mock private ProctoringReviewLogRepository reviewLogRepository;
     @Mock private NotificationService notificationService;
+    @Mock private LessonProgressService lessonProgressService;
     @Spy private ProctoringSettings proctoringSettings = new ProctoringSettings();
     @InjectMocks private ProctoringReviewService service;
 
     private QuizAttempt attempt;
+    private Course course;
 
     @BeforeEach
     void setUp() {
@@ -57,7 +60,7 @@ class ProctoringReviewServiceTest {
         User hs = new User();
         hs.setEmail("hs@example.com");
         ReflectionTestUtils.setField(hs, "id", 9L);
-        Course course = new Course();
+        course = new Course();
         course.setInstructor(gv);
         MaterialGeneration mg = new MaterialGeneration();
         mg.setCourse(course);
@@ -90,21 +93,78 @@ class ProctoringReviewServiceTest {
     }
 
     @Test
-    void huyKetQua_chiGhiNhan_khongDoiDiemHayTrangThaiCuaHocVien_vaBaoHocVien() {
+    void huyKetQua_luotThiVe0Diem_giuDiemMayCham_tinhLaiTienDo_vaBaoHocVien() {
         var res = service.review("gv@example.com", 11L, "INVALIDATE", "Có người thứ hai trong video", null);
 
         assertThat(res.reviewStatus()).isEqualTo("INVALIDATED");
-        // Học viên không bị ảnh hưởng gì: điểm, trạng thái bài làm giữ nguyên.
-        assertThat(attempt.getScore()).isEqualByComparingTo("8.50");
-        assertThat(attempt.getOriginalScore()).isNull();
+        assertThat(attempt.getScore()).isEqualByComparingTo("0");
+        assertThat(attempt.getOriginalScore()).isEqualByComparingTo("8.50");
+        // Lượt thi vẫn được tính vào số lượt làm bài.
         assertThat(attempt.getStatus()).isEqualTo("COMPLETED");
+        verify(lessonProgressService).recalculateEnrollmentProgress(attempt.getUser(), course);
         ArgumentCaptor<String> content = ArgumentCaptor.forClass(String.class);
         verify(notificationService).notify(eq(9L), eq("PROCTORING_REVIEW"), anyString(), content.capture(), eq("/exam/3/history?attemptId=11"));
-        assertThat(content.getValue()).contains("không thay đổi").contains("Có người thứ hai trong video");
+        assertThat(content.getValue()).contains("0 điểm").contains("các lượt làm bài còn lại").contains("Có người thứ hai trong video");
         ArgumentCaptor<ProctoringReviewLog> log = ArgumentCaptor.forClass(ProctoringReviewLog.class);
         verify(reviewLogRepository).save(log.capture());
         assertThat(log.getValue().getAction()).isEqualTo("INVALIDATE");
         assertThat(log.getValue().getReviewerId()).isEqualTo(7L);
+        assertThat(log.getValue().getScoreBefore()).isEqualByComparingTo("8.50");
+        assertThat(log.getValue().getScoreAfter()).isEqualByComparingTo("0");
+    }
+
+    @Test
+    void baiMotLan_xacNhanViPhamKemDiem_thanhDiemChinhThuc() {
+        attempt.getQuiz().setMaxAttempts(1);
+
+        var res = service.review("gv@example.com", 11L, "ACCEPT", "Trừ điểm do chuyển tab", new BigDecimal("6.5"));
+
+        assertThat(attempt.getScore()).isEqualByComparingTo("6.50");
+        assertThat(attempt.getOriginalScore()).isEqualByComparingTo("8.50");
+        assertThat(res.score()).isEqualByComparingTo("6.50");
+        assertThat(res.reviewScore()).isNull();
+        verify(lessonProgressService).recalculateEnrollmentProgress(attempt.getUser(), course);
+        ArgumentCaptor<String> title = ArgumentCaptor.forClass(String.class);
+        ArgumentCaptor<String> content = ArgumentCaptor.forClass(String.class);
+        verify(notificationService).notify(eq(9L), eq("PROCTORING_REVIEW"), title.capture(), content.capture(), anyString());
+        assertThat(title.getValue()).contains("điều chỉnh điểm");
+        assertThat(content.getValue()).contains("từ 8,50 thành 6,50");
+    }
+
+    @Test
+    void baiMotLan_suaDiemHaiLanRoiKhoiPhuc_veDungDiemMayCham() {
+        attempt.getQuiz().setMaxAttempts(1);
+        service.review("gv@example.com", 11L, "ACCEPT", "Trừ điểm lần một", new BigDecimal("6"));
+        service.review("gv@example.com", 11L, "ACCEPT", "Trừ điểm lần hai", new BigDecimal("4"));
+        assertThat(attempt.getOriginalScore()).isEqualByComparingTo("8.50");
+
+        service.review("gv@example.com", 11L, "RESTORE", "Giữ lại kết quả ban đầu", null);
+
+        assertThat(attempt.getScore()).isEqualByComparingTo("8.50");
+        assertThat(attempt.getOriginalScore()).isNull();
+        assertThat(attempt.getReviewStatus()).isEqualTo("NONE");
+    }
+
+    @Test
+    void baiMotLan_xacNhanViPhamKhongNhapDiem_khongDoiDiem() {
+        attempt.getQuiz().setMaxAttempts(1);
+
+        service.review("gv@example.com", 11L, "ACCEPT", "Nhắc nhở lần đầu", null);
+
+        assertThat(attempt.getScore()).isEqualByComparingTo("8.50");
+        assertThat(attempt.getOriginalScore()).isNull();
+        verify(lessonProgressService, never()).recalculateEnrollmentProgress(any(), any());
+    }
+
+    @Test
+    void xacNhanViPhamSauKhiHuy_boHieuLucHuy() {
+        service.review("gv@example.com", 11L, "INVALIDATE", "Hủy do nghi gian lận", null);
+
+        service.review("gv@example.com", 11L, "ACCEPT", "Xem lại: chỉ nhắc nhở", null);
+
+        assertThat(attempt.getScore()).isEqualByComparingTo("8.50");
+        assertThat(attempt.getOriginalScore()).isNull();
+        assertThat(attempt.getReviewStatus()).isEqualTo("ACCEPTED");
     }
 
     @Test
@@ -116,7 +176,7 @@ class ProctoringReviewServiceTest {
     }
 
     @Test
-    void xacNhanViPham_kemDiemGhiNhan_khongGhiDeDiemThatCuaHocVien() {
+    void baiNhieuLan_xacNhanViPhamKemDiem_chiGhiNhan_khongGhiDeDiemCuaHocVien() {
         var res = service.review("gv@example.com", 11L, "ACCEPT", "Trừ 2 điểm do chuyển tab lúc 0:42", new BigDecimal("6.5"));
 
         assertThat(res.reviewStatus()).isEqualTo("ACCEPTED");
@@ -146,7 +206,7 @@ class ProctoringReviewServiceTest {
     }
 
     @Test
-    void khoiPhuc_xoaKetLuan_khongDoiDiem() {
+    void khoiPhuc_khiDiemChuaTungBiSua_giuNguyenDiem() {
         attempt.setReviewStatus("ACCEPTED");
         var res = service.review("gv@example.com", 11L, "RESTORE", "Giữ lại kết quả ban đầu", null);
         assertThat(res.reviewStatus()).isEqualTo("NONE");

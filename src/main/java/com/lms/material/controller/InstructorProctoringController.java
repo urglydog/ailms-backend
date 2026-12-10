@@ -2,6 +2,7 @@ package com.lms.material.controller;
 
 import com.lms.catalog.entity.Course;
 import com.lms.catalog.repository.CourseRepository;
+import com.lms.certificate.repository.CertificateRepository;
 import com.lms.common.exception.AccessDeniedDomainException;
 import com.lms.common.exception.ResourceNotFoundException;
 import com.lms.material.entity.Quiz;
@@ -54,6 +55,7 @@ public class InstructorProctoringController {
     private final QuizAttemptViolationRepository quizAttemptViolationRepository;
     private final ProctoringRecordingRepository proctoringRecordingRepository;
     private final ProctoringReviewService proctoringReviewService;
+    private final CertificateRepository certificateRepository;
     private final com.lms.material.repository.ProctoringReviewLogRepository reviewLogRepository;
 
     /** Danh sách TẤT CẢ lượt thi (đã nộp) của mọi quiz có bật giám sát trong 1 khoá học, gộp sẵn
@@ -146,14 +148,18 @@ public class InstructorProctoringController {
                 .reviewNote(attempt.getReviewNote())
                 .reviewedAt(attempt.getReviewedAt())
                 .score(attempt.getScore())
-                .reviewScore(proctoringReviewService.reviewScoreOf(attemptId))
+                .reviewScore(proctoringReviewService.recordedScoreOf(attempt))
+                .singleAttempt(ProctoringReviewService.isSingleAttempt(attempt.getQuiz()))
+                .machineScore(attempt.getOriginalScore() != null ? attempt.getOriginalScore() : attempt.getScore())
+                .studentHasCertificate(certificateRepository.existsByStudent_IdAndCourse_Id(
+                        attempt.getUser().getId(), attempt.getQuiz().getMaterialGeneration().getCourse().getId()))
                 .videoUrl(recording != null ? recording.getVideoUrl() : null)
                 .durationSec(recording != null ? recording.getDurationSec() : null)
                 .violations(markers)
                 .build());
     }
 
-    /** Giảng viên ghi nhận kết luận cho lượt thi: ACCEPT (có thể kèm điểm) / INVALIDATE / RESTORE (và FALSE_POSITIVE, SCORE_OVERRIDE cũ). Không đổi điểm học viên. */
+    /** Giảng viên ghi nhận kết luận cho lượt thi: ACCEPT (có thể kèm điểm) / INVALIDATE / RESTORE (và FALSE_POSITIVE, SCORE_OVERRIDE cũ). Tác dụng lên điểm: xem {@link ProctoringReviewService}. */
     @PostMapping("/attempts/{attemptId}/review")
     public ResponseEntity<ProctoringReviewService.ReviewResult> review(
             Principal principal, @PathVariable Long attemptId, @RequestBody ReviewReq req) {
@@ -244,9 +250,16 @@ public class InstructorProctoringController {
         private String reviewStatus;
         private String reviewNote;
         private LocalDateTime reviewedAt;
+        /** Điểm chính thức hiện tại (thang 10). */
         private BigDecimal score;
-        /** Điểm giảng viên ghi nhận (không đổi điểm thật của học viên); null nếu chưa ghi nhận. */
+        /** Điểm máy chấm; khác {@code score} khi giảng viên đã sửa hoặc hủy điểm. */
+        private BigDecimal machineScore;
+        /** Bài thi một lần: điểm giảng viên nhập sẽ thành điểm chính thức. */
+        private boolean singleAttempt;
+        /** Bài nhiều lần: điểm giảng viên chỉ ghi nhận; null nếu chưa ghi nhận. */
         private BigDecimal reviewScore;
+        /** Học viên đã được cấp chứng chỉ khóa này (đổi điểm không tự thu hồi chứng chỉ). */
+        private boolean studentHasCertificate;
         private String videoUrl;
         private Integer durationSec;
         private List<ViolationMarkerDto> violations;
