@@ -116,6 +116,11 @@ public class QuizAttemptDto {
             Long quizId,
             String status,
             Boolean isArchived,
-            Boolean allowReview
+            Boolean allowReview,
+            /** Điểm máy chấm, chỉ có khi giảng viên đã sửa hoặc hủy điểm của lượt này (lúc đó {@code score} là điểm chính thức). */
+            BigDecimal originalScore,
+            /** NONE | ACCEPTED | FALSE_POSITIVE | INVALIDATED. */
+            String reviewStatus,
+            String reviewNote
     ) {}
 }

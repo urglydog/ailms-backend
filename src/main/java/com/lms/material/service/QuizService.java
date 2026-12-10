@@ -730,7 +730,9 @@ public class QuizService {
         boolean alreadyPassedBefore = isOfficialQuiz && passedThisAttempt
                 && quizAttemptRepository.findByUser_EmailAndQuiz_Id(studentEmail, attempt.getQuiz().getId()).stream()
                         .anyMatch(a -> !a.getId().equals(attempt.getId()) && "COMPLETED".equals(a.getStatus())
-                                && a.getScore() != null && a.getScore().compareTo(QUIZ_PASS_SCORE) >= 0);
+                                // Tính cả điểm máy chấm: lượt từng đạt rồi bị giảng viên hạ/hủy điểm đã được cộng XP rồi.
+                                && ((a.getScore() != null && a.getScore().compareTo(QUIZ_PASS_SCORE) >= 0)
+                                        || (a.getOriginalScore() != null && a.getOriginalScore().compareTo(QUIZ_PASS_SCORE) >= 0)));
 
         attempt.setStatus("COMPLETED");
         attempt.setSubmittedAt(LocalDateTime.now());
@@ -1115,7 +1117,8 @@ public class QuizService {
                 .orElseThrow(() -> new ResourceNotFoundException("Quiz", quizId));
         
         return quizAttemptRepository.findByUser_EmailAndQuiz_IdOrderByScoreDesc(studentEmail, quiz.getId()).stream()
-                .map(a -> new QuizAttemptDto.HistoryRes(a.getId(), a.getScore(), a.getCorrectCount(), a.getTotalQuestions(), a.getSubmittedAt(), a.getQuiz().getId(), a.getStatus(), Boolean.TRUE.equals(a.getQuiz().getIsDeleted()), Boolean.TRUE.equals(a.getQuiz().getAllowReview())))
+                .map(a -> new QuizAttemptDto.HistoryRes(a.getId(), a.getScore(), a.getCorrectCount(), a.getTotalQuestions(), a.getSubmittedAt(), a.getQuiz().getId(), a.getStatus(), Boolean.TRUE.equals(a.getQuiz().getIsDeleted()), Boolean.TRUE.equals(a.getQuiz().getAllowReview()),
+                        a.getOriginalScore(), a.getReviewStatus(), a.getReviewNote()))
                 .collect(Collectors.toList());
     }
 
