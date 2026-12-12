@@ -7,6 +7,7 @@ import java.time.LocalDateTime;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
+import org.hibernate.annotations.DynamicUpdate;
 
 /**
  * Phien hoi dap voi Socratic AI Tutor (UC30), gan voi MOT KHOA HOC (06/09/2026 — truoc day
@@ -20,6 +21,8 @@ import lombok.Setter;
  * <b>stateless</b> - khong luu lich su hoi thoai o dau (BR-DISCOVERY-01), nen khong
  * dung entity nay.
  */
+// DynamicUpdate: đổi tên/ghim phiên chỉ ghi đúng cột đã đổi, không ghi đè bản ghi nhớ mà job nền vừa cập nhật.
+@DynamicUpdate
 @Entity
 @Table(name = "chat_sessions")
 @Getter
@@ -47,4 +50,12 @@ public class ChatSession extends BaseEntity {
     /** Moc ghim gan nhat — sap xep cac muc da ghim theo thu tu ghim, khong phai thu tu tao. */
     @Column(name = "pinned_at")
     private LocalDateTime pinnedAt;
+
+    /** Bản ghi nhớ Markdown ngắn của phiên, do AI tóm tắt từ các tin đã cũ (xem {@code TutorSessionMemoryService}). */
+    @Column(name = "memory_md", columnDefinition = "TEXT")
+    private String memoryMd;
+
+    /** Tin có id nhỏ hơn hoặc bằng giá trị này đã nằm trong {@link #memoryMd}; NULL = chưa tóm tắt lần nào. */
+    @Column(name = "memory_upto_message_id")
+    private Long memoryUptoMessageId;
 }

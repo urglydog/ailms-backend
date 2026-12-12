@@ -72,6 +72,7 @@ class TutorServiceTest {
     @Mock private EnrollmentSecurity enrollmentSecurity;
     @Mock private TutorQuotaService tutorQuotaService;
     @Mock private TutorSecurityService tutorSecurityService;
+    @Mock private TutorSessionMemoryService tutorSessionMemoryService;
     @Mock private ChatSessionRepository chatSessionRepository;
     @Mock private ChatMessageRepository chatMessageRepository;
     @Mock private ChatMessageAttachmentRepository chatMessageAttachmentRepository;
@@ -142,7 +143,7 @@ class TutorServiceTest {
         // lai dung thu tu hoi thoai that (cu -> moi) truoc khi gui di.
         ChatMessage older = message("USER", "Unity AI Assistant co free khong?");
         ChatMessage newer = message("AI", "Video khong de cap, minh da tim tren mang: co ban mien phi.");
-        when(chatMessageRepository.findByChatSession_IdOrderByCreatedAtDesc(eq(500L), any(Pageable.class)))
+        when(chatMessageRepository.findByChatSession_IdAndIdGreaterThanOrderByIdDesc(eq(500L), eq(0L), any(Pageable.class)))
                 .thenReturn(List.of(newer, older)); // DESC: moi nhat truoc, KHONG rong -> khong phai luot dau
 
         Object fakeAskResponse = newFakeAiWorkerAskRes("Cau hoi truoc la ve Unity AI Assistant.", List.of(65), 42, CURRENT_LESSON_ID);
@@ -168,9 +169,29 @@ class TutorServiceTest {
         verify(restTemplate, never()).postForObject(contains("/tutor/title"), any(), any());
     }
 
+    @SuppressWarnings("unchecked")
+    @Test
+    void ask_withMemory_sendsItAndOnlyMessagesNotYetSummarized() {
+        session.setMemoryMd("## Mục tiêu của học viên");
+        session.setMemoryUptoMessageId(77L);
+        when(chatMessageRepository.findByChatSession_IdAndIdGreaterThanOrderByIdDesc(eq(500L), eq(77L), any(Pageable.class)))
+                .thenReturn(List.of());
+        Object fake = newFakeAiWorkerAskRes("Tra loi.", List.of(), 10, CURRENT_LESSON_ID);
+        when(restTemplate.postForObject(contains("/tutor/ask"), any(), any())).thenReturn(fake);
+
+        tutorService.ask(EMAIL, COURSE_ID, new AskReq("Tiep nhe", null, CURRENT_LESSON_ID, List.of()));
+
+        ArgumentCaptor<Object> payload = ArgumentCaptor.forClass(Object.class);
+        verify(restTemplate).postForObject(contains("/tutor/ask"), payload.capture(), any());
+        assertThat((Map<String, Object>) payload.getValue()).containsEntry("memory", "## Mục tiêu của học viên");
+        verify(tutorSessionMemoryService).scheduleAfterCommit(500L, 1L, COURSE_ID);
+        // Đã có ghi nhớ thì không phải lượt đầu, không đặt lại tên phiên.
+        verify(restTemplate, never()).postForObject(contains("/tutor/title"), any(), any());
+    }
+
     @Test
     void ask_fetchesHistoryBeforeSavingCurrentTurn_soCurrentQuestionNeverLeaksIntoOwnHistory() {
-        when(chatMessageRepository.findByChatSession_IdOrderByCreatedAtDesc(eq(500L), any(Pageable.class)))
+        when(chatMessageRepository.findByChatSession_IdAndIdGreaterThanOrderByIdDesc(eq(500L), eq(0L), any(Pageable.class)))
                 .thenReturn(List.of());
         Object fakeAskResponse = newFakeAiWorkerAskRes("Tra loi.", List.of(), 10, CURRENT_LESSON_ID);
         when(restTemplate.postForObject(contains("/tutor/ask"), any(), any())).thenReturn(fakeAskResponse);
@@ -179,13 +200,13 @@ class TutorServiceTest {
 
         // findByChatSession_...Desc phai duoc goi TRUOC khi save() tin nhan cua luot nay —
         // xac nhan gian tiep qua viec history rong (chua co gi de lay) du session da ton tai.
-        verify(chatMessageRepository).findByChatSession_IdOrderByCreatedAtDesc(eq(500L), any(Pageable.class));
+        verify(chatMessageRepository).findByChatSession_IdAndIdGreaterThanOrderByIdDesc(eq(500L), eq(0L), any(Pageable.class));
         verify(chatMessageRepository, times(2)).save(any(ChatMessage.class));
     }
 
     @Test
     void ask_firstTurnOfNewSession_triggersAiGeneratedTitle() {
-        when(chatMessageRepository.findByChatSession_IdOrderByCreatedAtDesc(eq(500L), any(Pageable.class)))
+        when(chatMessageRepository.findByChatSession_IdAndIdGreaterThanOrderByIdDesc(eq(500L), eq(0L), any(Pageable.class)))
                 .thenReturn(List.of()); // rong -> day la luot hoi DAU TIEN
         when(restTemplate.postForObject(contains("/tutor/ask"), any(), any()))
                 .thenReturn(newFakeAiWorkerAskRes("Tra loi dau tien.", List.of(), 10, CURRENT_LESSON_ID));
@@ -199,7 +220,7 @@ class TutorServiceTest {
 
     @Test
     void ask_aiWorkerTitleCallFails_doesNotBreakTheMainAnswer() {
-        when(chatMessageRepository.findByChatSession_IdOrderByCreatedAtDesc(eq(500L), any(Pageable.class)))
+        when(chatMessageRepository.findByChatSession_IdAndIdGreaterThanOrderByIdDesc(eq(500L), eq(0L), any(Pageable.class)))
                 .thenReturn(List.of());
         when(restTemplate.postForObject(contains("/tutor/ask"), any(), any()))
                 .thenReturn(newFakeAiWorkerAskRes("Tra loi dau tien.", List.of(), 10, CURRENT_LESSON_ID));
@@ -223,7 +244,7 @@ class TutorServiceTest {
         otherLesson.setId(otherLessonId);
         otherLesson.setChapter(chapter);
         when(lessonRepository.findById(otherLessonId)).thenReturn(Optional.of(otherLesson));
-        when(chatMessageRepository.findByChatSession_IdOrderByCreatedAtDesc(eq(500L), any(Pageable.class)))
+        when(chatMessageRepository.findByChatSession_IdAndIdGreaterThanOrderByIdDesc(eq(500L), eq(0L), any(Pageable.class)))
                 .thenReturn(List.of());
         when(restTemplate.postForObject(contains("/tutor/ask"), any(), any()))
                 .thenReturn(newFakeAiWorkerAskRes("Tom tat bai 1: ...", List.of(10), 15, otherLessonId));
@@ -261,7 +282,7 @@ class TutorServiceTest {
 
     @Test
     void ask_withValidImageAttachment_uploadsToB2AndLinksAttachmentToUserMessage() {
-        when(chatMessageRepository.findByChatSession_IdOrderByCreatedAtDesc(eq(500L), any(Pageable.class)))
+        when(chatMessageRepository.findByChatSession_IdAndIdGreaterThanOrderByIdDesc(eq(500L), eq(0L), any(Pageable.class)))
                 .thenReturn(List.of());
         when(restTemplate.postForObject(contains("/tutor/ask"), any(), any()))
                 .thenReturn(newFakeAiWorkerAskRes("Day la mo ta anh.", List.of(), 20, CURRENT_LESSON_ID));
@@ -285,7 +306,7 @@ class TutorServiceTest {
     @SuppressWarnings("unchecked")
     @Test
     void ask_forwardsDetectedMimeTypeAndBase64ToAiWorker() {
-        when(chatMessageRepository.findByChatSession_IdOrderByCreatedAtDesc(eq(500L), any(Pageable.class)))
+        when(chatMessageRepository.findByChatSession_IdAndIdGreaterThanOrderByIdDesc(eq(500L), eq(0L), any(Pageable.class)))
                 .thenReturn(List.of());
         when(restTemplate.postForObject(contains("/tutor/ask"), any(), any()))
                 .thenReturn(newFakeAiWorkerAskRes("OK.", List.of(), 5, CURRENT_LESSON_ID));

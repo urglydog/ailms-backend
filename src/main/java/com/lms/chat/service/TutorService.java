@@ -70,9 +70,8 @@ import org.springframework.web.client.RestTemplate;
 @RequiredArgsConstructor
 public class TutorService {
 
-    /** UC30 mở rộng — số tin nhắn GẦN NHẤT (cả USER lẫn AI) gửi kèm làm lịch sử hội thoại cho
-     * Gemini, để trả lời được các câu hỏi nối tiếp kiểu "câu hỏi trên là gì?". Giới hạn để
-     * không phình payload/tốn token vô hạn khi 1 phiên chat kéo dài rất nhiều lượt. */
+    /** UC30 mở rộng — trần số tin GẦN NHẤT (cả USER lẫn AI) gửi nguyên văn làm lịch sử hội thoại. Từ 12/12/2026 chỉ gồm tin CHƯA nằm trong
+     * bản ghi nhớ của phiên (thường 4–9 tin); tin cũ hơn được thay bằng bản ghi nhớ, xem {@link TutorSessionMemoryService}. */
     private static final int HISTORY_LIMIT = 10;
 
     /** UC30 mở rộng — trần số cuộc trò chuyện được ghim cùng lúc, tránh mục "đã ghim" phình to
@@ -94,6 +93,7 @@ public class TutorService {
     private final EnrollmentSecurity enrollmentSecurity;
     private final TutorQuotaService tutorQuotaService;
     private final TutorSecurityService tutorSecurityService;
+    private final TutorSessionMemoryService tutorSessionMemoryService;
     private final ChatSessionRepository chatSessionRepository;
     private final ChatMessageRepository chatMessageRepository;
     private final ChatMessageAttachmentRepository chatMessageAttachmentRepository;
@@ -137,8 +137,10 @@ public class TutorService {
         // để biết đây có phải lượt hỏi ĐẦU TIÊN của phiên hay không (quyết định có tự đặt tên
         // bằng AI hay không, xem cuối hàm).
         List<ChatMessage> recentDesc = chatMessageRepository
-                .findByChatSession_IdOrderByCreatedAtDesc(session.getId(), PageRequest.of(0, HISTORY_LIMIT));
-        boolean isFirstTurn = recentDesc.isEmpty();
+                .findByChatSession_IdAndIdGreaterThanOrderByIdDesc(
+                        session.getId(), session.getMemoryUptoMessageId() == null ? 0L : session.getMemoryUptoMessageId(),
+                        PageRequest.of(0, HISTORY_LIMIT));
+        boolean isFirstTurn = recentDesc.isEmpty() && session.getMemoryUptoMessageId() == null;
         List<ChatMessage> history = new ArrayList<>(recentDesc);
         Collections.reverse(history); // cu -> moi, dung thu tu hoi thoai that
 
@@ -148,7 +150,7 @@ public class TutorService {
         // cau hoi — xem TutorSecurityService).
         tutorSecurityService.screenMessage(user, course, req.question());
 
-        AiWorkerAskRes aiRes = callAiWorker(user.getId(), courseId, currentLesson.getId(), req.question(), history, uploaded);
+        AiWorkerAskRes aiRes = callAiWorker(user.getId(), courseId, currentLesson.getId(), req.question(), history, session.getMemoryMd(), uploaded);
         logIfAnswerLeaksSecurityBoundary(session.getId(), aiRes.answer());
 
         ChatMessage userMsg = new ChatMessage();
@@ -190,6 +192,7 @@ public class TutorService {
         if (isFirstTurn && session.getTitle() == null) {
             trySetAiGeneratedTitle(session, req.question(), aiRes.answer());
         }
+        tutorSessionMemoryService.scheduleAfterCommit(session.getId(), user.getId(), courseId);
 
         return new AskRes(session.getId(), aiRes.answer(), aiRes.citedTimestamps(), aiRes.tokenUsed(), contextLesson.getId());
     }
@@ -478,13 +481,15 @@ public class TutorService {
     }
 
     private AiWorkerAskRes callAiWorker(
-            Long userId, Long courseId, Long currentLessonId, String question, List<ChatMessage> history, List<UploadedAttachment> attachments) {
+            Long userId, Long courseId, Long currentLessonId, String question, List<ChatMessage> history, String memory,
+            List<UploadedAttachment> attachments) {
         Map<String, Object> payload = Map.of(
                 // user_id để AI Worker ghi chi phí đúng người dùng (trước đây 152/156 dòng log thiếu user_id).
                 "user_id", userId,
                 "course_id", courseId,
                 "current_lesson_id", currentLessonId,
                 "question", question,
+                "memory", memory == null ? "" : memory,
                 "history", history.stream()
                         .map(m -> Map.of("sender", m.getSender(), "content", m.getContent()))
                         .toList(),

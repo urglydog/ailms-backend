@@ -5,6 +5,7 @@ import com.lms.common.entity.AiUsageLog;
 import com.lms.common.repository.AiUsageLogRepository;
 import com.lms.common.service.AiPricing;
 import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.util.Set;
 import java.util.regex.Pattern;
 import lombok.RequiredArgsConstructor;
@@ -30,13 +31,14 @@ public class InternalAiUsageController {
     static final Pattern FEATURE = Pattern.compile("^[A-Z0-9_]{2,40}$");
     static final long MAX_TOKENS = 20_000_000L;
     static final long MAX_AUDIO_SECONDS = 86_400L;
+    static final long MAX_SEARCH_QUERIES = 100L;
 
     private final AiUsageLogRepository repository;
     private final UserRepository userRepository;
     private final AiPricing pricing;
 
     public record UsageReq(String provider, String feature, String model, Long promptTokens, Long completionTokens, Long thinkingTokens, Long audioSeconds,
-                           String userEmail, Long userId, Long courseId, Long lessonId, Boolean estimated, Boolean embedding) {}
+                           String userEmail, Long userId, Long courseId, Long lessonId, Boolean estimated, Boolean embedding, Long searchQueries) {}
 
     @PostMapping
     public ResponseEntity<Void> record(@RequestBody UsageReq req) {
@@ -64,6 +66,11 @@ public class InternalAiUsageController {
         log.setUserId(resolveUser(req));
         BigDecimal cost = audio > 0 ? pricing.audioCost(audio)
                 : Boolean.TRUE.equals(req.embedding()) ? pricing.embeddingCost(prompt) : pricing.textCost(log.getModel(), null, prompt, completion, thinking);
+        long searches = clamp(req.searchQueries(), MAX_SEARCH_QUERIES);
+        if (searches > 0) {
+            log.setSearchQueries((int) searches);
+            cost = cost.add(pricing.searchCost(repository.sumSearchQueriesSince(LocalDate.now().withDayOfMonth(1).atStartOfDay()), searches));
+        }
         log.setCostUsd(cost);
         repository.save(log);
         return ResponseEntity.ok().build();

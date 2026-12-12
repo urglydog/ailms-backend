@@ -42,6 +42,14 @@ public class TranscriptSegment extends BaseEntity {
     @Column(name = "was_summarized", nullable = false)
     private Boolean wasSummarized = false;
 
+    /** Cờ chất lượng do AI Worker kiểm bằng code (vd {@code OVERRUN,NUMBER_MISMATCH}); chuỗi rỗng = đã kiểm, không có vấn đề; null = chưa kiểm (bản lồng tiếng cũ hoặc bản dịch của học liệu). */
+    @Column(name = "quality_flags")
+    private String qualityFlags;
+
+    /** Bản dịch đầy đủ trước khi rút gọn (chỉ có khi {@link #wasSummarized}), để kiểm lại câu nào mất ý. */
+    @Column(name = "original_text", columnDefinition = "TEXT")
+    private String originalText;
+
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "transcript_id", nullable = false)
     private Transcript transcript;

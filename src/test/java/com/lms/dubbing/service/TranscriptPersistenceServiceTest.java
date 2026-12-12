@@ -56,6 +56,32 @@ class TranscriptPersistenceServiceTest {
     }
 
     private static SegmentDto segment(int seq, String text) {
-        return new SegmentDto(seq, BigDecimal.valueOf(seq), BigDecimal.valueOf(seq + 1), text, null, null);
+        return new SegmentDto(seq, BigDecimal.valueOf(seq), BigDecimal.valueOf(seq + 1), text, null, null, null, null);
+    }
+
+    /** Cờ chất lượng luôn theo lần chạy mới nhất; bản trước khi rút gọn chỉ mất khi câu thật sự đổi. */
+    @Test
+    void saveTargetSegments_replacesFlagsAndKeepsOriginalTextWhileSentenceIsUnchanged() {
+        Lesson lesson = new Lesson();
+        lesson.setId(9L);
+        Transcript transcript = new Transcript();
+        transcript.setId(3L);
+        TranscriptSegment old = new TranscriptSegment();
+        old.setSeq(1);
+        old.setText("gọn");
+        old.setOriginalText("bản đầy đủ");
+        old.setQualityFlags("OVERRUN");
+        when(transcriptRepository.findByLesson_IdAndLanguage(9L, "vi-VN")).thenReturn(Optional.of(transcript));
+        when(transcriptRepository.save(transcript)).thenReturn(transcript);
+        when(transcriptSegmentRepository.findByTranscript_IdOrderBySeqAsc(3L)).thenReturn(List.of(old));
+
+        service.saveTargetSegments(lesson, "vi-VN", List.of(segment(1, "gọn")));
+        assertThat(old.getOriginalText()).isEqualTo("bản đầy đủ");
+        assertThat(old.getQualityFlags()).isNull();
+
+        service.saveTargetSegments(lesson, "vi-VN", List.of(
+                new SegmentDto(1, BigDecimal.ONE, BigDecimal.TEN, "câu khác", null, null, "MAX_SPEED,OVERRUN", null)));
+        assertThat(old.getOriginalText()).isNull();
+        assertThat(old.getQualityFlags()).isEqualTo("MAX_SPEED,OVERRUN");
     }
 }

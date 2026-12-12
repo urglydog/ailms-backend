@@ -14,9 +14,9 @@ import org.springframework.stereotype.Repository;
 @Repository
 public interface ChatMessageRepository extends JpaRepository<ChatMessage, Long> {
 
-    /** UC30 mở rộng — lấy N tin gần nhất của 1 phiên (mới nhất trước) để dựng lịch sử hội thoại
-     * gửi cho Gemini; gọi tại chỗ trả về đảo ngược lại (cũ → mới) trước khi dùng. */
-    List<ChatMessage> findByChatSession_IdOrderByCreatedAtDesc(Long chatSessionId, Pageable pageable);
+    /** UC30 mở rộng — N tin gần nhất (mới nhất trước) của 1 phiên mà CHƯA nằm trong bản ghi nhớ ({@code id > afterId}), để dựng lịch sử
+     * hội thoại gửi cho Gemini; nơi gọi tự đảo lại (cũ → mới) trước khi dùng. */
+    List<ChatMessage> findByChatSession_IdAndIdGreaterThanOrderByIdDesc(Long chatSessionId, Long afterId, Pageable pageable);
 
     /** UC30 mở rộng — TOÀN BỘ tin của 1 phiên, cũ → mới, để phục hồi lại cuộc trò chuyện trên
      * UI (khác bản có {@code Pageable} ở trên — bản đó dùng cho ngữ cảnh gửi Gemini, có giới hạn). */

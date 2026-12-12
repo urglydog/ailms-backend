@@ -115,7 +115,9 @@ public class InternalDubbingService {
                 sourceTranscriptComplete,
                 sourceTranscriptComplete ? sourceSegments : List.of(),
                 targetTranscriptComplete,
-                targetTranscriptComplete ? targetSegments : List.of()
+                targetTranscriptComplete ? targetSegments : List.of(),
+                lesson.getTitle(),
+                lesson.getChapter() == null ? null : lesson.getChapter().getCourse().getTitle()
         );
     }
 
@@ -319,7 +321,7 @@ public class InternalDubbingService {
 
     private SegmentDto toSegmentDto(TranscriptSegment segment) {
         return new SegmentDto(segment.getSeq(), segment.getStartSec(), segment.getEndSec(), segment.getText(),
-                segment.getSpeechRate(), segment.getWasSummarized());
+                segment.getSpeechRate(), segment.getWasSummarized(), segment.getQualityFlags(), segment.getOriginalText());
     }
 
     private AiJob loadJob(Long jobId) {

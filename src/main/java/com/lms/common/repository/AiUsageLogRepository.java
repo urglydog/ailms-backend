@@ -38,8 +38,8 @@ public interface AiUsageLogRepository extends JpaRepository<AiUsageLog, Long> {
                                                                           @org.springframework.data.repository.query.Param("feature") String feature,
                                                                           org.springframework.data.domain.Pageable pageable);
 
-    /** Tổng chi phí/token/số lệnh gọi/giây âm thanh trong [from, to), tùy chọn lọc theo tính năng. Một dòng: [cost, tokens, requests, audioSeconds]. */
-    @Query("SELECT COALESCE(SUM(l.costUsd), 0), COALESCE(SUM(l.totalTokens), 0), COUNT(l), COALESCE(SUM(l.audioSeconds), 0) FROM AiUsageLog l "
+    /** Tổng chi phí/token/số lệnh gọi/giây âm thanh trong [from, to), tùy chọn lọc theo tính năng. Một dòng: [cost, tokens, requests, audioSeconds, searchQueries]. */
+    @Query("SELECT COALESCE(SUM(l.costUsd), 0), COALESCE(SUM(l.totalTokens), 0), COUNT(l), COALESCE(SUM(l.audioSeconds), 0), COALESCE(SUM(l.searchQueries), 0) FROM AiUsageLog l "
             + "WHERE l.createdAt >= :from AND l.createdAt < :to AND (:feature IS NULL OR l.featureType = :feature)")
     List<Object[]> totals(@org.springframework.data.repository.query.Param("from") java.time.LocalDateTime from,
                           @org.springframework.data.repository.query.Param("to") java.time.LocalDateTime to,
@@ -77,17 +77,32 @@ public interface AiUsageLogRepository extends JpaRepository<AiUsageLog, Long> {
            "FROM AiUsageLog l WHERE l.createdAt >= :since GROUP BY FUNCTION('DATE', l.createdAt) ORDER BY day ASC")
     List<Map<String, Object>> getDailyUsage(java.time.LocalDateTime since);
 
+    /** Số truy vấn Google Search từ một thời điểm — để biết đã dùng hết lượt miễn phí trong tháng chưa. */
+    @Query("SELECT COALESCE(SUM(l.searchQueries), 0) FROM AiUsageLog l WHERE l.createdAt >= :since")
+    long sumSearchQueriesSince(@org.springframework.data.repository.query.Param("since") java.time.LocalDateTime since);
+
+    /** Gia sư AI trong [from, to): [chi phí gồm cả nhúng câu hỏi, đặt tên phiên và ghi nhớ; số lần sinh câu trả lời; số truy vấn tìm kiếm]. */
+    @Query("SELECT COALESCE(SUM(l.costUsd), 0), COALESCE(SUM(CASE WHEN l.featureType = 'TUTOR_CHAT' AND (l.model IS NULL OR l.model NOT LIKE '%embedding%') "
+            + "THEN 1 ELSE 0 END), 0), COALESCE(SUM(l.searchQueries), 0) FROM AiUsageLog l "
+            + "WHERE l.createdAt >= :from AND l.createdAt < :to AND l.featureType IN ('TUTOR_CHAT', 'TUTOR_TITLE', 'TUTOR_MEMORY')")
+    List<Object[]> tutorStats(@org.springframework.data.repository.query.Param("from") java.time.LocalDateTime from,
+                              @org.springframework.data.repository.query.Param("to") java.time.LocalDateTime to);
+
+    // Hai truy vấn đếm dưới đây bỏ qua lệnh gọi phụ do HỆ THỐNG tự chạy (nhúng câu hỏi, đặt tên phiên, ghi nhớ): đếm cả chúng thì 1 câu hỏi Gia sư
+    // thành 2–4 "request" và học viên dùng bình thường cũng có thể bị đề xuất khóa AI.
     /** Auto-ban tín hiệu 1 (25/09/2026) — số request/ngày của 1 user trong N ngày gần nhất, để
      * `AiLockScanService` kiểm tra "đạt/vượt ngưỡng LIÊN TỤC bao nhiêu ngày". */
     @Query("SELECT FUNCTION('DATE', l.createdAt) as day, COUNT(l) as requestCount " +
-           "FROM AiUsageLog l WHERE l.userId = :userId AND l.createdAt >= :since " +
+           "FROM AiUsageLog l WHERE l.userId = :userId AND l.createdAt >= :since" +
+           " AND l.featureType NOT IN ('TUTOR_MEMORY', 'TUTOR_TITLE') AND (l.model IS NULL OR l.model NOT LIKE '%embedding%') " +
            "GROUP BY FUNCTION('DATE', l.createdAt) ORDER BY day DESC")
     List<Map<String, Object>> getDailyRequestCountForUser(Long userId, java.time.LocalDateTime since);
 
     /** Auto-ban tín hiệu 2 (25/09/2026) — số request/phút của 1 user trong 24h gần nhất, phát
      * hiện tần suất bất thường (dấu hiệu script/bot). */
     @Query("SELECT FUNCTION('DATE_FORMAT', l.createdAt, '%Y-%m-%d %H:%i') as minute, COUNT(l) as requestCount " +
-           "FROM AiUsageLog l WHERE l.userId = :userId AND l.createdAt >= :since " +
+           "FROM AiUsageLog l WHERE l.userId = :userId AND l.createdAt >= :since" +
+           " AND l.featureType NOT IN ('TUTOR_MEMORY', 'TUTOR_TITLE') AND (l.model IS NULL OR l.model NOT LIKE '%embedding%') " +
            "GROUP BY FUNCTION('DATE_FORMAT', l.createdAt, '%Y-%m-%d %H:%i') ORDER BY requestCount DESC")
     List<Map<String, Object>> getPerMinuteRequestCountForUser(Long userId, java.time.LocalDateTime since);
 

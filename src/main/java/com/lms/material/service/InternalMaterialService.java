@@ -136,7 +136,7 @@ public class InternalMaterialService {
 
     private SegmentDto toSegmentDto(TranscriptSegment segment) {
         return new SegmentDto(segment.getSeq(), segment.getStartSec(), segment.getEndSec(), segment.getText(),
-                segment.getSpeechRate(), segment.getWasSummarized());
+                segment.getSpeechRate(), segment.getWasSummarized(), segment.getQualityFlags(), segment.getOriginalText());
     }
 
     /** UC24/25 — AI Worker tự dịch (khi {@code targetTranscriptAvailable=false}) rồi báo lại đây
