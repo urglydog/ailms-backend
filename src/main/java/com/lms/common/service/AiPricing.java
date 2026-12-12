@@ -58,6 +58,18 @@ public class AiPricing {
         return price.multiply(BigDecimal.valueOf(Math.max(0, tokens))).divide(MILLION, 6, RoundingMode.HALF_UP);
     }
 
+    /**
+     * Phí tìm kiếm Google của {@code queries} truy vấn, khi trong tháng đã dùng {@code usedThisMonth} truy vấn trước đó. Google miễn phí một số lượt mỗi
+     * tháng nên chỉ phần VƯỢT mới tính tiền; tính cả lượt miễn phí sẽ làm chi phí hiển thị cao hơn hóa đơn.
+     */
+    public BigDecimal searchCost(long usedThisMonth, long queries) {
+        if (queries <= 0) return BigDecimal.ZERO;
+        long free = Math.max(0, config.getDecimal("AI_SEARCH_FREE_PER_MONTH", BigDecimal.valueOf(5000)).longValue());
+        long billable = Math.max(0, usedThisMonth + queries - free) - Math.max(0, usedThisMonth - free);
+        return config.getDecimal("AI_PRICE_SEARCH_USD_PER_1K", BigDecimal.valueOf(14))
+                .multiply(BigDecimal.valueOf(billable)).divide(BigDecimal.valueOf(1000), 6, RoundingMode.HALF_UP);
+    }
+
     public BigDecimal audioCost(long seconds) {
         BigDecimal perHour = config.getDecimal("AI_PRICE_AUDIO_USD_PER_HOUR", new BigDecimal("0.04"));
         return perHour.multiply(BigDecimal.valueOf(Math.max(0, seconds))).divide(SECONDS_PER_HOUR, 6, RoundingMode.HALF_UP);

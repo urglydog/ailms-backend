@@ -74,7 +74,7 @@ class AiUsageTrackingTest {
         u.setId(9L);
         when(userRepository.findByEmail("gv@gmail.com")).thenReturn(Optional.of(u));
 
-        var res = controller.record(new UsageReq("gemini", "DUBBING_TRANSLATE", "gemini-x", 1000L, 500L, 2000L, null, "gv@gmail.com", null, 3L, 7L, false, false));
+        var res = controller.record(new UsageReq("gemini", "DUBBING_TRANSLATE", "gemini-x", 1000L, 500L, 2000L, null, "gv@gmail.com", null, 3L, 7L, false, false, null));
 
         assertThat(res.getStatusCode().is2xxSuccessful()).isTrue();
         ArgumentCaptor<AiUsageLog> saved = ArgumentCaptor.forClass(AiUsageLog.class);
@@ -88,13 +88,31 @@ class AiUsageTrackingTest {
     }
 
     @Test
+    void searchCost_onlyChargesQueriesBeyondTheMonthlyFreeAllowance() {
+        assertThat(pricing.searchCost(0, 3)).isEqualByComparingTo("0");
+        assertThat(pricing.searchCost(4_999, 3)).isEqualByComparingTo("0.028"); // 2 truy vấn vượt × 14 USD / 1.000
+        assertThat(pricing.searchCost(9_000, 1)).isEqualByComparingTo("0.014");
+    }
+
+    @Test
+    void record_addsSearchQueriesToTheCost() {
+        when(repository.sumSearchQueriesSince(any())).thenReturn(5_000L);
+        controller.record(new UsageReq("GEMINI", "TUTOR_CHAT", "gemini-x", 0L, 0L, 0L, null, null, null, null, null, false, false, 2L));
+
+        ArgumentCaptor<AiUsageLog> saved = ArgumentCaptor.forClass(AiUsageLog.class);
+        verify(repository).save(saved.capture());
+        assertThat(saved.getValue().getSearchQueries()).isEqualTo(2);
+        assertThat(saved.getValue().getCostUsd()).isEqualByComparingTo("0.028");
+    }
+
+    @Test
     void record_rejectsUnknownProviderAndBadFeatureNames_andNeverSaves() {
         for (UsageReq bad : new UsageReq[] {
-                new UsageReq("OPENAI", "TUTOR_CHAT", null, 1L, 1L, 0L, null, null, null, null, null, null, null),
-                new UsageReq("GEMINI", "tutor chat", null, 1L, 1L, 0L, null, null, null, null, null, null, null),
-                new UsageReq("GEMINI", "'; DROP TABLE users;--", null, 1L, 1L, 0L, null, null, null, null, null, null, null),
-                new UsageReq("GEMINI", null, null, 1L, 1L, 0L, null, null, null, null, null, null, null),
-                new UsageReq("GEMINI", "X", null, 1L, 1L, 0L, null, null, null, null, null, null, null)}) {
+                new UsageReq("OPENAI", "TUTOR_CHAT", null, 1L, 1L, 0L, null, null, null, null, null, null, null, null),
+                new UsageReq("GEMINI", "tutor chat", null, 1L, 1L, 0L, null, null, null, null, null, null, null, null),
+                new UsageReq("GEMINI", "'; DROP TABLE users;--", null, 1L, 1L, 0L, null, null, null, null, null, null, null, null),
+                new UsageReq("GEMINI", null, null, 1L, 1L, 0L, null, null, null, null, null, null, null, null),
+                new UsageReq("GEMINI", "X", null, 1L, 1L, 0L, null, null, null, null, null, null, null, null)}) {
             assertThat(controller.record(bad).getStatusCode().is4xxClientError()).isTrue();
         }
         verify(repository, never()).save(any());
@@ -102,7 +120,7 @@ class AiUsageTrackingTest {
 
     @Test
     void record_clampsAbsurdAndNegativeNumbers_andIgnoresAnUnknownUser() {
-        controller.record(new UsageReq("GROQ", "DUBBING_TRANSCRIBE", null, -5L, 99_999_999_999L, null, 999_999L, "nobody@x.vn", null, null, null, true, false));
+        controller.record(new UsageReq("GROQ", "DUBBING_TRANSCRIBE", null, -5L, 99_999_999_999L, null, 999_999L, "nobody@x.vn", null, null, null, true, false, null));
 
         ArgumentCaptor<AiUsageLog> saved = ArgumentCaptor.forClass(AiUsageLog.class);
         verify(repository).save(saved.capture());

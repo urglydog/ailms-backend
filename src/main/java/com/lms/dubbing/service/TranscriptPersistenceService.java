@@ -89,6 +89,11 @@ public class TranscriptPersistenceService {
             segment.setSeq(dto.seq());
             segment.setStartSec(dto.startSec());
             segment.setEndSec(dto.endSec());
+            // Lồng tiếng lại bằng bản dịch đã lưu thì AI Worker không gửi lại bản trước khi rút gọn: câu không đổi thì giữ bản cũ.
+            if (dto.originalText() != null || !dto.text().equals(segment.getText())) {
+                segment.setOriginalText(dto.originalText());
+            }
+            segment.setQualityFlags(dto.qualityFlags());
             segment.setText(dto.text());
             segment.setSpeechRate(dto.speechRate());
             if (dto.wasSummarized() != null) {

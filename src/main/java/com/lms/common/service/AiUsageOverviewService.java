@@ -23,7 +23,10 @@ public class AiUsageOverviewService {
     private final SystemConfigService config;
     private final com.lms.common.repository.AiBillingEntryRepository billingRepository;
 
-    public record Totals(BigDecimal costUsd, long tokens, long requests, long audioSeconds) {}
+    public record Totals(BigDecimal costUsd, long tokens, long requests, long audioSeconds, long searchQueries) {}
+
+    /** Gia sư AI trong kỳ: số câu trả lời đã sinh, chi phí trung bình mỗi câu và số truy vấn Google. */
+    public record TutorStat(long answers, BigDecimal costUsd, BigDecimal avgCostUsd, long searchQueries) {}
 
     public record FeatureRow(String feature, BigDecimal costUsd, long tokens, long requests) {}
 
@@ -33,7 +36,7 @@ public class AiUsageOverviewService {
     public record Reconciliation(long billedVnd, long trackedVnd, long unexplainedVnd, int entries) {}
 
     public record Overview(LocalDate from, LocalDate to, Totals totals, Totals previous, List<FeatureRow> byFeature, List<DayFeature> daily,
-                           BigDecimal usdToVnd, String trackingSince, boolean partialCoverage, Reconciliation reconciliation) {}
+                           BigDecimal usdToVnd, String trackingSince, boolean partialCoverage, Reconciliation reconciliation, TutorStat tutor) {}
 
     @Transactional(readOnly = true)
     public Overview overview(LocalDate from, LocalDate to, String feature) {
@@ -63,7 +66,7 @@ public class AiUsageOverviewService {
         } catch (RuntimeException ignored) {
             // Ngày cấu hình sai định dạng: bỏ qua cảnh báo phạm vi, không làm vỡ trang.
         }
-        return new Overview(start, end, totals(a, b, feat), totals(pa, a, feat), byFeature, daily, pricing.usdToVndRate(), since, partial, reconcile(start, end));
+        return new Overview(start, end, totals(a, b, feat), totals(pa, a, feat), byFeature, daily, pricing.usdToVndRate(), since, partial, reconcile(start, end), tutorStat(a, b));
     }
 
     private Reconciliation reconcile(LocalDate start, LocalDate end) {
@@ -80,9 +83,17 @@ public class AiUsageOverviewService {
         return new Reconciliation(billed, tracked, Math.max(0, billed - tracked), entries.size());
     }
 
+    private TutorStat tutorStat(java.time.LocalDateTime a, java.time.LocalDateTime b) {
+        Object[] r = repository.tutorStats(a, b).get(0);
+        BigDecimal cost = dec(r[0]);
+        long answers = num(r[1]);
+        return new TutorStat(answers, cost,
+                answers == 0 ? BigDecimal.ZERO : cost.divide(BigDecimal.valueOf(answers), 6, java.math.RoundingMode.HALF_UP), num(r[2]));
+    }
+
     private Totals totals(java.time.LocalDateTime a, java.time.LocalDateTime b, String feature) {
         Object[] r = repository.totals(a, b, feature).get(0);
-        return new Totals(dec(r[0]), num(r[1]), num(r[2]), num(r[3]));
+        return new Totals(dec(r[0]), num(r[1]), num(r[2]), num(r[3]), num(r[4]));
     }
 
     private static BigDecimal dec(Object o) {

@@ -19,7 +19,11 @@ public class InternalDubbingDto {
             @NotBlank String text,
             /** Chỉ có ở targetSegments — hệ số R đã áp dụng (BR-DUB-03). */
             BigDecimal speechRate,
-            Boolean wasSummarized
+            Boolean wasSummarized,
+            /** Cờ chất lượng, cách nhau dấu phẩy (xem {@code TranscriptSegment#qualityFlags}). */
+            String qualityFlags,
+            /** Bản dịch trước khi rút gọn — chỉ có khi câu đã bị rút gọn. */
+            String originalText
     ) {}
 
     /** UC19 bước ⑧–⑪ — ngữ cảnh AI Worker cần để bắt đầu pipeline cho một job. */
@@ -39,7 +43,10 @@ public class InternalDubbingDto {
             /** true nếu ngôn ngữ đích ĐÃ có bản dịch sẵn (thường do UC24/25 sinh học liệu tạo
              * trước) — AI Worker bỏ qua hẳn bước dịch Gemini (BR-DUB-02), dùng thẳng bản dịch này. */
             boolean targetTranscriptAvailable,
-            List<SegmentDto> targetSegments
+            List<SegmentDto> targetSegments,
+            /** Giúp AI dịch hiểu đúng lĩnh vực của bài. */
+            String lessonTitle,
+            String courseTitle
     ) {}
 
     public record StartReq(

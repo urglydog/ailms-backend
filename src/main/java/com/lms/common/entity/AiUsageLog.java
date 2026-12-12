@@ -62,6 +62,10 @@ public class AiUsageLog extends BaseEntity {
     @Column(name = "audio_seconds", nullable = false)
     private Integer audioSeconds = 0;
 
+    /** Số truy vấn Google Search model đã chạy trong lệnh gọi này — Google tính tiền riêng theo từng truy vấn. */
+    @Column(name = "search_queries", nullable = false)
+    private Integer searchQueries = 0;
+
     @Column(name = "course_id")
     private Long courseId;
 
