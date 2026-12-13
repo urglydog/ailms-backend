@@ -31,7 +31,7 @@ BE quay lại được bằng `lms-backend:prev`; bản sao lưu DB trước V18
 - Ứng dụng sau khi build IPA: đăng nhập hai bước, giám sát thi.
 
 ### Chưa làm
-- **AI sinh học liệu** (chủ dự án yêu cầu code trước, test khi có credit): bỏ bước dịch trước khi sinh, kiểm câu trích nguồn để chống bịa, mindmap dựng từ cây JSON, lưu `topic_tag`/`video_timestamp`.
+- **AI sinh học liệu:** giữ nguyên luồng hiện tại (kể cả bước dịch). Việc duy nhất: kiểm tra nội dung sinh ra có bịa so với bài học hay không.
 - C5 vá thư viện AI worker; C6 bật CSP chặn thật (chờ xem Console).
 - Giám sát thi: thời hạn lưu video, đường dẫn tạm, ô đồng ý riêng.
 
