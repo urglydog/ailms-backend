@@ -59,6 +59,8 @@ public class QuizService {
      * (thang điểm 0-10) — không bịa ngưỡng mới riêng cho XP. */
     private static final BigDecimal QUIZ_PASS_SCORE = new BigDecimal("5.00");
 
+    private static final String CSV_QUOTE_HINT = "Nếu nội dung có dấu phẩy, vui lòng đặt nội dung đó trong dấu ngoặc kép";
+
     @Transactional
     public void updateQuizSettings(String instructorEmail, Long quizId, com.lms.material.dto.QuizDto.QuizSettingsReq req) {
         Quiz quiz = quizRepository.findById(quizId)
@@ -200,7 +202,17 @@ public class QuizService {
                 String[] row = rows.get(i);
                 int lineNo = i + 1;
                 try {
-                    if (row.length < 7 || row[1] == null || row[1].isBlank()) continue; // dòng trống, bỏ qua êm
+                    if (Arrays.stream(row).allMatch(String::isBlank)) continue; // dòng trống, bỏ qua êm
+                    if (row.length < 7) {
+                        errors.add("Dòng " + lineNo + ": chưa đủ cột theo tệp mẫu");
+                        continue;
+                    }
+                    // Dấu phẩy không đặt trong ngoặc kép làm lệch cột: dòng dài hơn mẫu, hoặc đáp án thứ hai tràn sang cột giải thích.
+                    if (Arrays.stream(row).skip(8).anyMatch(cell -> !cell.isBlank())
+                            || (row.length > 7 && row[7].trim().matches("[A-Da-d]"))) {
+                        errors.add("Dòng " + lineNo + ": có nhiều cột hơn tệp mẫu. " + CSV_QUOTE_HINT);
+                        continue;
+                    }
 
                     boolean isMultiple = row[0].trim().equalsIgnoreCase("MULTI");
                     String questionText = row[1].trim();
@@ -219,6 +231,19 @@ public class QuizService {
                         continue;
                     }
 
+                    List<String> letters = List.of("A", "B", "C", "D");
+                    boolean unknownAnswer = correctLetters.stream().anyMatch(letter ->
+                            !letters.contains(letter) || optionTexts[letters.indexOf(letter)].isEmpty());
+                    if (unknownAnswer) {
+                        errors.add("Dòng " + lineNo + ": đáp án đúng cần là A, B, C hoặc D và ứng với lựa chọn có nội dung. "
+                                + CSV_QUOTE_HINT);
+                        continue;
+                    }
+                    if (!isMultiple && correctLetters.size() > 1) {
+                        errors.add("Dòng " + lineNo + ": câu SINGLE chỉ có một đáp án đúng. Câu có nhiều đáp án vui lòng ghi loại MULTI");
+                        continue;
+                    }
+
                     QuizQuestion question = new QuizQuestion();
                     question.setQuiz(quiz);
                     question.setContent(questionText);
@@ -226,13 +251,12 @@ public class QuizService {
                     question.setDisplayOrder((int) nextOrder++);
                     quizQuestionRepository.save(question);
 
-                    String[] letters = { "A", "B", "C", "D" };
                     for (int optIdx = 0; optIdx < 4; optIdx++) {
                         if (optionTexts[optIdx].isEmpty()) continue;
                         QuizOption opt = new QuizOption();
                         opt.setQuizQuestion(question);
                         opt.setContent(optionTexts[optIdx]);
-                        opt.setIsCorrect(correctLetters.contains(letters[optIdx]));
+                        opt.setIsCorrect(correctLetters.contains(letters.get(optIdx)));
                         quizOptionRepository.save(opt);
                     }
 

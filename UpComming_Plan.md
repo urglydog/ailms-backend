@@ -22,6 +22,8 @@ Bảo vệ 16/12; phát hành cuối chậm nhất tối 14/12. Lịch chi tiế
 | C3 thông tin bài thi lấy từ máy chủ; lượt thi cũ có câu giải thích | BE, FE |
 | Đăng nhập hai bước trên ứng dụng; lịch sử làm bài có điểm /10 | mobile (`main`), **cần build lại IPA** |
 | Sao lưu ngoài máy lên Backblaze B2, khôi phục thử đạt | máy chủ |
+| Đối chiếu học liệu AI sinh với bài học: 478/498 mục khớp (`fe/docs/AI/Test/KIEM_CHONG_BIA_HOC_LIEU_13-12-2026.md`, chưa có người kiểm lại) | tài liệu |
+| Nhập CSV quiz và flashcard: dòng lệch cột hoặc đáp án không hợp lệ bị từ chối kèm lý do | BE |
 
 BE quay lại được bằng `lms-backend:prev`; bản sao lưu DB trước V184: `/home/dev-thien/backups/lms_db_pre_V184_20261213_1153.sql.gz`.
 
@@ -31,7 +33,8 @@ BE quay lại được bằng `lms-backend:prev`; bản sao lưu DB trước V18
 - Ứng dụng sau khi build IPA: đăng nhập hai bước, giám sát thi.
 
 ### Chưa làm
-- **AI sinh học liệu:** giữ nguyên luồng hiện tại (kể cả bước dịch). Việc duy nhất: kiểm tra nội dung sinh ra có bịa so với bài học hay không.
+- **AI sinh học liệu:** giữ nguyên luồng hiện tại (kể cả bước dịch). Đã đối chiếu xong, còn việc tự kiểm lại 20 mục có vấn đề.
+- **Dữ liệu cần dọn trước 16/12** (khoá Unity): quiz 80, 82, 83 có câu không có đáp án đúng; quiz 92 "test"; chi tiết ở mục 6 của báo cáo đối chiếu.
 - C5 vá thư viện AI worker; C6 bật CSP chặn thật (chờ xem Console).
 - Giám sát thi: thời hạn lưu video, đường dẫn tạm, ô đồng ý riêng.
 
