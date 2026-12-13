@@ -13,6 +13,9 @@ import org.springframework.stereotype.Component;
  *   <li>{@code PROCTORING_VIOLATION_TYPES_ENFORCE=false}: về hành vi cũ, nhận mọi chuỗi {@code type}.</li>
  *   <li>{@code PROCTORING_VIOLATION_TYPES_ADVISORY}: các loại chỉ GHI NHẬN cho giảng viên xem, KHÔNG cộng vào số đếm
  *       tự nộp bài (mặc định: các tín hiệu thị giác mới chưa hiệu chỉnh). Đặt rỗng để mọi loại đều tính.</li>
+ *   <li>{@code PROCTORING_FRAME_ANALYSIS_ENABLED}: cho phép gửi khung hình webcam tới AI-worker (Gemini) phân tích. MẶC ĐỊNH
+ *       TẮT (13/12/2026): ảnh khuôn mặt người thi không rời máy chủ. Không có mặt / nhiều mặt do trình duyệt tự phát hiện
+ *       và ghi dạng gợi ý. Bật lại thì phải sửa chữ ở trang quy định thi và chính sách riêng tư.</li>
  *   <li>{@code PROCTORING_FRAME_MAX_CONCURRENT}: số lời gọi phân tích khung hình chạy đồng thời tối đa.</li>
  *   <li>{@code PROCTORING_FRAME_CONNECT_TIMEOUT_MS} / {@code PROCTORING_FRAME_READ_TIMEOUT_MS}: thời gian chờ AI-worker.</li>
  * </ul>
@@ -27,8 +30,12 @@ public class ProctoringSettings {
     private boolean violationTypesEnforce = true;
 
     /** Danh sách loại (phân tách bằng dấu phẩy) chỉ ghi nhận, không cộng vào số đếm vi phạm / tự nộp bài. */
-    @Value("${proctoring.violation-types.advisory:EYE_GAZE_AWAY,LIP_MOVEMENT,TALKING_DETECTED,PHONE_DETECTED,BOOK_DETECTED,SOUND_DETECTED,GAZE_UNKNOWN}")
-    private String violationTypesAdvisory = "EYE_GAZE_AWAY,LIP_MOVEMENT,TALKING_DETECTED,PHONE_DETECTED,BOOK_DETECTED,SOUND_DETECTED,GAZE_UNKNOWN";
+    @Value("${proctoring.violation-types.advisory:EYE_GAZE_AWAY,LIP_MOVEMENT,TALKING_DETECTED,PHONE_DETECTED,BOOK_DETECTED,SOUND_DETECTED,GAZE_UNKNOWN,NO_FACE,MULTIPLE_FACES,GAZE_AWAY}")
+    private String violationTypesAdvisory = "EYE_GAZE_AWAY,LIP_MOVEMENT,TALKING_DETECTED,PHONE_DETECTED,BOOK_DETECTED,SOUND_DETECTED,GAZE_UNKNOWN,NO_FACE,MULTIPLE_FACES,GAZE_AWAY";
+
+    /** false (mặc định): máy chủ không nhận ảnh webcam, kể cả từ bản FE cũ còn nằm trong bộ nhớ đệm trình duyệt. */
+    @Value("${proctoring.frame.analysis-enabled:false}")
+    private boolean frameAnalysisEnabled = false;
 
     @Value("${proctoring.frame.max-concurrent:8}")
     private int frameMaxConcurrent = 8;

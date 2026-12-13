@@ -962,6 +962,11 @@ public class QuizService {
         Integer currentCount = counts[0];
         Integer maxViolationsNow = counts[1] < 0 ? null : counts[1];
 
+        if (!proctoringSettings.isFrameAnalysisEnabled()) {
+            // Mặc định không phân tích ảnh webcam (riêng tư): bỏ qua, không gọi AI-worker, không tính là vi phạm.
+            return new QuizAttemptDto.ProctorFrameRes(null, null, false, currentCount, maxViolationsNow, false);
+        }
+
         if (!frameQuotaAllows(attemptId)) {
             // Vượt hạn mức khung hình của lượt thi (hoặc gửi quá dày): bỏ qua, không tốn lời gọi Gemini.
             return new QuizAttemptDto.ProctorFrameRes(null, null, false, currentCount, maxViolationsNow, false);

@@ -73,6 +73,7 @@ class QuizProctoringTest {
         attempt.setQuiz(quiz);
         attempt.setStatus("IN_PROGRESS");
         attempt.setViolationCount(0);
+        proctoringSettings.setFrameAnalysisEnabled(true); // các test phân tích khung hình bên dưới cần đường này mở
     }
 
     private QuizAttemptDto.ViolationReq violation(String type) {
@@ -187,7 +188,8 @@ class QuizProctoringTest {
         QuizAttemptDto.ProctorFrameRes res = service.analyzeProctorFrame("hs@example.com", 5L, frame());
 
         assertThat(res.flagged()).isTrue();
-        assertThat(res.violationCount()).isEqualTo(1);
+        // MULTIPLE_FACES mặc định chỉ là gợi ý (13/12/2026): có ghi cho giảng viên nhưng không cộng số vi phạm.
+        assertThat(res.violationCount()).isZero();
         ArgumentCaptor<QuizAttemptViolation> saved = ArgumentCaptor.forClass(QuizAttemptViolation.class);
         verify(quizAttemptViolationRepository).save(saved.capture());
         assertThat(saved.getValue().getType()).isEqualTo("MULTIPLE_FACES");
@@ -197,6 +199,35 @@ class QuizProctoringTest {
         order.verify(transactionTemplate).execute(any());
         order.verify(proctoringFrameClient).analyze(any());
         order.verify(transactionTemplate).execute(any());
+    }
+
+    @Test
+    void khongCoMatVaNhieuMat_macDinhChiLaGoiY_khongCongSoDemVaKhongTuNop() {
+        attempt.setViolationCount(2); // max = 3: nếu bị cộng thì chạm ngưỡng tự nộp
+        when(quizAttemptRepository.findByIdForUpdate(1L)).thenReturn(Optional.of(attempt));
+
+        for (String type : List.of("NO_FACE", "MULTIPLE_FACES", "GAZE_AWAY")) {
+            QuizAttemptDto.ViolationRes res = service.recordViolation("hs@example.com", 1L, violation(type));
+            assertThat(res.violationCount()).as(type).isEqualTo(2);
+            assertThat(res.shouldAutoSubmit()).as(type).isFalse();
+        }
+        verify(quizAttemptViolationRepository, org.mockito.Mockito.times(3)).save(any(QuizAttemptViolation.class));
+    }
+
+    @Test
+    void phanTichKhungHinhMacDinhTat_khongGoiAiWorker_khongTinhViPham() {
+        proctoringSettings.setFrameAnalysisEnabled(false);
+        attempt.setViolationCount(1);
+        when(quizAttemptRepository.findById(5L)).thenReturn(Optional.of(attempt));
+
+        QuizAttemptDto.ProctorFrameRes res = service.analyzeProctorFrame("hs@example.com", 5L, frame());
+
+        assertThat(res.flagged()).isFalse();
+        assertThat(res.personCount()).isNull();
+        assertThat(res.violationCount()).isEqualTo(1);
+        assertThat(res.shouldAutoSubmit()).isFalse();
+        verify(proctoringFrameClient, never()).analyze(any());
+        verify(quizAttemptViolationRepository, never()).save(any());
     }
 
     @Test
