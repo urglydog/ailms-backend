@@ -545,7 +545,9 @@ public class MaterialGenerationService {
                                     lesson.getVideoUrl(),
                                     lesson.getYoutubeId(),
                                     lesson.getDurationSec(),
-                                    lesson.getDescription()
+                                    lesson.getDescription(),
+                                    lesson.getYoutubeLicense(),
+                                    lesson.getYoutubeRightsConfirmedAt() != null
                             ))
                             .toList();
                     return new com.lms.catalog.dto.ChapterDto.Res(

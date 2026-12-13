@@ -64,6 +64,8 @@ class CourseServiceTest {
     @Mock private CourseEmbeddingService courseEmbeddingService;
     @Mock private com.lms.wishlist.service.WishlistPriceDropService wishlistPriceDropService;
 
+    @Mock private CourseEditReviewService courseEditReviewService;
+
     @InjectMocks
     private CourseService courseService;
 

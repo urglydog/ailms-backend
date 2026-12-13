@@ -20,6 +20,20 @@ public class QuizAttemptDto {
             List<OptionDto> options
     ) {}
 
+    /** Thông tin bài thi hiển thị TRƯỚC khi bắt đầu (C3, 13/12/2026): lấy từ máy chủ thay vì từ tham số trên địa chỉ trang. */
+    public record QuizInfoRes(
+            Long quizId,
+            String title,
+            /** Số câu học viên sẽ gặp (số câu rút ngẫu nhiên nếu bài cấu hình rút ngẫu nhiên). */
+            Integer questionCount,
+            Integer durationMinutes,
+            Integer maxAttempts,
+            /** ISO-8601, null = không giới hạn. */
+            String startTime,
+            String endTime,
+            Boolean isProctored
+    ) {}
+
     public record StartRes(
             Long attemptId,
             Long quizId,

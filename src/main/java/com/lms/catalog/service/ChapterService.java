@@ -132,7 +132,9 @@ public class ChapterService {
                         lesson.getVideoUrl(),
                         lesson.getYoutubeId(),
                         lesson.getDurationSec(),
-                        lesson.getDescription()
+                        lesson.getDescription(),
+                        lesson.getYoutubeLicense(),
+                        lesson.getYoutubeRightsConfirmedAt() != null
                 ))
                 .toList();
         return new Res(chapter.getId(), chapter.getTitle(), chapter.getDisplayOrder(), lessons, chapter.getDescription());

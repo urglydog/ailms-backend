@@ -60,7 +60,14 @@ public class YoutubeMetadataService {
      * RỖNG (Google không phân biệt 2 trường hợp này khi gọi bằng API key thường, không phải OAuth
      * của chính chủ video) — khớp nguyên vẹn thông điệp lỗi gộp chung đã có từ trước, không cần
      * đổi hành vi phía {@code LessonService}/FE. */
+    /** Thông tin cần cho bài học: thời lượng, giấy phép ("youtube"/"creativeCommon") và việc video có cho nhúng không. */
+    public record VideoInfo(int durationSec, String license, boolean embeddable) {}
+
     public int fetchDurationSec(String videoId) {
+        return fetchInfo(videoId).durationSec();
+    }
+
+    public VideoInfo fetchInfo(String videoId) {
         if (apiKey == null || apiKey.isBlank()) {
             throw new InvalidRequestException(
                     "Hệ thống chưa kiểm tra được video YouTube lúc này. Bạn vui lòng thử lại sau hoặc liên hệ bộ phận hỗ trợ.");
@@ -88,10 +95,14 @@ public class YoutubeMetadataService {
         if (!durationNode.isTextual()) {
             throw new InvalidRequestException("Không đọc được thời lượng video YouTube");
         }
+        JsonNode status = items.get(0).path("status");
+        String license = status.path("license").isTextual() ? status.path("license").asText() : "youtube";
+        // Thiếu trường embeddable thì coi như cho nhúng (không chặn oan); chỉ chặn khi YouTube báo rõ false.
+        boolean embeddable = !status.has("embeddable") || status.path("embeddable").asBoolean(true);
         try {
             // ISO 8601 (vd "PT1H2M10S") — java.time.Duration đọc được thẳng định dạng này, không
             // cần tự viết parser hay thêm thư viện.
-            return (int) Duration.parse(durationNode.asText()).getSeconds();
+            return new VideoInfo((int) Duration.parse(durationNode.asText()).getSeconds(), license, embeddable);
         } catch (DateTimeParseException e) {
             throw new InvalidRequestException("Không đọc được thời lượng video YouTube");
         }

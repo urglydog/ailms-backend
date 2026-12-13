@@ -42,6 +42,18 @@ public class Lesson extends BaseEntity {
     @Column(name = "youtube_id", length = 50)
     private String youtubeId;
 
+    /** Thời điểm giảng viên xác nhận có quyền dùng video YouTube (C1, 13/12/2026). NULL với bài học tạo trước đó. */
+    @Column(name = "youtube_rights_confirmed_at")
+    private java.time.LocalDateTime youtubeRightsConfirmedAt;
+
+    /** Giấy phép YouTube báo về: "youtube" (chuẩn) hoặc "creativeCommon". */
+    @Column(name = "youtube_license", length = 30)
+    private String youtubeLicense;
+
+    /** Video có cho nhúng ở trang khác không (theo YouTube). */
+    @Column(name = "youtube_embeddable")
+    private Boolean youtubeEmbeddable;
+
     /** BR-CHUNK-01: thời lượng cho phép 1-180 phút. */
     @Column(name = "duration_sec", nullable = false)
     private Integer durationSec = 0;

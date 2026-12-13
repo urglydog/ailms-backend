@@ -1,5 +1,6 @@
 package com.lms.catalog.dto;
 
+import jakarta.validation.constraints.AssertTrue;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
@@ -32,7 +33,10 @@ public class LessonDto {
     /** F4.1 (UC34) — dán link YouTube công khai thay cho upload MP4 trực tiếp. */
     public record SetYoutubeReq(
             @NotBlank(message = "URL YouTube không được để trống")
-            String url
+            String url,
+            @NotNull(message = "Bạn cần xác nhận mình có quyền sử dụng video này trước khi lưu.")
+            @AssertTrue(message = "Bạn cần xác nhận mình có quyền sử dụng video này trước khi lưu.")
+            Boolean rightsConfirmed
     ) {}
 
     public record Res(
@@ -45,6 +49,10 @@ public class LessonDto {
             String videoUrl,
             String youtubeId,
             Integer durationSec,
-            String description
+            String description,
+            /** Giấy phép YouTube ("youtube" / "creativeCommon"); null nếu không phải video YouTube. */
+            String youtubeLicense,
+            /** Giảng viên đã xác nhận có quyền dùng video chưa (bài cũ trước 13/12/2026 là false). */
+            Boolean youtubeRightsConfirmed
     ) {}
 }

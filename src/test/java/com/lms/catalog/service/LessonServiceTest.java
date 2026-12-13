@@ -52,6 +52,7 @@ class LessonServiceTest {
     @Mock private StorageService storageService;
     @Mock private FfprobeService ffprobeService;
     @Mock private YoutubeMetadataService youtubeMetadataService;
+    @Mock private CourseEditReviewService courseEditReviewService;
     @Mock private TranscriptExtractionService transcriptExtractionService;
     @Mock private CourseEmbeddingService courseEmbeddingService;
 
@@ -167,9 +168,9 @@ class LessonServiceTest {
 
     @Test
     void setYoutubeVideo_validPublicUrlSetsReady() {
-        SetYoutubeReq req = new SetYoutubeReq("https://www.youtube.com/watch?v=abc12345678");
+        SetYoutubeReq req = new SetYoutubeReq("https://www.youtube.com/watch?v=abc12345678", true);
         when(youtubeMetadataService.extractVideoId(req.url())).thenReturn("abc12345678");
-        when(youtubeMetadataService.fetchDurationSec("abc12345678")).thenReturn(600);
+        when(youtubeMetadataService.fetchInfo("abc12345678")).thenReturn(new YoutubeMetadataService.VideoInfo(600, "youtube", true));
 
         Res result = lessonService.setYoutubeVideo(OWNER_EMAIL, 30L, req);
 
@@ -181,9 +182,9 @@ class LessonServiceTest {
 
     @Test
     void setYoutubeVideo_storesCanonicalUrlNotRawInput() {
-        SetYoutubeReq req = new SetYoutubeReq("http://internal.invalid:6379/x?u=youtu.be/abc12345678");
+        SetYoutubeReq req = new SetYoutubeReq("http://internal.invalid:6379/x?u=youtu.be/abc12345678", true);
         when(youtubeMetadataService.extractVideoId(req.url())).thenReturn("abc12345678");
-        when(youtubeMetadataService.fetchDurationSec("abc12345678")).thenReturn(600);
+        when(youtubeMetadataService.fetchInfo("abc12345678")).thenReturn(new YoutubeMetadataService.VideoInfo(600, "youtube", true));
 
         lessonService.setYoutubeVideo(OWNER_EMAIL, 30L, req);
 
@@ -192,13 +193,53 @@ class LessonServiceTest {
 
     @Test
     void setYoutubeVideo_throwsWhenVideoNotPublic() {
-        SetYoutubeReq req = new SetYoutubeReq("https://www.youtube.com/watch?v=abc12345678");
+        SetYoutubeReq req = new SetYoutubeReq("https://www.youtube.com/watch?v=abc12345678", true);
         when(youtubeMetadataService.extractVideoId(req.url())).thenReturn("abc12345678");
-        when(youtubeMetadataService.fetchDurationSec("abc12345678"))
+        when(youtubeMetadataService.fetchInfo("abc12345678"))
                 .thenThrow(new InvalidRequestException("Video YouTube không tồn tại hoặc không công khai"));
 
         assertThatThrownBy(() -> lessonService.setYoutubeVideo(OWNER_EMAIL, 30L, req))
                 .isInstanceOf(InvalidRequestException.class);
+    }
+
+    @Test
+    void setYoutubeVideo_luuXacNhanQuyenVaGiayPhep() {
+        SetYoutubeReq req = new SetYoutubeReq("https://www.youtube.com/watch?v=abc12345678", true);
+        when(youtubeMetadataService.extractVideoId(req.url())).thenReturn("abc12345678");
+        when(youtubeMetadataService.fetchInfo("abc12345678")).thenReturn(new YoutubeMetadataService.VideoInfo(600, "creativeCommon", true));
+
+        Res result = lessonService.setYoutubeVideo(OWNER_EMAIL, 30L, req);
+
+        assertThat(result.youtubeLicense()).isEqualTo("creativeCommon");
+        assertThat(result.youtubeRightsConfirmed()).isTrue();
+        assertThat(lesson.getYoutubeRightsConfirmedAt()).isNotNull();
+        assertThat(lesson.getYoutubeEmbeddable()).isTrue();
+    }
+
+    @Test
+    void setYoutubeVideo_videoKhongChoNhung_nemLoiVaKhongLuu() {
+        SetYoutubeReq req = new SetYoutubeReq("https://www.youtube.com/watch?v=abc12345678", true);
+        when(youtubeMetadataService.extractVideoId(req.url())).thenReturn("abc12345678");
+        when(youtubeMetadataService.fetchInfo("abc12345678")).thenReturn(new YoutubeMetadataService.VideoInfo(600, "youtube", false));
+
+        assertThatThrownBy(() -> lessonService.setYoutubeVideo(OWNER_EMAIL, 30L, req))
+                .isInstanceOf(InvalidRequestException.class)
+                .hasMessageContaining("không cho phép nhúng");
+        assertThat(lesson.getVideoSource()).isNull();
+        assertThat(lesson.getYoutubeRightsConfirmedAt()).isNull();
+    }
+
+    @Test
+    void deleteVideo_xoaLuonXacNhanQuyenYoutube() {
+        lesson.setVideoSource("YOUTUBE");
+        lesson.setYoutubeId("abc12345678");
+        lesson.setYoutubeLicense("youtube");
+        lesson.setYoutubeRightsConfirmedAt(java.time.LocalDateTime.now());
+
+        lessonService.deleteVideo(OWNER_EMAIL, 30L);
+
+        assertThat(lesson.getYoutubeLicense()).isNull();
+        assertThat(lesson.getYoutubeRightsConfirmedAt()).isNull();
     }
 
     @Test
@@ -217,7 +258,7 @@ class LessonServiceTest {
     void setYoutubeVideo_throwsWhenLessonAlreadyHasUploadVideo() {
         lesson.setVideoSource("UPLOAD");
         lesson.setVideoUrl("https://cdn.example.com/videos/30/old.mp4");
-        SetYoutubeReq req = new SetYoutubeReq("https://www.youtube.com/watch?v=abc12345678");
+        SetYoutubeReq req = new SetYoutubeReq("https://www.youtube.com/watch?v=abc12345678", true);
 
         assertThatThrownBy(() -> lessonService.setYoutubeVideo(OWNER_EMAIL, 30L, req))
                 .isInstanceOf(BusinessRuleViolationException.class);

@@ -484,6 +484,35 @@ public class QuizService {
         return startAttempt(studentEmail, quizId, null);
     }
 
+    /** C3 — thông tin bài thi chính thức cho màn "trước khi làm"; cùng điều kiện truy cập với {@link #startAttempt}. */
+    @Transactional(readOnly = true)
+    public QuizAttemptDto.QuizInfoRes getQuizInfo(String studentEmail, Long quizId) {
+        User student = userRepository.findByEmail(studentEmail)
+                .orElseThrow(() -> new ResourceNotFoundException("User", studentEmail));
+        Quiz quiz = quizRepository.findById(quizId)
+                .orElseThrow(() -> new ResourceNotFoundException("Khong tim thay bai Quiz chinh thuc", quizId));
+        if (!Boolean.TRUE.equals(quiz.getIsOfficial())) {
+            throw new AccessDeniedDomainException("Bai thi nay khong phai la bai thi chinh thuc");
+        }
+        Long courseId = quiz.getMaterialGeneration().getCourse().getId();
+        if (!enrollmentRepository.existsByUser_IdAndCourse_Id(student.getId(), courseId)) {
+            throw new AccessDeniedDomainException("Ban can dang ky khoa hoc nay de lam bai Quiz");
+        }
+        String title = quiz.getMaterialGeneration().getTitle();
+        Integer count = quiz.getRandomPickCount() != null && quiz.getRandomPickCount() > 0
+                ? quiz.getRandomPickCount()
+                : quiz.getQuestionCount();
+        return new QuizAttemptDto.QuizInfoRes(
+                quiz.getId(),
+                title,
+                count,
+                quiz.getDurationMinutes(),
+                quiz.getMaxAttempts(),
+                quiz.getStartTime() == null ? null : quiz.getStartTime().toString(),
+                quiz.getEndTime() == null ? null : quiz.getEndTime().toString(),
+                Boolean.TRUE.equals(quiz.getIsProctored()));
+    }
+
     /** {@code clientPlatform}: giá trị header {@code X-Client-Platform} ("mobile" từ ứng dụng; thiếu/khác = WEB). */
     @Transactional
     public QuizAttemptDto.StartRes startAttempt(String studentEmail, Long quizId, String clientPlatform) {

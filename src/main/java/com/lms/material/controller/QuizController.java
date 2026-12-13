@@ -128,6 +128,12 @@ public class QuizController {
     // đổi từ `hasRole('STUDENT')` sang `hasAnyRole`: tài khoản đã lên Giảng viên vẫn cần làm
     // được quiz của khóa đã mua từ lúc còn là Học viên (xem docblock EnrollmentController.getMine).
 
+    @GetMapping("/quizzes/{quizId}/info")
+    @PreAuthorize("hasAnyRole('STUDENT', 'INSTRUCTOR')")
+    public ResponseEntity<QuizAttemptDto.QuizInfoRes> getQuizInfo(Principal principal, @PathVariable Long quizId) {
+        return ResponseEntity.ok(quizService.getQuizInfo(principal.getName(), quizId));
+    }
+
     @GetMapping("/quizzes/{quizId}/start-attempt")
     @PreAuthorize("hasAnyRole('STUDENT', 'INSTRUCTOR')")
     public ResponseEntity<QuizAttemptDto.StartRes> startAttempt(
