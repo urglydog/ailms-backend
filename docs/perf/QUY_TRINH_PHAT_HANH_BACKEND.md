@@ -28,12 +28,15 @@ docker tag lms-backend:prod lms-backend:prev
 docker build -t lms-backend:prod .
 
 # 5. Tạo lại đúng container backend (ngừng khoảng 1 phút; MySQL/Redis/AI không bị ảnh hưởng)
+#    BÁO TRƯỚC cho chủ dự án: API trả 502 trong lúc này, UptimeRobot (5 phút/lần) có thể báo đỏ và chỉ xanh lại ở lần kiểm kế tiếp.
 cd /var/lms/be && docker compose up -d --no-deps backend
 
 # 6. Kiểm tra: chờ healthy, không có ERROR khi khởi động
 docker inspect lms_backend --format '{{.State.Health.Status}}'
 curl -s http://127.0.0.1:8080/actuator/health
 docker logs lms_backend 2>&1 | grep -c ' ERROR '
+# Kiểm cả đường công khai qua Caddy (đường UptimeRobot gọi), không chỉ cổng nội bộ
+curl -sI https://46.224.175.90.nip.io/actuator/health | head -1
 
 # 7. Dọn dung lượng (đĩa chỉ 38 GB)
 rm -rf /home/dev-thien/work/be-work/target
