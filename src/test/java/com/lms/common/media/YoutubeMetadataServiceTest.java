@@ -69,6 +69,33 @@ class YoutubeMetadataServiceTest {
     }
 
     @Test
+    void fetchInfo_traGiayPhepVaCoChoNhung() throws Exception {
+        JsonNode response = json("""
+                {"items": [{"contentDetails": {"duration": "PT1M"}, "status": {"license": "creativeCommon", "embeddable": false}}]}
+                """);
+        when(restTemplate.getForObject(anyString(), org.mockito.Mockito.eq(JsonNode.class))).thenReturn(response);
+
+        YoutubeMetadataService.VideoInfo info = service.fetchInfo(VIDEO_ID);
+
+        assertThat(info.durationSec()).isEqualTo(60);
+        assertThat(info.license()).isEqualTo("creativeCommon");
+        assertThat(info.embeddable()).isFalse();
+    }
+
+    @Test
+    void fetchInfo_thieuTruongStatus_macDinhYoutubeVaChoNhung() throws Exception {
+        JsonNode response = json("""
+                {"items": [{"contentDetails": {"duration": "PT1M"}}]}
+                """);
+        when(restTemplate.getForObject(anyString(), org.mockito.Mockito.eq(JsonNode.class))).thenReturn(response);
+
+        YoutubeMetadataService.VideoInfo info = service.fetchInfo(VIDEO_ID);
+
+        assertThat(info.license()).isEqualTo("youtube");
+        assertThat(info.embeddable()).isTrue();
+    }
+
+    @Test
     void fetchDurationSec_itemsRong_nemVideoKhongTonTaiHoacKhongCongKhai() throws Exception {
         JsonNode response = json("{\"items\": []}");
         when(restTemplate.getForObject(anyString(), org.mockito.Mockito.eq(JsonNode.class))).thenReturn(response);

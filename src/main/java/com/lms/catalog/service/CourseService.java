@@ -71,6 +71,7 @@ public class CourseService {
     private final CourseEmbeddingService courseEmbeddingService;
     private final com.lms.wishlist.service.WishlistPriceDropService wishlistPriceDropService;
     private final CacheEvictionHelper cacheEvictionHelper;
+    private final CourseEditReviewService courseEditReviewService;
     private final Tika tika = new Tika();
     private final com.lms.finance.debt.DebtGuard debtGuard;
 
@@ -142,6 +143,9 @@ public class CourseService {
 
         // BR-COURSE-02: sửa metadata không cần duyệt lại, kể cả khi đã PUBLISHED.
         // Không tự đổi status khi đang REJECTED — instructor chủ động bấm gửi duyệt lại.
+        String oldTitle = course.getTitle();
+        String oldDescription = course.getDescription();
+        String oldThumbnail = course.getThumbnailUrl();
         course.setTitle(req.title());
         course.setDescription(req.description());
         course.setThumbnailUrl(req.thumbnailUrl());
@@ -149,6 +153,11 @@ public class CourseService {
         course.setPrice(req.price());
         course.setIsFree(req.price().compareTo(BigDecimal.ZERO) == 0);
         course.setCategory(category);
+
+        // C2: khóa đã xuất bản mà bị sửa nội dung hiển thị thì quản trị viên xem lại được (khóa vẫn hiển thị).
+        courseEditReviewService.record(course, instructorEmail, CourseEditReviewService.TITLE, oldTitle, req.title());
+        courseEditReviewService.record(course, instructorEmail, CourseEditReviewService.DESCRIPTION, oldDescription, req.description());
+        courseEditReviewService.record(course, instructorEmail, CourseEditReviewService.THUMBNAIL, oldThumbnail, req.thumbnailUrl());
 
         Course saved = courseRepository.save(course);
         // UC49 nâng cấp — chỉ re-embed khi tiêu đề/mô tả thực sự đổi, tránh gọi Gemini thừa
@@ -345,6 +354,7 @@ public class CourseService {
             throw new InvalidRequestException("Không tải được ảnh lên kho lưu trữ. " + SafeErrors.forClient(e));
         }
 
+        courseEditReviewService.record(course, instructorEmail, CourseEditReviewService.THUMBNAIL, course.getThumbnailUrl(), url);
         course.setThumbnailUrl(url);
         return mapToDetailRes(courseRepository.save(course));
     }
@@ -538,7 +548,9 @@ public class CourseService {
                                         lesson.getVideoUrl(),
                                         lesson.getYoutubeId(),
                                         lesson.getDurationSec(),
-                                        lesson.getDescription()
+                                        lesson.getDescription(),
+                                        lesson.getYoutubeLicense(),
+                                        lesson.getYoutubeRightsConfirmedAt() != null
                                 ))
                                 .toList(),
                         chapter.getDescription()

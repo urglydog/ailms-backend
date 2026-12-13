@@ -142,10 +142,15 @@ public class FlashcardService {
             for (int i = 1; i < rows.size(); i++) { // dòng 0 là header
                 String[] row = rows.get(i);
                 int lineNo = i + 1;
-                if (row.length < 2 || row[0] == null || row[0].isBlank()) continue; // dòng trống, bỏ qua êm
+                if (java.util.Arrays.stream(row).allMatch(String::isBlank)) continue; // dòng trống, bỏ qua êm
+                // Dấu phẩy không đặt trong ngoặc kép làm nội dung bị cắt sang cột thứ ba, nhập vào sẽ mất chữ.
+                if (java.util.Arrays.stream(row).skip(2).anyMatch(cell -> !cell.isBlank())) {
+                    errors.add("Dòng " + lineNo + ": có nhiều hơn hai cột. Nếu nội dung có dấu phẩy, vui lòng đặt nội dung đó trong dấu ngoặc kép");
+                    continue;
+                }
 
                 String front = row[0].trim();
-                String back = row[1] != null ? row[1].trim() : "";
+                String back = row.length > 1 ? row[1].trim() : "";
                 if (front.isEmpty() || back.isEmpty()) {
                     errors.add("Dòng " + lineNo + ": thiếu mặt trước hoặc mặt sau");
                     continue;

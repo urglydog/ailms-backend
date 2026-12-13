@@ -54,6 +54,7 @@ public class LessonService {
     private final TranscriptExtractionService transcriptExtractionService;
     private final CourseEmbeddingService courseEmbeddingService;
     private final CacheEvictionHelper cacheEvictionHelper;
+    private final CourseEditReviewService courseEditReviewService;
 
     @Transactional
     public Res create(String instructorEmail, Long chapterId, CreateReq req) {
@@ -190,9 +191,11 @@ public class LessonService {
                 url = storageService.upload(key, in, Files.size(tempFile), "video/mp4");
             }
 
+            courseEditReviewService.record(lesson.getChapter().getCourse(), instructorEmail, CourseEditReviewService.VIDEO, lesson.getVideoUrl(), url);
             lesson.setVideoSource("UPLOAD");
             lesson.setVideoUrl(url);
             lesson.setYoutubeId(null);
+            clearYoutubeRights(lesson);
             lesson.setDurationSec(durationSec);
             lesson.setStatus("READY");
             Lesson saved = lessonRepository.save(lesson);
@@ -216,17 +219,28 @@ public class LessonService {
         requireNoExistingVideo(lesson);
 
         String videoId = youtubeMetadataService.extractVideoId(req.url());
-        int durationSec = youtubeMetadataService.fetchDurationSec(videoId);
+        YoutubeMetadataService.VideoInfo info = youtubeMetadataService.fetchInfo(videoId);
+        int durationSec = info.durationSec();
+        if (!info.embeddable()) {
+            throw new InvalidRequestException(
+                    "Video này không cho phép nhúng sang trang web khác nên chưa thể dùng trong bài học. "
+                            + "Bạn vui lòng bật cho phép nhúng trong YouTube Studio hoặc chọn một video khác.");
+        }
         if (durationSec < MIN_DURATION_SEC || durationSec > MAX_DURATION_SEC) {
             throw new BusinessRuleViolationException(
                     "Thời lượng video phải từ 1 đến 180 phút (hiện tại: " + (durationSec / 60) + " phút)");
         }
 
+        courseEditReviewService.record(lesson.getChapter().getCourse(), instructorEmail, CourseEditReviewService.VIDEO, lesson.getVideoUrl(),
+                "https://www.youtube.com/watch?v=" + videoId);
         lesson.setVideoSource("YOUTUBE");
         // Không lưu chuỗi người nhập: AI worker tải video theo đúng videoUrl, nên chỉ lưu địa chỉ chuẩn
         // dựng từ mã video để chuỗi nhập vào không thể trỏ worker tới máy chủ khác (SSRF).
         lesson.setVideoUrl("https://www.youtube.com/watch?v=" + videoId);
         lesson.setYoutubeId(videoId);
+        lesson.setYoutubeRightsConfirmedAt(java.time.LocalDateTime.now());
+        lesson.setYoutubeLicense(info.license());
+        lesson.setYoutubeEmbeddable(info.embeddable());
         lesson.setDurationSec(durationSec);
         lesson.setStatus("READY");
         Lesson saved = lessonRepository.save(lesson);
@@ -275,14 +289,22 @@ public class LessonService {
         if ("UPLOAD".equals(lesson.getVideoSource()) && lesson.getVideoUrl() != null) {
             storageService.delete(StorageService.extractKeyFromUrl(lesson.getVideoUrl()));
         }
+        courseEditReviewService.record(lesson.getChapter().getCourse(), instructorEmail, CourseEditReviewService.VIDEO, lesson.getVideoUrl(), null);
         lesson.setVideoSource(null);
         lesson.setVideoUrl(null);
         lesson.setYoutubeId(null);
+        clearYoutubeRights(lesson);
         lesson.setDurationSec(0);
         lesson.setStatus("DRAFT");
         Lesson saved = lessonRepository.save(lesson);
         cacheEvictionHelper.evictCourseCacheAfterCommit(saved.getChapter().getCourse().getSlug());
         return mapToRes(saved);
+    }
+
+    private static void clearYoutubeRights(Lesson lesson) {
+        lesson.setYoutubeRightsConfirmedAt(null);
+        lesson.setYoutubeLicense(null);
+        lesson.setYoutubeEmbeddable(null);
     }
 
     /** Mỗi bài học chỉ 1 video tại một thời điểm — phải xoá video cũ trước khi đổi nguồn khác. */
@@ -346,7 +368,9 @@ public class LessonService {
                 lesson.getVideoUrl(),
                 lesson.getYoutubeId(),
                 lesson.getDurationSec(),
-                lesson.getDescription()
+                lesson.getDescription(),
+                lesson.getYoutubeLicense(),
+                lesson.getYoutubeRightsConfirmedAt() != null
         );
     }
 }

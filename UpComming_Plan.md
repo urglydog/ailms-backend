@@ -1,9 +1,45 @@
-# Kế hoạch phát triển LMS — cập nhật 28/11/2026 (đã xoá các việc xong)
+# Kế hoạch phát triển LMS — cập nhật 13/12/2026
 
 > Bản đầy đủ trước khi dọn: `docs/archive/UpComming_Plan_20261128_truoc_khi_don_viec_xong.md`; các bản cũ hơn: `docs/archive/UpComming_Plan_20261121_truoc_khi_tinh_gon.md`, `docs/archive/UpComming_Plan_20261115_truoc_khi_don.md`. Chi tiết epic thanh toán/hoàn tiền/chi trả: `docs/PAYMENT_PAYOUT_EPIC.md`; hóa đơn: `docs/INVOICE_AND_REPORTING_PLAN.md`. Quy tắc làm việc: `/var/lms/CLAUDE.md`.
 >
 > **Đã xong, không còn ở đây:** toàn bộ epic hoàn tiền – chi trả – công nợ – quảng bá – hóa đơn – theo dõi chi phí AI (V169–V178); hạ tầng + bảo mật + giám sát (image `lms-backend:prod`, giới hạn RAM/log, sao lưu MySQL mã hoá + khôi phục thử, Caddy chặn nội bộ, Hetzner Firewall + Backups, Prometheus/Grafana/Telegram, UptimeRobot, diễn tập Redis/MySQL/backend crash); **đo tải k6 lần B** (`docs/perf/DO_TAI_K6_LAN_B_20261128.md`); rà bảo mật tự động 207 endpoint; vá IDOR flashcard/học liệu Official/kế hoạch học (INSTRUCTOR); quảng bá hết hạn; Google không ghi đè tên/ảnh; mục cấu hình F đã kiểm. **Mobile:** xem mục 3 — mọi thứ đã xong và test đạt trừ video YouTube chưa lên hình.
 > Quyết định hạ tầng đã chốt: giữ Hetzner CX23 (2 vCPU, ~3,8 GB), **không dựng cân bằng tải thật**, trình bày phương án + điều kiện chưa thoả trong báo cáo (`docs/perf/KIEN_TRUC_VA_CAN_BANG_TAI.md`).
+
+---
+
+## CẬP NHẬT 13/12/2026 — đọc mục này trước (các mục bên dưới là hiện trạng cuối tháng 11)
+
+Bảo vệ 16/12; phát hành cuối chậm nhất tối 14/12. Lịch chi tiết: `PHAN_BIEN/07_KE_HOACH_DEN_16-12.md`. Số liệu kiểm tra: `fe/docs/AI/Test/KET_QUA_SERVER_13-12-2026.md`.
+
+### Đã phát hành ngày 13/12
+| Việc | Ở đâu |
+|---|---|
+| Discovery: tối đa 6 khóa, lọc giá và trình độ, nạp đủ 262 khóa vào kho tìm kiếm | ai-worker |
+| Giám sát thi: không gửi ảnh camera lên Gemini; "không thấy mặt / nhiều mặt" là gợi ý; mức rủi ro "Chưa đánh giá được" | BE, FE, ai-worker, mobile |
+| Sửa lỗi: mất khung quy định sau khi nộp bài; gợi ý sách/điện thoại bị nuốt | FE, mobile |
+| C1 cam kết quyền dùng video YouTube (V184) | BE, FE |
+| C2 tab "Đã sửa sau duyệt" cho quản trị viên (V185) | BE, FE |
+| C3 thông tin bài thi lấy từ máy chủ; lượt thi cũ có câu giải thích | BE, FE |
+| Đăng nhập hai bước trên ứng dụng; lịch sử làm bài có điểm /10 | mobile (`main`), **cần build lại IPA** |
+| Sao lưu ngoài máy lên Backblaze B2, khôi phục thử đạt | máy chủ |
+| Đối chiếu học liệu AI sinh với bài học: 478/498 mục khớp (`fe/docs/AI/Test/KIEM_CHONG_BIA_HOC_LIEU_13-12-2026.md`, chưa có người kiểm lại) | tài liệu |
+| Nhập CSV quiz và flashcard: dòng lệch cột hoặc đáp án không hợp lệ bị từ chối kèm lý do | BE |
+
+BE quay lại được bằng `lms-backend:prev`; bản sao lưu DB trước V184: `/home/dev-thien/backups/lms_db_pre_V184_20261213_1153.sql.gz`.
+
+### Chờ kiểm chứng
+- Discovery với Gemini thật (cần nạp credit Google).
+- C1, C2, C3 trên giao diện (mới xem form YouTube có ô xác nhận).
+- Ứng dụng sau khi build IPA: đăng nhập hai bước, giám sát thi.
+
+### Chưa làm
+- **AI sinh học liệu:** giữ nguyên luồng hiện tại (kể cả bước dịch). Đã đối chiếu xong, còn việc tự kiểm lại 20 mục có vấn đề.
+- **Dữ liệu cần dọn trước 16/12** (khoá Unity): quiz 80, 82, 83 có câu không có đáp án đúng; quiz 92 "test"; chi tiết ở mục 6 của báo cáo đối chiếu.
+- C5 vá thư viện AI worker; C6 bật CSP chặn thật (chờ xem Console).
+- Giám sát thi: thời hạn lưu video, đường dẫn tạm, ô đồng ý riêng.
+
+### Việc của chủ dự án
+Nạp credit Google · merge PR FE nếu chưa · build IPA · xem Console cho CSP · `npm audit fix` FE · bật 2FA cho admin (sau khi có IPA mới) · chạy thử toàn bộ 15/12 · báo cáo và slide.
 
 ---
 
