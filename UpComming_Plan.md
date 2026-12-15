@@ -24,14 +24,15 @@
 
 ### Đã làm ngày 15/12
 - **Dọn khóa Unity:** ẩn mềm 5 bộ chưa gắn vào đâu (flashcard 21, 79; sơ đồ 31; quiz 57, 80). **Giữ** quiz 83 (59 lượt làm), quiz 82 và sơ đồ 35 (đã gắn bài 27, 25), quiz 92 (gắn chương 13). Bản sao lưu DB: `/home/dev-thien/backups/lms_db_pre_unity_cleanup_20261215.sql.gz`. **Còn rủi ro:** quiz 82 và 83 vẫn có 2 câu không có đáp án đúng; chỉ giảng viên sửa được vì cần biết đáp án đúng.
-- **Test AI lần cuối** (Discovery 60 lượt, học liệu 16 lượt, giám sát thi 30 lượt): báo cáo ở `ai-worker/evals/ket_qua/2026-12-15_server/` (không đưa lên git, repo công khai), bản nén `/home/dev-thien/ket_qua_test_ai_2026-12-15.tar.gz`. Bắt đầu đọc từ `DOC_TRUOC.md`. Chi phí AI thật ≈ 4.800–9.300đ. Chưa đạt: Discovery D-008 (không hiện khóa), D-016 (hiện khóa không liên quan), khóa 92/12/11 lọt vào kết quả SQL, tốc độ 95% ≤ 6,0 giây (mục tiêu 5 giây); sơ đồ 2285 sai cấu trúc.
+- **Test AI lần cuối** (Discovery 60 lượt, học liệu 16 lượt, giám sát thi 30 lượt): báo cáo ở `ai-worker/evals/ket_qua/2026-12-15_server/` (không đưa lên git, repo công khai), bản nén `/home/dev-thien/ket_qua_test_ai_2026-12-15.tar.gz`. Bắt đầu đọc từ `DOC_TRUOC.md`. Chi phí AI thật ≈ 4.800–9.300đ. Chưa đạt lúc test đầu: Discovery D-008, D-016, khóa 92/12/11 lọt vào kết quả SQL, tốc độ 95% ≤ 6,0 giây (đã sửa, xem dòng kế); sơ đồ 2285 sai cấu trúc.
+- **Sửa Discovery (ai-worker `e100fdc`, chưa nạp vào container đang chạy):** nguyên nhân là câu tiếng Việt luôn cho điểm cao hơn với 7 khóa viết tiếng Việt (1, 3, 11, 12, 13, 24, 92), ngưỡng cứng 0,65 loại khóa đúng của câu nói vòng, và chữ "máy" kéo "máy tính" vào "máy bay". Sửa bằng cụm tiếng Anh `keywordEn` + chọn khóa theo điểm tương đối. Chạy lại 20 câu × 3: độ chính xác 61,9% → 86,4%, 95% lượt ≤ 4,6 giây. **Còn lỗi:** D-011 "tiếng Anh nâng cao" hiện khóa Advanced không liên quan. Báo cáo ở `ai-worker/evals/ket_qua/2026-12-15_discovery_sau_sua/PHAN_TICH_DISCOVERY.md`. **Cần tạo lại container `ai-api` để bản sửa có hiệu lực:** `docker compose up -d --force-recreate --no-deps ai-api`.
 - **Học liệu giữ lại để dùng:** 12 học liệu mã 93–104 (khóa 8, 9, 92), chưa gắn cho bài nào; giảng viên gắn khi cần.
 - **Chi phí Gia sư:** phân tích ở `PHAN_TICH_CHI_PHI_GIA_SU.md` cùng thư mục. Trung bình ~100đ/câu trên server; lượt test 13/12 không có trong nhật ký server nên cần xem Google AI Studio.
 - **Mobile `main` (6c5f1b8):** thông tin bài thi lấy từ máy chủ; điểm hiện /10 hai chữ số; báo lượt cũ không còn chi tiết; làm mới điểm khi giảng viên đổi điểm; Gia sư nhớ phiên đang mở khi đổi bài; lưu ý AI ở khung tìm khóa học. **Cần build lại IPA.**
 
 ### Còn mở sau 15/12
 - Mobile: video YouTube chưa lên hình; chưa test Android; chưa kiểm trên thiết bị: giữ sáng màn hình, tải lại video sau khi đóng app, đăng nhập hai bước, giám sát thi sau cải tiến.
-- Hai người chấm phiếu `phieu_cham/` (Discovery, quiz, flashcard, mindmap); điều tra Discovery D-008 và nhóm khóa 92/12/11 (cần sửa mã, ngoài phạm vi đợt test).
+- Hai người chấm phiếu `phieu_cham/` (Discovery, quiz, flashcard, mindmap); Discovery D-011 (lọc trình độ Nâng cao hiện khóa không liên quan).
 - gitleaks trong CI; dòng `8443:443`; exporter MySQL/Redis; diễn tập sự cố (mục 2D); test chuyên sâu công nợ và đường lỗi PayOS (mục 2A).
 
 ---
