@@ -1,9 +1,38 @@
-# Kế hoạch phát triển LMS — cập nhật 13/12/2026
+# Kế hoạch phát triển LMS — cập nhật 15/12/2026
 
 > Bản đầy đủ trước khi dọn: `docs/archive/UpComming_Plan_20261128_truoc_khi_don_viec_xong.md`; các bản cũ hơn: `docs/archive/UpComming_Plan_20261121_truoc_khi_tinh_gon.md`, `docs/archive/UpComming_Plan_20261115_truoc_khi_don.md`. Chi tiết epic thanh toán/hoàn tiền/chi trả: `docs/PAYMENT_PAYOUT_EPIC.md`; hóa đơn: `docs/INVOICE_AND_REPORTING_PLAN.md`. Quy tắc làm việc: `/var/lms/CLAUDE.md`.
 >
 > **Đã xong, không còn ở đây:** toàn bộ epic hoàn tiền – chi trả – công nợ – quảng bá – hóa đơn – theo dõi chi phí AI (V169–V178); hạ tầng + bảo mật + giám sát (image `lms-backend:prod`, giới hạn RAM/log, sao lưu MySQL mã hoá + khôi phục thử, Caddy chặn nội bộ, Hetzner Firewall + Backups, Prometheus/Grafana/Telegram, UptimeRobot, diễn tập Redis/MySQL/backend crash); **đo tải k6 lần B** (`docs/perf/DO_TAI_K6_LAN_B_20261128.md`); rà bảo mật tự động 207 endpoint; vá IDOR flashcard/học liệu Official/kế hoạch học (INSTRUCTOR); quảng bá hết hạn; Google không ghi đè tên/ảnh; mục cấu hình F đã kiểm. **Mobile:** xem mục 3 — mọi thứ đã xong và test đạt trừ video YouTube chưa lên hình.
 > Quyết định hạ tầng đã chốt: giữ Hetzner CX23 (2 vCPU, ~3,8 GB), **không dựng cân bằng tải thật**, trình bày phương án + điều kiện chưa thoả trong báo cáo (`docs/perf/KIEN_TRUC_VA_CAN_BANG_TAI.md`).
+
+---
+
+## CẬP NHẬT 15/12/2026 — đọc mục này trước (ghi đè mục 13/12 và mục 2G bên dưới ở chỗ khác nhau)
+
+**Phản biện ngày 18/12** (không phải 16/12). Credit Google đã nạp lại, còn khoảng 144.000đ.
+
+### Đã rà lại bằng chứng trong mã và git (ghi nhận 15/12)
+| Việc trong mục 2G cũ | Hiện trạng thật |
+|---|---|
+| 2G.8 Giọng đọc flashcard không dừng khi quay lại | **Xong** (`speechSynthesis.cancel` có ở `FlashcardStudyMode.tsx`, `FlashcardViewer.tsx`) |
+| 2G.9 Đưa bản vá BE vào `develop` | **Xong** (`origin/develop` đã chứa mọi commit của `feat/additional-features`, PR #272) |
+| Nâng Spring Boot/Tika, Next.js | **Xong** (Spring Boot 3.5.16, Tika 3.2.3, Next.js 15.5.29) |
+| 2G.3 Điểm 0.00 ở lượt 96–100 | **Đã giải thích:** cả 5 lượt (quiz 41, ngày 07/11) nộp mà không chọn đáp án nào (0/10 câu có lựa chọn); lượt 96, 97 tự nộp sau 3 vi phạm. Là bài nộp trống, không phải lỗi chấm điểm |
+| 2G.4 i18n, 2G.5 diễn tập, B2 riêng tư | Đã làm theo các mục 28/11 và 13/12 |
+| Quét bí mật (gitleaks) trong CI | **Chưa có** (`ci.yml` của be/fe/ai-worker không có bước này) |
+| Dòng `8443:443` trong `docker-compose.yml` | **Chưa xoá** (còn ở dòng 388); để sau phản biện, vì sửa cần tạo lại Caddy |
+
+### Đã làm ngày 15/12
+- **Dọn khóa Unity:** ẩn mềm 5 bộ chưa gắn vào đâu (flashcard 21, 79; sơ đồ 31; quiz 57, 80). **Giữ** quiz 83 (59 lượt làm), quiz 82 và sơ đồ 35 (đã gắn bài 27, 25), quiz 92 (gắn chương 13). Bản sao lưu DB: `/home/dev-thien/backups/lms_db_pre_unity_cleanup_20261215.sql.gz`. **Còn rủi ro:** quiz 82 và 83 vẫn có 2 câu không có đáp án đúng; chỉ giảng viên sửa được vì cần biết đáp án đúng.
+- **Test AI lần cuối** (Discovery 60 lượt, học liệu 16 lượt, giám sát thi 30 lượt): báo cáo ở `ai-worker/evals/ket_qua/2026-12-15_server/` (không đưa lên git, repo công khai), bản nén `/home/dev-thien/ket_qua_test_ai_2026-12-15.tar.gz`. Bắt đầu đọc từ `DOC_TRUOC.md`. Chi phí AI thật ≈ 4.800–9.300đ. Chưa đạt: Discovery D-008 (không hiện khóa), D-016 (hiện khóa không liên quan), khóa 92/12/11 lọt vào kết quả SQL, tốc độ 95% ≤ 6,0 giây (mục tiêu 5 giây); sơ đồ 2285 sai cấu trúc.
+- **Học liệu giữ lại để dùng:** 12 học liệu mã 93–104 (khóa 8, 9, 92), chưa gắn cho bài nào; giảng viên gắn khi cần.
+- **Chi phí Gia sư:** phân tích ở `PHAN_TICH_CHI_PHI_GIA_SU.md` cùng thư mục. Trung bình ~100đ/câu trên server; lượt test 13/12 không có trong nhật ký server nên cần xem Google AI Studio.
+- **Mobile `main` (6c5f1b8):** thông tin bài thi lấy từ máy chủ; điểm hiện /10 hai chữ số; báo lượt cũ không còn chi tiết; làm mới điểm khi giảng viên đổi điểm; Gia sư nhớ phiên đang mở khi đổi bài; lưu ý AI ở khung tìm khóa học. **Cần build lại IPA.**
+
+### Còn mở sau 15/12
+- Mobile: video YouTube chưa lên hình; chưa test Android; chưa kiểm trên thiết bị: giữ sáng màn hình, tải lại video sau khi đóng app, đăng nhập hai bước, giám sát thi sau cải tiến.
+- Hai người chấm phiếu `phieu_cham/` (Discovery, quiz, flashcard, mindmap); điều tra Discovery D-008 và nhóm khóa 92/12/11 (cần sửa mã, ngoài phạm vi đợt test).
+- gitleaks trong CI; dòng `8443:443`; exporter MySQL/Redis; diễn tập sự cố (mục 2D); test chuyên sâu công nợ và đường lỗi PayOS (mục 2A).
 
 ---
 
