@@ -2,7 +2,7 @@
 
 Tạo 11/11/2026. File này là bản **chi tiết + bảng theo dõi tiến độ** của Epic; bản tóm tắt nằm ở `UpComming_Plan.md` (mục cùng tên). Hai file phải luôn khớp: sửa trạng thái ở đây thì cập nhật dòng tương ứng ở `UpComming_Plan.md`.
 
-Báo cáo rà soát gốc (lỗ hổng B1–B7): `PAYMENT_REFUND_PAYOUT_REVIEW_20261111.md`.
+Báo cáo rà soát gốc (lỗ hổng B1–B7): `docs/archive/PAYMENT_REFUND_PAYOUT_REVIEW_20261111.md`.
 
 ## Ký hiệu trạng thái
 `✅ XONG` · `🔄 ĐANG LÀM` · `⏳ CHƯA LÀM` · `🅿️ HOÃN` (cố ý để sau, kèm lý do) · `🔧 CẦN CẢI THIỆN` (đã chạy nhưng còn nợ) · `⛔ BỊ CHẶN` (chờ quyết định/cấu hình của chủ dự án)
