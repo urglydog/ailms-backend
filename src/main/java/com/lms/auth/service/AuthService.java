@@ -559,13 +559,28 @@ public class AuthService {
     @Transactional
     public TokenRes loginWithGoogle(String idToken) throws GeneralSecurityException, IOException {
         GoogleIdToken.Payload payload = googleOAuthProvider.verifyToken(idToken);
+        String ip = extractClientIp();
+        String ua = request.getHeader("User-Agent");
 
         String email = payload.getEmail();
+        String emailKey = email == null ? "" : email.toLowerCase(java.util.Locale.ROOT);
+        // Chỉ tin email Google đã xác minh: tài khoản được tìm/liên kết theo email, nên email chưa xác minh có thể chiếm
+        // tài khoản LinguaLearn sẵn có cùng địa chỉ.
+        if (email == null || !Boolean.TRUE.equals(payload.getEmailVerified())) {
+            loginAuditService.record(emailKey, false, "GOOGLE_EMAIL_UNVERIFIED", ip, ua);
+            throw new BusinessRuleViolationException("Email của tài khoản Google này chưa được xác minh. Vui lòng xác minh email với Google rồi đăng nhập lại.");
+        }
         Optional<User> existingUser = userRepository.findByEmail(email);
 
         User user;
         if (existingUser.isPresent()) {
             user = existingUser.get();
+            // Tài khoản bị khóa không được đăng nhập bằng Google — giống đăng nhập mật khẩu và bước xác thực hai lớp.
+            // Trước đây chỉ có danh sách khóa trong Redis (hết hạn sau 7 ngày) chặn token, nên sau 7 ngày tài khoản bị khóa vẫn vào được.
+            if (Boolean.FALSE.equals(user.getIsActive())) {
+                loginAuditService.record(emailKey, false, "GOOGLE_ACCOUNT_LOCKED", ip, ua);
+                throw new BusinessRuleViolationException("Tài khoản của bạn hiện đang bị khóa. Vui lòng liên hệ bộ phận hỗ trợ.");
+            }
             // Chỉ lấy tên/ảnh từ Google khi tài khoản CHƯA có — trước đây mỗi lần đăng nhập Google đều ghi đè, nên tên/ảnh người dùng
             // tự đổi trong LinguaLearn bị mất ở lần đăng nhập kế tiếp.
             if (payload.get("name") != null && (user.getFullName() == null || user.getFullName().isBlank())) {
@@ -589,6 +604,7 @@ public class AuthService {
         }
 
         userRepository.save(user);
+        loginAuditService.record(emailKey, true, "GOOGLE_OK", ip, ua);
 
         // Create authentication and generate tokens
         Authentication authentication = new UsernamePasswordAuthenticationToken(

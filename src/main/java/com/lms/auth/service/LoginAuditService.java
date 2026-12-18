@@ -6,6 +6,8 @@ import com.lms.common.util.SafeErrors;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Propagation;
+import org.springframework.transaction.annotation.Transactional;
 
 /** Ghi nhật ký đăng nhập. Best-effort: lỗi ghi nhật ký không bao giờ được làm hỏng việc đăng nhập. */
 @Slf4j
@@ -15,6 +17,11 @@ public class LoginAuditService {
 
     private final LoginAuditLogRepository repository;
 
+    /**
+     * Ghi trong transaction riêng: khi được gọi từ một hàm có {@code @Transactional} (vd đăng nhập Google) rồi hàm đó ném lỗi
+     * để từ chối đăng nhập, dòng nhật ký vẫn được lưu thay vì bị rollback cùng; lỗi ghi nhật ký cũng không làm hỏng transaction ngoài.
+     */
+    @Transactional(propagation = Propagation.REQUIRES_NEW)
     public void record(String email, boolean success, String reason, String ip, String userAgent) {
         try {
             LoginAuditLog row = new LoginAuditLog();

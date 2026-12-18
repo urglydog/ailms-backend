@@ -349,6 +349,7 @@ class AuthServiceTest {
 
         GoogleIdToken.Payload payload = mock(GoogleIdToken.Payload.class);
         when(payload.getEmail()).thenReturn(googleEmail);
+        when(payload.getEmailVerified()).thenReturn(true);
         when(payload.get("name")).thenReturn("Google User");
         when(payload.get("picture")).thenReturn("https://example.com/pic.jpg");
         when(googleOAuthProvider.verifyToken(idToken)).thenReturn(payload);
@@ -404,6 +405,7 @@ class AuthServiceTest {
 
         GoogleIdToken.Payload payload = mock(GoogleIdToken.Payload.class);
         when(payload.getEmail()).thenReturn(googleEmail);
+        when(payload.getEmailVerified()).thenReturn(true);
         when(payload.get("name")).thenReturn(googleName);
         when(payload.get("picture")).thenReturn(googlePicture);
         when(googleOAuthProvider.verifyToken(idToken)).thenReturn(payload);
@@ -435,6 +437,48 @@ class AuthServiceTest {
 
         // Verify no user was created or modified
         verify(userRepository, never()).save(any(User.class));
+    }
+
+    /** Tài khoản bị admin khóa không được đăng nhập bằng Google, kể cả khi danh sách khóa trong Redis đã hết hạn. */
+    @Test
+    void testLoginWithGoogle_ShouldRejectLockedAccount() throws GeneralSecurityException, IOException {
+        GoogleIdToken.Payload payload = mock(GoogleIdToken.Payload.class);
+        when(payload.getEmail()).thenReturn("locked@gmail.com");
+        when(payload.getEmailVerified()).thenReturn(true);
+        when(googleOAuthProvider.verifyToken("tok")).thenReturn(payload);
+        User locked = new User();
+        locked.setEmail("locked@gmail.com");
+        locked.setIsActive(false);
+        when(userRepository.findByEmail("locked@gmail.com")).thenReturn(Optional.of(locked));
+
+        assertThrows(BusinessRuleViolationException.class, () -> authService.loginWithGoogle("tok"));
+
+        verify(loginAuditService).record(eq("locked@gmail.com"), eq(false), eq("GOOGLE_ACCOUNT_LOCKED"), any(), any());
+        verify(userRepository, never()).save(any(User.class));
+        verify(jwtTokenProvider, never()).generateAccessToken(any());
+    }
+
+    /** Email Google chưa xác minh thì không tìm/liên kết tài khoản theo email. */
+    @Test
+    void testLoginWithGoogle_ShouldRejectUnverifiedEmail() throws GeneralSecurityException, IOException {
+        GoogleIdToken.Payload payload = mock(GoogleIdToken.Payload.class);
+        when(payload.getEmail()).thenReturn("victim@company.com");
+        when(payload.getEmailVerified()).thenReturn(false);
+        when(googleOAuthProvider.verifyToken("tok")).thenReturn(payload);
+
+        assertThrows(BusinessRuleViolationException.class, () -> authService.loginWithGoogle("tok"));
+
+        verify(loginAuditService).record(eq("victim@company.com"), eq(false), eq("GOOGLE_EMAIL_UNVERIFIED"), any(), any());
+        verify(userRepository, never()).findByEmail(any());
+        verify(userRepository, never()).save(any(User.class));
+    }
+
+    /** Đăng nhập Google thành công được ghi vào nhật ký đăng nhập. */
+    @Test
+    void testLoginWithGoogle_ShouldRecordSuccessInAuditLog() throws GeneralSecurityException, IOException {
+        googleLoginWith("Google Name", null, "Old Name", null);
+
+        verify(loginAuditService).record(eq("existing@gmail.com"), eq(true), eq("GOOGLE_OK"), any(), any());
     }
 
     // ── Refresh token: băm khóa Redis, xoay vòng, phát hiện dùng lại ───────────────
@@ -534,6 +578,7 @@ class AuthServiceTest {
     void loginWithGoogle_mfaEnabled_returnsChallengeAndIssuesNoTokens() throws GeneralSecurityException, IOException {
         GoogleIdToken.Payload payload = mock(GoogleIdToken.Payload.class);
         when(payload.getEmail()).thenReturn("gv@x.com");
+        when(payload.getEmailVerified()).thenReturn(true);
         when(googleOAuthProvider.verifyToken("tok")).thenReturn(payload);
         User existing = new User();
         existing.setEmail("gv@x.com");

@@ -38,7 +38,9 @@ public class GoogleOAuthProvider {
      * @throws RuntimeException if token is invalid
      */
     public GoogleIdToken.Payload verifyToken(String idToken) throws GeneralSecurityException, IOException {
-        NetHttpTransport transport = new NetHttpTransport.Builder().doNotValidateCertificate().build();
+        // Kiểm chứng chỉ HTTPS khi tải khóa công khai của Google: trước đây tắt kiểm (doNotValidateCertificate) nên kẻ đứng
+        // giữa đường mạng của máy chủ có thể đưa khóa giả để token giả lọt qua bước kiểm chữ ký.
+        NetHttpTransport transport = new NetHttpTransport();
         GoogleIdTokenVerifier verifier = new GoogleIdTokenVerifier.Builder(
             transport, new GsonFactory())
             .setAudience(Collections.singletonList(clientId))
